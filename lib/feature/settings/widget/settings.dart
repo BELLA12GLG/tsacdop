@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:line_icons/line_icons.dart';
 
 import '../../../core/extension/extension_helper.dart';
@@ -88,26 +87,6 @@ class Settings extends StatelessWidget {
               valueToString: (s, value) async => localeNameOf(value, s),
               getOptions: (_) async => supportedLocales,
               leading: Icon(LineIcons.language, color: Colors.purpleAccent),
-              sheetBody: ListTile(
-                onTap: "https://hosted.weblate.org/projects/tsacdop-fork/"
-                    .launchUrl,
-                contentPadding: const EdgeInsets.only(left: 20, right: 20),
-                dense: true,
-                title: Align(
-                  alignment: Alignment.center,
-                  child: Image(
-                    image: AssetImage('assets/weblate.png'),
-                    height: 40,
-                  ),
-                ),
-                subtitle: Padding(
-                  padding: .only(top: 8),
-                  child: Text(
-                    context.s.localizationWeblate,
-                    textAlign: .center,
-                  ),
-                ),
-              ),
             ),
             SettingsTile(
               title: s.settingsBackup,

@@ -105,7 +105,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
         if (_playerKey.currentState != null &&
             _playerKey.currentState!.size! > 100) {
           _playerKey.currentState!.backToMini();
-        } else if (controller.index != controller.length &&
+        } else if (controller.index < selectionControllers!.length &&
             selectionControllers![controller.index].selectMode) {
           selectionControllers![controller.index].selectMode = false;
         } else if (Platform.isAndroid) {
