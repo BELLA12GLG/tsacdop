@@ -275,8 +275,8 @@ class AudioState extends ChangeNotifier {
     preloadArtwork: true,
     artDownscaleWidth: 320,
     artDownscaleHeight: 320,
-    fastForwardInterval: _settingState.fastForwardSeconds.get(),
-    rewindInterval: _settingState.rewindSeconds.get(),
+    fastForwardInterval: _settingState.fastForwardInterval.get(),
+    rewindInterval: _settingState.rewindInterval.get(),
   );
 
   /// Getters

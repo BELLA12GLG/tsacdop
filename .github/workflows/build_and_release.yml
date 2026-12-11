@@ -87,8 +87,8 @@ jobs:
           if-no-files-found: error
           archive: false
 
-      - name: Create draft release
+      - name: Create formal release
         uses: softprops/action-gh-release@v3
         with:
-          draft: true
+          draft: false
           files: artifacts/*.apk
