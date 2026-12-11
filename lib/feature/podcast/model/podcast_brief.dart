@@ -222,9 +222,12 @@ class PodcastBrief extends Equatable {
   }
 
   ImageProvider get avatarImage {
-    // TODO: Get rid of this
     return (File(imagePath).existsSync()
-            ? FileImage(File(imagePath))
+            ? ResizeImage.resizeIfNeeded(
+                192,
+                192,
+                FileImage(File(imagePath)),
+              )
             : const AssetImage('assets/avatar_backup.png'))
         as ImageProvider<Object>;
   }

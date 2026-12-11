@@ -1350,9 +1350,7 @@ class AudioState extends ChangeNotifier {
 
   Future<void> resumeAudio() async {
     _remoteErrorMessage = null;
-    if (_audioState != AudioProcessingState.loading) {
-      _audioHandler.play();
-    }
+    await _audioHandler.play();
   }
 
   /// Plays next episode in playlist, ends playback if there isn't one.
@@ -1652,9 +1650,15 @@ class CustomAudioHandler extends BaseAudioHandler
 
   /// JustAudio audio player
   late final AudioPlayer _player = AudioPlayer(
-    // Using cache size to determine buffer size. TODO: Use [LockCachingAudioSource] for online streams to actually cache them
-    // audioLoadConfiguration: AudioLoadConfiguration(
-    //     androidLoadControl: AndroidLoadControl(targetBufferBytes: _cacheMax)),
+    audioLoadConfiguration: const AudioLoadConfiguration(
+      androidLoadControl: AndroidLoadControl(
+        minBufferDuration: Duration(seconds: 10),
+        maxBufferDuration: Duration(seconds: 25),
+        bufferForPlaybackDuration: Duration(milliseconds: 1500),
+        bufferForPlaybackAfterRebufferDuration: Duration(seconds: 3),
+        targetBufferBytes: 8 * 1024 * 1024,
+      ),
+    ),
     handleInterruptions: false,
     audioPipeline: AudioPipeline(
       androidAudioEffects: [_loudnessEnhancer, _equalizer],
@@ -1939,7 +1943,23 @@ class CustomAudioHandler extends BaseAudioHandler
 
   Future<void> _pauseInternal() async {
     if (_playerReady) {
-      await _player.pause();
+      final stuckLoading =
+          _player.processingState == ProcessingState.loading ||
+          _player.processingState == ProcessingState.buffering;
+      if (stuckLoading) {
+        unawaited(
+          _player.pause().timeout(
+            const Duration(seconds: 1),
+            onTimeout: () => _player.stop(),
+          ),
+        );
+        playbackState.add(playbackState.value.copyWith(playing: false));
+      } else {
+        await _player.pause().timeout(
+          const Duration(seconds: 2),
+          onTimeout: () {},
+        );
+      }
       await super.pause();
     }
   }
@@ -2041,55 +2061,54 @@ class CustomAudioHandler extends BaseAudioHandler
   /// Position and or index combined seek.
   /// Use this instead of calling [AudioPlayer.seek] or [_innerCombinedSeek] directly.
   Future<void> combinedSeek({Duration? position, int? index}) async {
-    if (!playing || (position != _position) || (index != _index)) {
+    if (!playing || (position != _position) || (index != _player.currentIndex)) {
       seekTarget = SeekTarget(position: position, index: index);
       seekInputBuffer = true;
       if (!seekOngoing) {
         seekOngoing = true;
         try {
           await _innerCombinedSeek();
-        } catch (e) {
+        } finally {
           seekOngoing = false;
-          rethrow;
         }
-        seekOngoing = false;
       }
     }
   }
 
-  /// Position and or index combined seek.
-  /// Continuously seeks to the target specified at [seekTarget] until it is null.
-  /// Only one instance of this function needs to run.
-  /// Retries seeks that fail.
+  /// Position and or index combined seek with bounded retries and timeout.
   Future<void> _innerCombinedSeek() async {
     Duration? position;
     int? index;
-    Duration preSeekPosition = _position;
     DateTime preSeekTime = DateTime.now();
     customEvent.add({'preSeekPosition': _position.inMilliseconds});
     while (seekInputBuffer) {
       seekInputBuffer = false;
-      await Future.delayed(Duration(milliseconds: 300));
+      await Future.delayed(const Duration(milliseconds: 300));
     }
     while (seekTarget.isValid) {
       position = seekTarget.position;
       index = seekTarget.index;
       seekTarget = SeekTarget();
       if (position != null) _position = position;
-      await _player.seek(position, index: index);
+      await _player.seek(position, index: index).timeout(
+        const Duration(seconds: 6),
+        onTimeout: () {},
+      );
     }
-    // Retry failed seek.
-    if (position != null) {
+    // Retry failed seek at most twice when player is ready.
+    if (position != null && _player.processingState == ProcessingState.ready) {
       Duration timeSpan = DateTime.now().difference(preSeekTime);
-      Duration errorMargin = Duration(seconds: 1);
-      while (_player.position - position > timeSpan + errorMargin ||
-          _player.position - position < -errorMargin) {
-        log(
-          "Seek unsucessful & took $timeSpan. Before seek: $preSeekPosition, seek target: $position, seek result: ${_player.position}. Trying again...",
-        );
-        preSeekPosition = _player.position;
+      Duration errorMargin = const Duration(seconds: 1);
+      for (int attempt = 0; attempt < 2; attempt++) {
+        if (_player.position - position <= timeSpan + errorMargin &&
+            _player.position - position >= -errorMargin) {
+          break;
+        }
         errorMargin = errorMargin * 2;
-        await _player.seek(position, index: index);
+        await _player.seek(position, index: index).timeout(
+          const Duration(seconds: 4),
+          onTimeout: () {},
+        );
       }
     }
   }
@@ -2126,17 +2145,17 @@ class CustomAudioHandler extends BaseAudioHandler
   @override
   Future<void> skipToNext([bool actually = false]) async {
     if (actually) {
-      customEvent.add({
-        'skipped': (
-          mediaItem.value!.extras!['episodeId'],
-          _position,
-          _player.duration,
-        ),
-      });
-      if (queue.value.length - _index == 1) {
+      final epId = mediaItem.value?.extras?['episodeId'];
+      if (epId != null) {
+        customEvent.add({
+          'skipped': (epId, _position, _player.duration),
+        });
+      }
+      final curIdx = _player.currentIndex ?? 0;
+      if (queue.value.length - curIdx <= 1) {
         await stop();
       } else {
-        await skipToQueueItem(_index + 1);
+        await skipToQueueItem(curIdx + 1);
       }
     } else {
       // I hate this solution so much. This warrants rewriting the audio state.
@@ -2178,18 +2197,32 @@ class CustomAudioHandler extends BaseAudioHandler
   }
 
   Future<void> replaceQueue(List<MediaItem> newQueue) async {
-    // await pause();
+    seekTarget = SeekTarget();
+    seekInputBuffer = false;
+    seekOngoing = false;
+    if (_player.processingState == ProcessingState.loading ||
+        _player.processingState == ProcessingState.buffering) {
+      await _player.stop().timeout(
+        const Duration(seconds: 1),
+        onTimeout: () {},
+      );
+    }
     queue.add(newQueue);
-    mediaItem.add(newQueue.first);
+    if (newQueue.isNotEmpty) {
+      mediaItem.add(newQueue.first);
+    }
     List<AudioSource> sources = [
       for (var item in newQueue) _itemToSource(item),
     ];
     _playlist = ConcatenatingAudioSource(
-      useLazyPreparation: false,
+      useLazyPreparation: true,
       shuffleOrder: DefaultShuffleOrder(),
       children: sources,
     );
-    await _player.setAudioSource(_playlist, preload: false);
+    await _player.setAudioSource(_playlist, preload: false).timeout(
+      const Duration(seconds: 10),
+      onTimeout: () => null,
+    );
   }
 
   static AudioSource _itemToSource(MediaItem item) {

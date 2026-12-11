@@ -34,8 +34,8 @@ Future main() async {
 
     timeDilation = 1.0;
     WidgetsFlutterBinding.ensureInitialized();
-    PaintingBinding.instance.imageCache.maximumSize = 80;
-    PaintingBinding.instance.imageCache.maximumSizeBytes = 24 << 20;
+    PaintingBinding.instance.imageCache.maximumSize = 50;
+    PaintingBinding.instance.imageCache.maximumSizeBytes = 16 << 20;
 
     await Logger.instance.log("Settings state starting.");
     final settings = SettingState();
@@ -97,12 +97,13 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
       PaintingBinding.instance.imageCache.clear();
-      PaintingBinding.instance.imageCache.maximumSize = 10;
-      PaintingBinding.instance.imageCache.maximumSizeBytes = 2 << 20;
+      PaintingBinding.instance.imageCache.clearLiveImages();
+      PaintingBinding.instance.imageCache.maximumSize = 5;
+      PaintingBinding.instance.imageCache.maximumSizeBytes = 1 << 20;
       context.audioState.setAppInBackground(true);
     } else if (state == AppLifecycleState.resumed) {
-      PaintingBinding.instance.imageCache.maximumSize = 80;
-      PaintingBinding.instance.imageCache.maximumSizeBytes = 24 << 20;
+      PaintingBinding.instance.imageCache.maximumSize = 50;
+      PaintingBinding.instance.imageCache.maximumSizeBytes = 16 << 20;
       context.audioState.setAppInBackground(false);
     }
   }
@@ -110,6 +111,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   @override
   void didHaveMemoryPressure() {
     PaintingBinding.instance.imageCache.clear();
+      PaintingBinding.instance.imageCache.clearLiveImages();
     PaintingBinding.instance.imageCache.clearLiveImages();
     context.episodeState.trimRemoteCache();
   }
