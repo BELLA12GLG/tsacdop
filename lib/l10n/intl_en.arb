@@ -1172,5 +1172,37 @@
   "wifi": "Wi-Fi",
   "@wifi": {},
   "yearsCount": "{count, plural, zero{{count} years} one{{count} year} other{{count} years}}",
-  "@yearsCount": {}
+  "@yearsCount": {},
+  "exportSyncLogs": "Export sync logs",
+  "deleteLogs": "Delete logs",
+  "saveLoggerLog": "Save logger log",
+  "playlistEmpty": "Playlist is empty",
+  "playlistOptionEmpty": "Empty",
+  "playlistOptionEmptyDes": "Add episodes later",
+  "playlistOptionRandom10": "Random 10",
+  "playlistOptionRandom10Des": "Add 10 random episodes to playlists",
+  "playlistOptionLatest10": "Latest 10",
+  "playlistOptionLatest10Des": "Add 10 latest updated episodes to playlist",
+  "playlistOptionLocalFolderDes": "Choose a local folder",
+  "link": "Link",
+  "donate": "Donate",
+  "visit": "Visit",
+  "total": "Total ",
+  "pickButton": "Pick button {index}",
+  "@pickButton": {
+    "placeholders": {
+      "index": {}
+    }
+  },
+  "gpodderStatusSucceeded": "Succeeded",
+  "gpodderStatusFailed": "Failed",
+  "gpodderStatusUnauthorized": "Unauthorized",
+  "gpodderStatusUnknown": "Unknown",
+  "logoutSuccessfully": "Logout successfully",
+  "deviceId": "Device id",
+  "deviceName": "Device name",
+  "visitGpodder": "Visit gpodder.net",
+  "manageSubscriptionsOnline": "Manage subscriptions online",
+  "fullSync": "Full sync",
+  "fullSyncDes": "If error happened when syncing"
 }

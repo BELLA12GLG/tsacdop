@@ -373,7 +373,7 @@ class _InterfaceSettingState extends State<InterfaceSetting> {
             ? () {
                 showGeneralSheet(
                   context,
-                  title: "Pick button $index",
+                  title: context.s.pickButton(index),
                   child: Selector<SettingState, List<TsacdopMediaControl>>(
                     selector: (context, settings) =>
                         settings.notificationLayout.get(),

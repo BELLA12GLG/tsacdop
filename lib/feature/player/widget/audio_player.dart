@@ -925,7 +925,7 @@ class _ChaptersWidgetState extends State<ChaptersWidget> {
                               ),
                             ),
                             onPressed: chapters.url!.launchUrl,
-                            child: Text('Visit'),
+                            child: Text(context.s.visit),
                           ),
                         ],
                       ),

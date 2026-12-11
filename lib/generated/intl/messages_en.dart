@@ -117,6 +117,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "${Intl.plural(count, zero: '${count} years', one: '${count} year', other: '${count} years')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
+  static String m39(index) => "Pick button ${index}";
+
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutDes": MessageLookupByLibrary.simpleMessage(
       "Tsacdop-Fork is an elegant and customizable podcast player built with Flutter.",
@@ -1061,5 +1063,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "welcome": MessageLookupByLibrary.simpleMessage("Welcome to Tsacdop!"),
     "wifi": MessageLookupByLibrary.simpleMessage("Wi-Fi"),
     "yearsCount": m38,
+    "exportSyncLogs": MessageLookupByLibrary.simpleMessage("Export sync logs"),
+    "deleteLogs": MessageLookupByLibrary.simpleMessage("Delete logs"),
+    "saveLoggerLog": MessageLookupByLibrary.simpleMessage("Save logger log"),
+    "playlistEmpty": MessageLookupByLibrary.simpleMessage("Playlist is empty"),
+    "playlistOptionEmpty": MessageLookupByLibrary.simpleMessage("Empty"),
+    "playlistOptionEmptyDes": MessageLookupByLibrary.simpleMessage("Add episodes later"),
+    "playlistOptionRandom10": MessageLookupByLibrary.simpleMessage("Random 10"),
+    "playlistOptionRandom10Des": MessageLookupByLibrary.simpleMessage("Add 10 random episodes to playlists"),
+    "playlistOptionLatest10": MessageLookupByLibrary.simpleMessage("Latest 10"),
+    "playlistOptionLatest10Des": MessageLookupByLibrary.simpleMessage("Add 10 latest updated episodes to playlist"),
+    "playlistOptionLocalFolderDes": MessageLookupByLibrary.simpleMessage("Choose a local folder"),
+    "link": MessageLookupByLibrary.simpleMessage("Link"),
+    "donate": MessageLookupByLibrary.simpleMessage("Donate"),
+    "visit": MessageLookupByLibrary.simpleMessage("Visit"),
+    "total": MessageLookupByLibrary.simpleMessage("Total "),
+    "gpodderStatusSucceeded": MessageLookupByLibrary.simpleMessage("Succeeded"),
+    "gpodderStatusFailed": MessageLookupByLibrary.simpleMessage("Failed"),
+    "gpodderStatusUnauthorized": MessageLookupByLibrary.simpleMessage("Unauthorized"),
+    "gpodderStatusUnknown": MessageLookupByLibrary.simpleMessage("Unknown"),
+    "logoutSuccessfully": MessageLookupByLibrary.simpleMessage("Logout successfully"),
+    "deviceId": MessageLookupByLibrary.simpleMessage("Device id"),
+    "deviceName": MessageLookupByLibrary.simpleMessage("Device name"),
+    "visitGpodder": MessageLookupByLibrary.simpleMessage("Visit gpodder.net"),
+    "manageSubscriptionsOnline": MessageLookupByLibrary.simpleMessage("Manage subscriptions online"),
+    "fullSync": MessageLookupByLibrary.simpleMessage("Full sync"),
+    "fullSyncDes": MessageLookupByLibrary.simpleMessage("If error happened when syncing"),
+    "pickButton": m39,
   };
 }

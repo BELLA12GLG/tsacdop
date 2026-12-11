@@ -183,7 +183,7 @@ class _DownloadsManageState extends State<DownloadsManage> {
                               padding: const EdgeInsets.only(left: 10),
                               child: RichText(
                                 text: TextSpan(
-                                  text: 'Total ',
+                                  text: context.s.total,
                                   style: TextStyle(
                                     color: context.primaryColor,
                                     fontSize: 20,
@@ -199,9 +199,7 @@ class _DownloadsManageState extends State<DownloadsManage> {
                                       ),
                                     ),
                                     TextSpan(
-                                      text: _fileNum < 2
-                                          ? ' episode'
-                                          : ' episodes ',
+                                      text: ' ${context.s.episode(_fileNum)} ',
                                       style: TextStyle(
                                         color: context.primaryColor,
                                         fontSize: 20,

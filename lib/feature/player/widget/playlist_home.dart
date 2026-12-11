@@ -141,7 +141,7 @@ class _PlaylistHomeState extends State<PlaylistHome> {
                                       : audio.resumeAudio();
                                 } else if (audio.playlist.isEmpty) {
                                   Fluttertoast.showToast(
-                                    msg: 'Playlist is empty',
+                                    msg: context.s.playlistEmpty,
                                   );
                                 } else {
                                   context
@@ -955,15 +955,16 @@ class _NewPlaylistState extends State<_NewPlaylist> {
   }
 
   List<String> _optionLabel(NewPlaylistOption option) {
+    final s = context.s;
     switch (option) {
       case NewPlaylistOption.blank:
-        return ['Empty', 'Add episodes later'];
+        return [s.playlistOptionEmpty, s.playlistOptionEmptyDes];
       case NewPlaylistOption.random10:
-        return ['Randon 10', 'Add 10 random episodes to playlists'];
+        return [s.playlistOptionRandom10, s.playlistOptionRandom10Des];
       case NewPlaylistOption.latest10:
-        return ['Latest 10', 'Add 10 latest updated episodes to playlist'];
+        return [s.playlistOptionLatest10, s.playlistOptionLatest10Des];
       case NewPlaylistOption.folder:
-        return ['Local folder', 'Choose a local folder'];
+        return [s.localFolder, s.playlistOptionLocalFolderDes];
     }
   }
 

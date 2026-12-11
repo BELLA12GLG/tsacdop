@@ -1,825 +1,858 @@
 {
-    "@@locale": "zh-Hans",
-    "add": "订阅",
-    "@add": {
-        "description": "Subscribe new podcast"
-    },
-    "addEpisodeGroup": "{count, plural, zero{} other{{groupName}分组{count}集节目添加到播放列表}}",
-    "@addEpisodeGroup": {
-        "placeholders": {
-            "groupName": {}
-        }
-    },
-    "addNewEpisodeAll": "{count, plural, zero{} other{{count}集节目添加到播放列表}}",
-    "addNewEpisodeTooltip": "添加更新节目到播放列表",
-    "addSomeGroups": "请添加分组",
-    "@addSomeGroups": {
-        "description": "Please add new groups"
-    },
-    "all": "全部",
-    "autoDownload": "自动下载",
-    "back": "返回",
-    "boostVolume": "增强声音",
-    "@boostVolume": {
-        "description": "Boost volume in player widget."
-    },
-    "buffering": "缓冲中",
-    "cancel": "取消",
-    "cellularConfirm": "流量确认",
-    "cellularConfirmDes": "您确定使用流量下载吗",
-    "changeLayout": "修改布局",
-    "changelog": "更新日志",
-    "chooseA": "选择",
-    "clear": "清除",
-    "clearAll": "清除全部",
-    "@clearAll": {
-        "description": "Clear all episodes in playlist."
-    },
-    "color": "颜色",
-    "confirm": "确认",
-    "createNewPlaylist": "创建播放列表",
-    "darkMode": "夜晚模式",
-    "daysAgo": "{count, plural, zero{今天} other{{count}天前}}",
-    "daysCount": "{count, plural, zero{从不} other{{count}天}}",
-    "defaultQueueReminder": "此为默认播放列表，无法删除。",
-    "@defaultQueueReminder": {
-        "description": "Remind user that default queue can't be removed."
-    },
-    "defaultSearchEngine": "默认播客搜索引擎",
-    "defaultSearchEngineDes": "选择默认播客搜索引擎",
-    "@defaultSearchEngineDes": {
-        "description": "Choose the default podcast search engine"
-    },
-    "delete": "删除",
-    "developer": "关于我",
-    "@developer": {
-        "description": "Can also translate to About me"
-    },
-    "dismiss": "忽略",
-    "done": "完成",
-    "download": "下载",
-    "downloaded": "已下载",
-    "downloadRemovedToast": "下载已删除",
-    "downloadStart": "下载中",
-    "@downloadStart": {
-        "description": "Toast of downloading"
-    },
-    "editGroupName": "修改组名",
-    "endOfEpisode": "节目结束",
-    "episode": "{count, plural, zero{} other{节目}}",
-    "fastForward": "快进",
-    "fastRewind": "快退",
-    "featureDiscoveryEditGroup": "点击修改分组",
-    "featureDiscoveryEditGroupDes": "您可以修改分组名或者删除分组，注意 Home 分组无法修改，也不能被删除。",
-    "featureDiscoveryEpisode": "节目界面",
-    "featureDiscoveryEpisodeDes": "您可以长按播放节目或者添加节目到播放列表。",
-    "featureDiscoveryEpisodeTitle": "您可以长按快速播放节目",
-    "featureDiscoveryGroup": "点击添加分组",
-    "featureDiscoveryGroupDes": "新订阅播客默认分组为 Home，您可以添加新的分组，移动播客到新的分组，每个播客可以被添加到多个分组。",
-    "featureDiscoveryGroupPodcast": "长按可以移动播客位置",
-    "featureDiscoveryGroupPodcastDes": "您可以点击对播客进行设置，或者长按重新排序。",
-    "featureDiscoveryOMPL": "点击导入 OPML",
-    "featureDiscoveryOMPLDes": "在这里您可以导入OPML文件，打开设置页面，或者刷新所有播客。",
-    "featureDiscoveryPlaylist": "点击打开播放列表",
-    "featureDiscoveryPlaylistDes": "您可以添加节目到播放列表，节目在播放后将会从播放列表自动移除。",
-    "featureDiscoveryPodcast": "播客界面",
-    "featureDiscoveryPodcastDes": "您可以点击“查看所有”新增或管理分组。",
-    "featureDiscoveryPodcastTitle": "您可以通过上下滑动切换分组",
-    "featureDiscoverySearch": "点击搜索播客",
-    "featureDiscoverySearchDes": "您可以通过搜索播客名称、关键字或者RSS链接订阅播客。",
-    "feedbackEmail": "发送邮件",
-    "feedbackGithub": "提交Issue",
-    "feedbackPlay": "Play评价",
-    "@feedbackPlay": {
-        "description": "Rate on Google Play Store.\nUser can tap to open play link."
-    },
-    "feedbackTelegram": "加入小组",
-    "filter": "过滤",
-    "fonts": "字体",
-    "fontStyle": "字体风格",
-    "from": "自{time}",
-    "@from": {
-        "placeholders": {
-            "time": {}
-        }
-    },
-    "goodNight": "晚安",
-    "gpodderLoginDes": "恭喜！您已经成功绑定 gpodder.net 账号，Tsacdop 将会自动同步您的订阅到 gpodder.net 账户。",
-    "groupExisted": "组名已使用",
-    "@groupExisted": {
-        "description": "Group name validate in add group dialog. User can't add group with same name."
-    },
-    "groupFilter": "分组",
-    "groupRemoveConfirm": "您确认要移除该分组吗？播客将被移动到 Home 分组。",
-    "groups": "{count, plural, zero{分组} other{分组}}",
-    "hideListenedSetting": "隐藏已收听",
-    "hidePodcastDiscovery": "隐藏播客推荐",
-    "@hidePodcastDiscovery": {
-        "description": "Hide podcast discovery"
-    },
-    "hidePodcastDiscoveryDes": "在搜索页面隐藏播客推荐",
-    "homeGroupsSeeAll": "查看全部",
-    "homeMenuPlaylist": "播放列表",
-    "homeSubMenuSortBy": "排序",
-    "homeTabMenuFavotite": "收藏",
-    "homeTabMenuRecent": "最近更新",
-    "homeToprightMenuAbout": "关于",
-    "homeToprightMenuImportOMPL": "导入OPML",
-    "homeToprightMenuRefreshAll": "全部刷新",
-    "hostedOn": "平台 {host}",
-    "@hostedOn": {
-        "placeholders": {
-            "host": {}
-        }
-    },
-    "hoursAgo": "{count, plural, zero{刚刚} other{{count}小时前}}",
-    "hoursCount": "{count, plural, zero{0小时} other{{count} 小时}}",
-    "import": "导入",
-    "intergateWith": "绑定 {service}",
-    "@intergateWith": {
-        "description": "Integrate with",
-        "placeholders": {
-            "service": {}
-        }
-    },
-    "introFourthPage": "您可以长按节目打开快捷菜单。",
-    "introSecondPage": "您可以通过搜索订阅播客，也可以直接导入OPML文件。",
-    "introThirdPage": "您可以创建分组，上下滑动切换分组。",
-    "invalidName": "用户名错误",
-    "lastUpdate": "最近更新",
-    "@lastUpdate": {
-        "description": "gpodder.net update"
-    },
-    "later": "稍后",
-    "lightMode": "明亮模式",
-    "like": "喜欢",
-    "liked": "已收藏",
-    "likeDate": "收藏日期",
-    "@likeDate": {
-        "description": "Favorite tab, sort by like date."
-    },
-    "listen": "收听",
-    "listened": "已收听",
-    "loadMore": "加载更多",
-    "loggedInAs": "使用{userName}登入",
-    "@loggedInAs": {
-        "description": "gpodder.net",
-        "placeholders": {
-            "userName": {}
-        }
-    },
-    "login": "登入",
-    "@login": {
-        "description": "gpodder.net login"
-    },
-    "loginFailed": "登入失败",
-    "logout": "注销",
-    "@logout": {
-        "description": "gpodder.net logout"
-    },
-    "mark": "标记",
-    "@mark": {
-        "description": "In listen history page, if a episode is marked as listened."
-    },
-    "markConfirm": "确认标记",
-    "markConfirmContent": "是否确认标记全部节目为已收听？",
-    "markListened": "标记已收听",
-    "markNotListened": "标记为未收听",
-    "menu": "菜单",
-    "menuAllPodcasts": "所有订阅",
-    "menuMarkAllListened": "标记所有已收听",
-    "menuViewRSS": "查看 RSS",
-    "menuVisitSite": "访问网站",
-    "minsAgo": "{count, plural, zero{刚刚} other{{count}分钟前}}",
-    "minsCount": "{count, plural, zero{0分钟} other{{count}分钟}}",
-    "network": "网络",
-    "neverAutoUpdate": "无需自动更新",
-    "@neverAutoUpdate": {
-        "description": "Never auto  update in podcast settings."
-    },
-    "newestFirst": "由新到旧",
-    "newGroup": "创建分组",
-    "next": "下一步",
-    "noEpisodeDownload": "暂无下载节目",
-    "noEpisodeFavorite": "暂无收藏节目",
-    "noEpisodeRecent": "暂无节目",
-    "noPodcastGroup": "分组无播客",
-    "noShownote": "节目简介暂未收到。",
-    "@noShownote": {
-        "description": "Means this episode have no show notes."
-    },
-    "notificaitonFatch": "获取数据 {title}",
-    "notificationNetworkError": "订阅失败，网络错误 {title}",
-    "@notificationNetworkError": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "notificationSetting": "通知栏",
-    "notificationSubscribe": "订阅 {title}",
-    "@notificationSubscribe": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "notificationSubscribeExisted": "订阅失败，播客已存在 {title}",
-    "@notificationSubscribeExisted": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "notificationSuccess": "订阅成功 {title}",
-    "@notificationSuccess": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "notificationUpdate": "更新 {title}",
-    "@notificationUpdate": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "notificationUpdateError": "更新失败 {title}",
-    "@notificationUpdateError": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "oldestFirst": "由旧到新",
-    "passwdRequired": "密码为空",
-    "password": "密码",
-    "pause": "暂停",
-    "play": "播放",
-    "playback": "播放控制",
-    "player": "播放器",
-    "playerHeightMed": "中",
-    "playerHeightShort": "低",
-    "playerHeightTall": "高",
-    "playing": "正在播放",
-    "playlistExisted": "播放列表已存在",
-    "@playlistExisted": {
-        "description": "Error string when creating new playlist."
-    },
-    "playlistNameEmpty": "播放列表名为空",
-    "@playlistNameEmpty": {
-        "description": "Error string when creating new playlist."
-    },
-    "playlists": "播放列表",
-    "@playlists": {
-        "description": "Title for playlists tab."
-    },
-    "playNext": "下一首",
-    "@playNext": {
-        "description": "Popup menu for episode."
-    },
-    "playNextDes": "添加节目到播放列表的顶部",
-    "@playNextDes": {
-        "description": "Description for next play."
-    },
-    "plugins": "插件",
-    "podcast": "{count, plural, zero{} other{播客}}",
-    "podcastSubscribed": "播客已订阅",
-    "popupMenuDownloadDes": "下载节目",
-    "popupMenuLaterDes": "添加到播放列表",
-    "popupMenuLikeDes": "添加到收藏",
-    "popupMenuMarkDes": "设置为已收听",
-    "popupMenuPlayDes": "播放节目",
-    "privacyPolicy": "隐私条款",
-    "published": "{date}上线",
-    "@published": {
-        "placeholders": {
-            "date": {}
-        }
-    },
-    "publishedDaily": "每日更新",
-    "publishedMonthly": "每月更新",
-    "publishedWeekly": "每周更新",
-    "@publishedWeekly": {
-        "description": "In search podcast detail page."
-    },
-    "publishedYearly": "每年更新",
-    "queue": "队列",
-    "@queue": {
-        "description": "Queue"
-    },
-    "recoverSubscribe": "恢复订阅",
-    "@recoverSubscribe": {
-        "description": "User can recover subscribe podcast after remove it in subscribe history page."
-    },
-    "refresh": "刷新",
-    "@refresh": {
-        "description": "Refresh"
-    },
-    "refreshArtwork": "更新头像",
-    "refreshStarted": "刷新中",
-    "@refreshStarted": {
-        "description": "Toast for refresh"
-    },
-    "remove": "移除",
-    "@remove": {
-        "description": "Remove not \"removed\". \nRemove a podcast or a group."
-    },
-    "removeConfirm": "取消订阅",
-    "@removeConfirm": {
-        "description": "unsubscribe podcast dialog"
-    },
-    "removedAt": "{date}移除",
-    "@removedAt": {
-        "description": "For example ：Removed at 2020.10.10",
-        "placeholders": {
-            "date": {}
-        }
-    },
-    "removeNewMark": "移除New标记",
-    "@removeNewMark": {
-        "description": "Remove new mark for new episodes."
-    },
-    "removePodcastDes": "您确认要取消订阅吗？",
-    "save": "保存",
-    "schedule": "定时",
-    "search": "搜索",
-    "searchEpisode": "搜索节目",
-    "searchHelper": "请输入播客名，关键字或者RSS链接。",
-    "searchInvalidRss": "RSS 链接错误",
-    "searchPodcast": "搜索播客",
-    "secCount": "{count, plural, zero{0 秒} other{{count} 秒}}",
-    "secondsAgo": "{count, plural, zero{刚刚} other{{count}秒前}}",
-    "selected": "已选择 {count} 项",
-    "@selected": {
-        "placeholders": {
-            "count": {}
-        }
-    },
-    "settings": "设置",
-    "settingsAccentColor": "次要颜色",
-    "settingsAccentColorDes": "包括溢出颜色",
-    "settingsAppearance": "界面",
-    "settingsAppearanceDes": "颜色与主题",
-    "settingsAppIntro": "引导页",
-    "settingsAudioCache": "播放缓存",
-    "settingsAudioCacheDes": "播放缓存设置",
-    "settingsAutoDelete": "自动删除下载节目",
-    "settingsAutoDeleteDes": "默认 30 天",
-    "settingsAutoPlayDes": "自动播放下一节目",
-    "settingsBackup": "备份",
-    "settingsBackupDes": "备份应用数据",
-    "settingsBoostVolume": "声音增强水平",
-    "settingsBoostVolumeDes": "修改声音增强水平",
-    "settingsDefaultGrid": "默认布局",
-    "settingsDefaultGridDownload": "下载页",
-    "settingsDefaultGridFavorite": "收藏页",
-    "settingsDefaultGridPodcast": "播客页",
-    "settingsDefaultGridRecent": "最近页",
-    "settingsDiscovery": "再次功能介绍",
-    "@settingsDiscovery": {
-        "description": "Reset feature discovery state. User tap it and restart app, will see features tutorial again."
-    },
-    "settingsDownloadPosition": "下载位置",
-    "@settingsDownloadPosition": {
-        "description": "Choose folder for downloads."
-    },
-    "settingsEnableSyncing": "开启自动更新",
-    "settingsEnableSyncingDes": "在后台更新所有订阅播客",
-    "settingsExportDes": "导出及恢复所有设置项",
-    "settingsFastForwardSec": "快进时间",
-    "settingsFastForwardSecDes": "修改播放器快进时间",
-    "settingsFeedback": "反馈",
-    "settingsFeedbackDes": "意见与建议",
-    "settingsHistory": "历史记录",
-    "settingsHistoryDes": "收听记录",
-    "settingsInfo": "信息",
-    "settingsInterface": "界面",
-    "settingsLanguages": "语言",
-    "settingsLanguagesDes": "设置语言",
-    "settingsLayout": "布局",
-    "settingsLayoutDes": "应用布局",
-    "settingsLibraries": "开源",
-    "settingsLibrariesDes": "开源项目使用",
-    "settingsManageDownload": "下载管理",
-    "settingsManageDownloadDes": "管理下载节目文件",
-    "settingsMarkListenedSkip": "跳过后标记为已收听",
-    "@settingsMarkListenedSkip": {
-        "description": "Mark episode as listened when skipped to next."
-    },
-    "settingsMarkListenedSkipDes": "当节目被跳过时自动标记为已收听",
-    "settingsMenuAutoPlay": "自动播放下一节目",
-    "settingsNetworkCellular": "蜂窝数据确认",
-    "settingsNetworkCellularAuto": "是否用蜂窝数据自动下载",
-    "settingsNetworkCellularAutoDes": "你可以在分组管理页面设置自动下载",
-    "settingsNetworkCellularDes": "在使用蜂窝数据下载前确认",
-    "settingsPlayDes": "播放列表和播放器",
-    "settingsPlayerHeight": "播放器高度",
-    "settingsPlayerHeightDes": "您可以修改播放器高度",
-    "settingsPopupMenu": "节目弹出菜单",
-    "settingsPopupMenuDes": "修改节目弹出菜单",
-    "settingsPrefrence": "首选项",
-    "settingsRealDark": "极黑",
-    "settingsRealDarkDes": "如果夜不够黑，请开启",
-    "settingsRewindSec": "快退时间",
-    "settingsRewindSecDes": "修改播放器快退时间",
-    "settingsSpeeds": "播放速度",
-    "@settingsSpeeds": {
-        "description": "Playback speeds setting."
-    },
-    "settingsSpeedsDes": "设置播放速度选项",
-    "@settingsSpeedsDes": {
-        "description": "Playback speed setting description"
-    },
-    "settingsSTAuto": "自动睡眠模式",
-    "settingsSTAutoDes": "定期开启睡眠模式",
-    "settingsSTDefaultTime": "默认时长",
-    "settingsSTDefautTimeDes": "睡眠模式默认时长",
-    "settingsSTMode": "自动睡眠模式默认时长",
-    "settingsStorageDes": "管理缓存和下载空间",
-    "settingsSyncing": "同步",
-    "settingsSyncingDes": "在后台更新播客",
-    "settingsTapToOpenPopupMenu": "轻点打开弹出菜单",
-    "settingsTapToOpenPopupMenuDes": "开启后您需长按打开节目页",
-    "settingsTheme": "主题",
-    "settingStorage": "储存空间",
-    "settingsUpdateInterval": "更新频率",
-    "settingsUpdateIntervalDes": "默认 24 小时",
-    "share": "分享",
-    "showNotesFonts": "节目简介字体",
-    "size": "大小",
-    "skipSecondsAtEnd": "结束跳过秒数",
-    "skipSecondsAtStart": "开头跳过秒数",
-    "skipSilence": "跳过无声",
-    "@skipSilence": {
-        "description": "Feature skip silence"
-    },
-    "skipToNext": "下一首",
-    "sleepTimer": "睡眠模式",
-    "status": "状态",
-    "@status": {
-        "description": "gpodder.net status"
-    },
-    "statusAuthError": "验证错误",
-    "@statusAuthError": {
-        "description": "Sync error"
-    },
-    "statusFail": "失败",
-    "@statusFail": {
-        "description": "Sync fail"
-    },
-    "statusSuccess": "成功",
-    "@statusSuccess": {
-        "description": "Sync status"
-    },
-    "stop": "停止",
-    "subscribe": "订阅",
-    "subscribeExportDes": "导出 OPML 文件",
-    "syncNow": "立即同步",
-    "systemDefault": "系统默认",
-    "timeLastPlayed": "上次播放{time}",
-    "@timeLastPlayed": {
-        "description": "Show last time stop position  in player when a episode have been played.",
-        "placeholders": {
-            "time": {}
-        }
-    },
-    "timeLeft": "剩余 {time}",
-    "@timeLeft": {
-        "placeholders": {
-            "time": {}
-        }
-    },
-    "to": "到{time}",
-    "@to": {
-        "placeholders": {
-            "time": {}
-        }
-    },
-    "toastAddPlaylist": "添加到播放列表",
-    "toastDiscovery": "重启应用后可查看",
-    "@toastDiscovery": {
-        "description": "Toast displayed when user tap Discovery Features Again in settings page."
-    },
-    "toastFileError": "文件错误，导入失败",
-    "toastFileNotValid": "文件错误",
-    "toastHomeGroupNotSupport": "Home 分组不支持此功能",
-    "toastImportSettingsSuccess": "导入设置成功",
-    "toastOneGroup": "请至少选择一个分组",
-    "toastPodcastRecovering": "恢复中，请稍后",
-    "@toastPodcastRecovering": {
-        "description": "Resubscribe removed podcast"
-    },
-    "toastReadFile": "读取文件成功",
-    "toastRecoverFailed": "恢复订阅失败",
-    "@toastRecoverFailed": {
-        "description": "Resubscribe removed podast"
-    },
-    "toastRemovePlaylist": "从播放列表移除",
-    "toastSettingSaved": "设置已保存",
-    "toastTimeEqualEnd": "与结束时刻相同",
-    "@toastTimeEqualEnd": {
-        "description": "User can't choose the same time as schedule end time."
-    },
-    "toastTimeEqualStart": "与起始时刻相同",
-    "@toastTimeEqualStart": {
-        "description": "User can't choose the same time as schedule start time."
-    },
-    "translators": "翻译者",
-    "understood": "了解",
-    "undo": "撤销",
-    "unlike": "取消喜欢",
-    "unliked": "从收藏移除",
-    "updateDate": "更新日期",
-    "updateEpisodesCount": "{count, plural, zero{未有更新} other{更新 {count} 集节目}}",
-    "updateFailed": "更新失败",
-    "username": "用户名",
-    "usernameRequired": "用户名为空",
-    "useWallpaperTheme": "",
-    "useWallpaperThemeDes": "",
-    "version": "版本：{version}",
-    "@version": {
-        "placeholders": {
-            "version": {}
-        }
-    },
-    "sleepTimerCancel": "",
-    "moreOptions": "",
-    "deleted": "",
-    "keepAndroidOpenDes": "",
-    "settingsRequirementsAll": "",
-    "settingsNewEpisodesMarkDuplicate": "",
-    "settingsLegacy": "",
-    "close": "",
-    "newPlain": "",
-    "@newPlain": {
-        "description": "Word to describe a new episode (and use in filterType)"
-    },
-    "settingsBackupConfirmationDatabaseOverwrite": "",
-    "deviceStorage": "",
-    "@deviceStorage": {
-        "description": "Refers to files stored on user's device."
-    },
-    "settingsTrueBlackDes": "",
-    "settingsNewEpisodesMarkNewPodcast": "",
-    "settingsPlaybackDes": "",
-    "settingsRequirements": "",
-    "settingsBackupDatabasePlaylists": "",
-    "settingsNewEpisodesUnmarkDes": "",
-    "sleepTimerStart": "",
-    "@sleepTimerStart": {
-        "description": "The timer length is displayed underneath."
-    },
-    "settingsDownloads": "",
-    "settingsBackupDatabaseHistory": "",
-    "settingsBackupDatabase": "",
-    "toastBackupRestoreFailure": "",
-    "subscribed": "",
-    "vpn": "",
-    "welcome": "",
-    "settingsNewEpisodesMarkDes": "",
-    "settingsSTWaitEpisodeEnd": "",
-    "settingsBackupDatabaseBackupFile": "",
-    "skipToPrevious": "",
-    "settingsUseSystemAccentColor": "",
-    "settingsDefaultFilterAndroidAuto": "",
-    "keepAndroidOpen": "",
-    "searchWeb": "",
-    "settingsAutoDownloadOnForbidden": "",
-    "mobileData": "",
-    "settingsPlayerState": "",
-    "settingsAutoDeleteAfterTime": "",
-    "@settingsAutoDeleteAfterTime": {
-        "description": "Settings item, displayed alongide a day count picker."
-    },
-    "settingsInterfaceDes": "",
-    "downloadDate": "",
-    "@downloadDate": {
-        "description": "Download Date sort order"
-    },
-    "downloading": "",
-    "settingsNewEpisodesUnmarkWaitSyncDes": "",
-    "settingsDiscoveryDes": "",
-    "settingsSTWaitEpisodeEndDes": "",
-    "translate": "",
-    "sortBy": "",
-    "yearsCount": "",
-    "settingsDownloadAskOnForbidden": "",
-    "settingsHomeTabName": "",
-    "settingsEpisodeManagement": "",
-    "before": "",
-    "@before": {
-        "description": "Used in a button to select episodes before the selected one(s) on a list. Not used for time"
-    },
-    "settingsBackupDatabaseBackupFileDes": "",
-    "settingsDefaultFilters": "",
-    "settingsRequirementsDes": "",
-    "@settingsRequirementsDes": {
-        "description": "Displayed alongside buttons to pick 'All' or 'Any'."
-    },
-    "haptics": "",
-    "@haptics": {
-        "description": "Haptic Feedback (vibrations)"
-    },
-    "scheduleDisabled": "",
-    "settingsNewEpisodes": "",
-    "settingsHomeTabs": "",
-    "settingsBackupCategoriesDes": "",
-    "settingsBackupPasswordDes": "",
-    "none": "",
-    "@none": {
-        "description": "Indicates that no option was selected among the given options."
-    },
-    "wifi": "",
-    "settingsHomeTabAdd": "",
-    "localEpisodeDescription": "",
-    "@localEpisodeDescription": {
-        "placeholders": {
-            "filePath": {}
-        }
-    },
-    "monthsCount": "",
-    "settingsPlayback": "",
-    "settingsNewEpisodesUnmarkWaitSync": "",
-    "settingsFullStop": "",
-    "localFolder": "",
-    "@localFolder": {
-        "description": "Podcast name for episodes imported from audio files on device"
-    },
-    "unsupported": "",
-    "settingsBackupConfirmationSettingsOverwrite": "",
-    "playlistExists": "",
-    "settingsBackupDatabaseCategoriesDes": "",
-    "settingsAutoDownloadNewPodcastDes": "",
-    "settingsLookAndFeel": "",
-    "settingsAutoDeleteAfterPlayed": "",
-    "sleepTimerExpireAt": "",
-    "@sleepTimerExpireAt": {
-        "description": "The time (as in time of day) at which the sleep timer will end."
-    },
-    "settingsMediaControls": "",
-    "settingsNewEpisodesMarkAge": "",
-    "settingsBackupCategoriesImportDes": "",
-    "interaction": "",
-    "@interaction": {
-        "description": "Interaction setting menu section title"
-    },
-    "settingsColors": "",
-    "settingsSearchMode": "",
-    "settingsDefaultFilterAndroidAutoDes": "",
-    "filterType": "",
-    "@filterType": {
-        "description": "To use with different episode filter types. Noun, not verb. Ex: {Downloaded} Filter, {Played} Filter, {Group} Filter...",
-        "placeholders": {
-            "type": {}
-        }
-    },
-    "displayVersion": "",
-    "@displayVersion": {
-        "description": "The version of an episode displayed by default. Used with filterType."
-    },
-    "settingsBackupConfirmationDatabaseReset": "",
-    "settingsLanguage": "",
-    "settingsDownloadsDes": "",
-    "settingsNewEpisodesUnmarkInteractedDes": "",
-    "developerOriginal": "",
-    "settingsBackupDatabasePodcasts": "",
-    "settingsNewEpisodesUnmarkPlayed": "",
-    "searchEngine": "",
-    "settingsAutoDownloadDes": "",
-    "suggestName": "",
-    "deselectAll": "",
-    "settingsAutoDownloadNewPodcast": "",
-    "syncStarted": "",
-    "neverAutoUpdateDes": "",
-    "opmlFile": "",
-    "getStarted": "",
-    "settingsHomeTabNew": "",
-    "networkErrorDNS": "",
-    "@networkErrorDNS": {
-        "description": "Notify the user that the host address couldn't be found."
-    },
-    "sleepTimerWait": "",
-    "settingsNewEpisodesUnmarkPlayedDes": "",
-    "settingsRequirementsAny": "",
-    "searchApi": "",
-    "forward": "",
-    "settingsNewEpisodesMarkUnseenDes": "",
-    "settingsBackupCategories": "",
-    "settingsNewEpisodesUnmarkAge": "",
-    "details": "",
-    "sync": "",
-    "capitalDefault": "",
-    "settingsNewEpisodesUnmark": "",
-    "deletedPodcastDesc": "",
-    "between": "",
-    "@between": {
-        "description": "Used in a button to select episodes between the selected one(s) on a list"
-    },
-    "settingsReset": "",
-    "notificationSubscribing": "",
-    "settingsPauseDownloadOnForbiddenConnectedDes": "",
-    "settingsAutoDownloadOnForbiddenDes": "",
-    "settingsForbiddenDownloadConnectionsDes": "",
-    "random": "",
-    "@random": {
-        "description": "Random sort order"
-    },
-    "settingsNewEpisodesMarkAgeDes": "",
-    "settingsSearchEngine": "",
-    "settingsForbiddenDownloadConnections": "",
-    "selectMode": "",
-    "globallyDisabled": "",
-    "@globallyDisabled": {
-        "description": "Indicates that a granular setting was disabled globally"
-    },
-    "settingsAutoDeleteAfterTimeDes": "",
-    "@settingsAutoDeleteAfterTimeDes": {
-        "description": "Settings item, displayed alongide a day count picker."
-    },
-    "settingsGeneral": "",
-    "settingsMediaControlsDes": "",
-    "settingsNewEpisodesDes": "",
-    "settingsNewEpisodesMarkDuplicateDes": "",
-    "loadAllSelected": "",
-    "@loadAllSelected": {
-        "description": "Tooltip for button that loads all episodes included in a selection."
-    },
-    "aboutDes": "",
-    "settingsNewEpisodesUnmarkAgeDes": "",
-    "disabled": "",
-    "settingsFullStopDes": "",
-    "removeDownload": "",
-    "satellite": "",
-    "settingsNewEpisodesMarkUnseen": "",
-    "sleepTimerWaitFor": "",
-    "@sleepTimerWaitFor": {
-        "description": "The time period the sleep timer will run for."
-    },
-    "syncFinished": "",
-    "settingsAutoSync": "",
-    "toastResetSuccessful": "",
-    "podcastList": "",
-    "settingsSearchApi": "",
-    "scheduleTime": "",
-    "@scheduleTime": {
-        "description": "For example 'Schedule: 21:50 - 06:30'",
-        "placeholders": {
-            "start": {},
-            "end": {}
-        }
-    },
-    "hapticsDes": "",
-    "@hapticsDes": {
-        "description": "Haptic Feedback settings item description"
-    },
-    "settingsDownloadAskOnForbiddenDes": "",
-    "settingsBackupLegacyFileDes": "",
-    "sortOrder": "",
-    "settingsBackupConfirmationSettingsReset": "",
-    "settingsNewEpisodesUnmarkInteracted": "",
-    "settingsManufacturerNotificationLayout": "",
-    "importingOpml": "",
-    "notificationAddingGroups": "",
-    "restartAppForEffect": "",
-    "@restartAppForEffect": {
-        "description": "Notify user that the change will take effect after app restart."
-    },
-    "localFolderDescription": "",
-    "settingsAutoDownload": "",
-    "localizationWeblate": "",
-    "loading": "",
-    "settingsAutoDeleteOldestIfTotalAboveDes": "",
-    "getStartedDes": "",
-    "settingsLookAndFeelDes": "",
-    "noEpisodesFound": "",
-    "settingsPauseDownloadOnForbiddenConnected": "",
-    "settingsBackupFile": "",
-    "settingsNewEpisodesMarkNewPodcastDes": "",
-    "settingsAutoSyncDes": "",
-    "newPlaylist": "",
-    "after": "",
-    "@after": {
-        "description": "Used in a button to select episodes after the selected one(s) on a list. Not used for time"
-    },
-    "apiSearch": "",
-    "settingsSyncingInterval": "",
-    "settingsBackupLegacyFile": "",
-    "settingsNewEpisodesMark": "",
-    "settingsAutoDeleteOldestIfTotalAbove": "",
-    "@settingsAutoDeleteOldestIfTotalAbove": {
-        "description": "Settings item, displayed alongside a storage size picker. (in 100 MiBs)"
-    },
-    "confirmation": "",
-    "settingsTrueBlack": "",
-    "searchInstructions": "",
-    "toastRestart": "",
-    "settingsBackupPassword": "",
-    "weeksCount": "",
-    "toastBackupRestoreSuccess": "",
-    "duration": "",
-    "@duration": {
-        "description": "Duration sort order"
-    },
-    "deletedEpisodeDesc": "",
-    "publishDate": "",
-    "@publishDate": {
-        "description": "Publish Date sort order"
-    },
-    "contribute": ""
+  "@@locale": "zh-Hans",
+  "add": "订阅",
+  "@add": {
+    "description": "Subscribe new podcast"
+  },
+  "addEpisodeGroup": "{count, plural, zero{} other{{groupName}分组{count}集节目添加到播放列表}}",
+  "@addEpisodeGroup": {
+    "placeholders": {
+      "groupName": {}
+    }
+  },
+  "addNewEpisodeAll": "{count, plural, zero{} other{{count}集节目添加到播放列表}}",
+  "addNewEpisodeTooltip": "添加更新节目到播放列表",
+  "addSomeGroups": "请添加分组",
+  "@addSomeGroups": {
+    "description": "Please add new groups"
+  },
+  "all": "全部",
+  "autoDownload": "自动下载",
+  "back": "返回",
+  "boostVolume": "增强声音",
+  "@boostVolume": {
+    "description": "Boost volume in player widget."
+  },
+  "buffering": "缓冲中",
+  "cancel": "取消",
+  "cellularConfirm": "流量确认",
+  "cellularConfirmDes": "您确定使用流量下载吗",
+  "changeLayout": "修改布局",
+  "changelog": "更新日志",
+  "chooseA": "选择",
+  "clear": "清除",
+  "clearAll": "清除全部",
+  "@clearAll": {
+    "description": "Clear all episodes in playlist."
+  },
+  "color": "颜色",
+  "confirm": "确认",
+  "createNewPlaylist": "创建播放列表",
+  "darkMode": "夜晚模式",
+  "daysAgo": "{count, plural, zero{今天} other{{count}天前}}",
+  "daysCount": "{count, plural, zero{从不} other{{count}天}}",
+  "defaultQueueReminder": "此为默认播放列表，无法删除。",
+  "@defaultQueueReminder": {
+    "description": "Remind user that default queue can't be removed."
+  },
+  "defaultSearchEngine": "默认播客搜索引擎",
+  "defaultSearchEngineDes": "选择默认播客搜索引擎",
+  "@defaultSearchEngineDes": {
+    "description": "Choose the default podcast search engine"
+  },
+  "delete": "删除",
+  "developer": "关于我",
+  "@developer": {
+    "description": "Can also translate to About me"
+  },
+  "dismiss": "忽略",
+  "done": "完成",
+  "download": "下载",
+  "downloaded": "已下载",
+  "downloadRemovedToast": "下载已删除",
+  "downloadStart": "下载中",
+  "@downloadStart": {
+    "description": "Toast of downloading"
+  },
+  "editGroupName": "修改组名",
+  "endOfEpisode": "节目结束",
+  "episode": "{count, plural, zero{} other{节目}}",
+  "fastForward": "快进",
+  "fastRewind": "快退",
+  "featureDiscoveryEditGroup": "点击修改分组",
+  "featureDiscoveryEditGroupDes": "您可以修改分组名或者删除分组，注意 Home 分组无法修改，也不能被删除。",
+  "featureDiscoveryEpisode": "节目界面",
+  "featureDiscoveryEpisodeDes": "您可以长按播放节目或者添加节目到播放列表。",
+  "featureDiscoveryEpisodeTitle": "您可以长按快速播放节目",
+  "featureDiscoveryGroup": "点击添加分组",
+  "featureDiscoveryGroupDes": "新订阅播客默认分组为 Home，您可以添加新的分组，移动播客到新的分组，每个播客可以被添加到多个分组。",
+  "featureDiscoveryGroupPodcast": "长按可以移动播客位置",
+  "featureDiscoveryGroupPodcastDes": "您可以点击对播客进行设置，或者长按重新排序。",
+  "featureDiscoveryOMPL": "点击导入 OPML",
+  "featureDiscoveryOMPLDes": "在这里您可以导入OPML文件，打开设置页面，或者刷新所有播客。",
+  "featureDiscoveryPlaylist": "点击打开播放列表",
+  "featureDiscoveryPlaylistDes": "您可以添加节目到播放列表，节目在播放后将会从播放列表自动移除。",
+  "featureDiscoveryPodcast": "播客界面",
+  "featureDiscoveryPodcastDes": "您可以点击“查看所有”新增或管理分组。",
+  "featureDiscoveryPodcastTitle": "您可以通过上下滑动切换分组",
+  "featureDiscoverySearch": "点击搜索播客",
+  "featureDiscoverySearchDes": "您可以通过搜索播客名称、关键字或者RSS链接订阅播客。",
+  "feedbackEmail": "发送邮件",
+  "feedbackGithub": "提交Issue",
+  "feedbackPlay": "Play评价",
+  "@feedbackPlay": {
+    "description": "Rate on Google Play Store.\nUser can tap to open play link."
+  },
+  "feedbackTelegram": "加入小组",
+  "filter": "过滤",
+  "fonts": "字体",
+  "fontStyle": "字体风格",
+  "from": "自{time}",
+  "@from": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "goodNight": "晚安",
+  "gpodderLoginDes": "恭喜！您已经成功绑定 gpodder.net 账号，Tsacdop 将会自动同步您的订阅到 gpodder.net 账户。",
+  "groupExisted": "组名已使用",
+  "@groupExisted": {
+    "description": "Group name validate in add group dialog. User can't add group with same name."
+  },
+  "groupFilter": "分组",
+  "groupRemoveConfirm": "您确认要移除该分组吗？播客将被移动到 Home 分组。",
+  "groups": "{count, plural, zero{分组} other{分组}}",
+  "hideListenedSetting": "隐藏已收听",
+  "hidePodcastDiscovery": "隐藏播客推荐",
+  "@hidePodcastDiscovery": {
+    "description": "Hide podcast discovery"
+  },
+  "hidePodcastDiscoveryDes": "在搜索页面隐藏播客推荐",
+  "homeGroupsSeeAll": "查看全部",
+  "homeMenuPlaylist": "播放列表",
+  "homeSubMenuSortBy": "排序",
+  "homeTabMenuFavotite": "收藏",
+  "homeTabMenuRecent": "最近更新",
+  "homeToprightMenuAbout": "关于",
+  "homeToprightMenuImportOMPL": "导入OPML",
+  "homeToprightMenuRefreshAll": "全部刷新",
+  "hostedOn": "平台 {host}",
+  "@hostedOn": {
+    "placeholders": {
+      "host": {}
+    }
+  },
+  "hoursAgo": "{count, plural, zero{刚刚} other{{count}小时前}}",
+  "hoursCount": "{count, plural, zero{0小时} other{{count} 小时}}",
+  "import": "导入",
+  "intergateWith": "绑定 {service}",
+  "@intergateWith": {
+    "description": "Integrate with",
+    "placeholders": {
+      "service": {}
+    }
+  },
+  "introFourthPage": "您可以长按节目打开快捷菜单。",
+  "introSecondPage": "您可以通过搜索订阅播客，也可以直接导入OPML文件。",
+  "introThirdPage": "您可以创建分组，上下滑动切换分组。",
+  "invalidName": "用户名错误",
+  "lastUpdate": "最近更新",
+  "@lastUpdate": {
+    "description": "gpodder.net update"
+  },
+  "later": "稍后",
+  "lightMode": "明亮模式",
+  "like": "喜欢",
+  "liked": "已收藏",
+  "likeDate": "收藏日期",
+  "@likeDate": {
+    "description": "Favorite tab, sort by like date."
+  },
+  "listen": "收听",
+  "listened": "已收听",
+  "loadMore": "加载更多",
+  "loggedInAs": "使用{userName}登入",
+  "@loggedInAs": {
+    "description": "gpodder.net",
+    "placeholders": {
+      "userName": {}
+    }
+  },
+  "login": "登入",
+  "@login": {
+    "description": "gpodder.net login"
+  },
+  "loginFailed": "登入失败",
+  "logout": "注销",
+  "@logout": {
+    "description": "gpodder.net logout"
+  },
+  "mark": "标记",
+  "@mark": {
+    "description": "In listen history page, if a episode is marked as listened."
+  },
+  "markConfirm": "确认标记",
+  "markConfirmContent": "是否确认标记全部节目为已收听？",
+  "markListened": "标记已收听",
+  "markNotListened": "标记为未收听",
+  "menu": "菜单",
+  "menuAllPodcasts": "所有订阅",
+  "menuMarkAllListened": "标记所有已收听",
+  "menuViewRSS": "查看 RSS",
+  "menuVisitSite": "访问网站",
+  "minsAgo": "{count, plural, zero{刚刚} other{{count}分钟前}}",
+  "minsCount": "{count, plural, zero{0分钟} other{{count}分钟}}",
+  "network": "网络",
+  "neverAutoUpdate": "无需自动更新",
+  "@neverAutoUpdate": {
+    "description": "Never auto  update in podcast settings."
+  },
+  "newestFirst": "由新到旧",
+  "newGroup": "创建分组",
+  "next": "下一步",
+  "noEpisodeDownload": "暂无下载节目",
+  "noEpisodeFavorite": "暂无收藏节目",
+  "noEpisodeRecent": "暂无节目",
+  "noPodcastGroup": "分组无播客",
+  "noShownote": "节目简介暂未收到。",
+  "@noShownote": {
+    "description": "Means this episode have no show notes."
+  },
+  "notificaitonFatch": "获取数据 {title}",
+  "notificationNetworkError": "订阅失败，网络错误 {title}",
+  "@notificationNetworkError": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "notificationSetting": "通知栏",
+  "notificationSubscribe": "订阅 {title}",
+  "@notificationSubscribe": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "notificationSubscribeExisted": "订阅失败，播客已存在 {title}",
+  "@notificationSubscribeExisted": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "notificationSuccess": "订阅成功 {title}",
+  "@notificationSuccess": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "notificationUpdate": "更新 {title}",
+  "@notificationUpdate": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "notificationUpdateError": "更新失败 {title}",
+  "@notificationUpdateError": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "oldestFirst": "由旧到新",
+  "passwdRequired": "密码为空",
+  "password": "密码",
+  "pause": "暂停",
+  "play": "播放",
+  "playback": "播放控制",
+  "player": "播放器",
+  "playerHeightMed": "中",
+  "playerHeightShort": "低",
+  "playerHeightTall": "高",
+  "playing": "正在播放",
+  "playlistExisted": "播放列表已存在",
+  "@playlistExisted": {
+    "description": "Error string when creating new playlist."
+  },
+  "playlistNameEmpty": "播放列表名为空",
+  "@playlistNameEmpty": {
+    "description": "Error string when creating new playlist."
+  },
+  "playlists": "播放列表",
+  "@playlists": {
+    "description": "Title for playlists tab."
+  },
+  "playNext": "下一首",
+  "@playNext": {
+    "description": "Popup menu for episode."
+  },
+  "playNextDes": "添加节目到播放列表的顶部",
+  "@playNextDes": {
+    "description": "Description for next play."
+  },
+  "plugins": "插件",
+  "podcast": "{count, plural, zero{} other{播客}}",
+  "podcastSubscribed": "播客已订阅",
+  "popupMenuDownloadDes": "下载节目",
+  "popupMenuLaterDes": "添加到播放列表",
+  "popupMenuLikeDes": "添加到收藏",
+  "popupMenuMarkDes": "设置为已收听",
+  "popupMenuPlayDes": "播放节目",
+  "privacyPolicy": "隐私条款",
+  "published": "{date}上线",
+  "@published": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "publishedDaily": "每日更新",
+  "publishedMonthly": "每月更新",
+  "publishedWeekly": "每周更新",
+  "@publishedWeekly": {
+    "description": "In search podcast detail page."
+  },
+  "publishedYearly": "每年更新",
+  "queue": "队列",
+  "@queue": {
+    "description": "Queue"
+  },
+  "recoverSubscribe": "恢复订阅",
+  "@recoverSubscribe": {
+    "description": "User can recover subscribe podcast after remove it in subscribe history page."
+  },
+  "refresh": "刷新",
+  "@refresh": {
+    "description": "Refresh"
+  },
+  "refreshArtwork": "更新头像",
+  "refreshStarted": "刷新中",
+  "@refreshStarted": {
+    "description": "Toast for refresh"
+  },
+  "remove": "移除",
+  "@remove": {
+    "description": "Remove not \"removed\". \nRemove a podcast or a group."
+  },
+  "removeConfirm": "取消订阅",
+  "@removeConfirm": {
+    "description": "unsubscribe podcast dialog"
+  },
+  "removedAt": "{date}移除",
+  "@removedAt": {
+    "description": "For example ：Removed at 2020.10.10",
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "removeNewMark": "移除New标记",
+  "@removeNewMark": {
+    "description": "Remove new mark for new episodes."
+  },
+  "removePodcastDes": "您确认要取消订阅吗？",
+  "save": "保存",
+  "schedule": "定时",
+  "search": "搜索",
+  "searchEpisode": "搜索节目",
+  "searchHelper": "请输入播客名，关键字或者RSS链接。",
+  "searchInvalidRss": "RSS 链接错误",
+  "searchPodcast": "搜索播客",
+  "secCount": "{count, plural, zero{0 秒} other{{count} 秒}}",
+  "secondsAgo": "{count, plural, zero{刚刚} other{{count}秒前}}",
+  "selected": "已选择 {count} 项",
+  "@selected": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "settings": "设置",
+  "settingsAccentColor": "次要颜色",
+  "settingsAccentColorDes": "包括溢出颜色",
+  "settingsAppearance": "界面",
+  "settingsAppearanceDes": "颜色与主题",
+  "settingsAppIntro": "引导页",
+  "settingsAudioCache": "播放缓存",
+  "settingsAudioCacheDes": "播放缓存设置",
+  "settingsAutoDelete": "自动删除下载节目",
+  "settingsAutoDeleteDes": "默认 30 天",
+  "settingsAutoPlayDes": "自动播放下一节目",
+  "settingsBackup": "备份",
+  "settingsBackupDes": "备份应用数据",
+  "settingsBoostVolume": "声音增强水平",
+  "settingsBoostVolumeDes": "修改声音增强水平",
+  "settingsDefaultGrid": "默认布局",
+  "settingsDefaultGridDownload": "下载页",
+  "settingsDefaultGridFavorite": "收藏页",
+  "settingsDefaultGridPodcast": "播客页",
+  "settingsDefaultGridRecent": "最近页",
+  "settingsDiscovery": "再次功能介绍",
+  "@settingsDiscovery": {
+    "description": "Reset feature discovery state. User tap it and restart app, will see features tutorial again."
+  },
+  "settingsDownloadPosition": "下载位置",
+  "@settingsDownloadPosition": {
+    "description": "Choose folder for downloads."
+  },
+  "settingsEnableSyncing": "开启自动更新",
+  "settingsEnableSyncingDes": "在后台更新所有订阅播客",
+  "settingsExportDes": "导出及恢复所有设置项",
+  "settingsFastForwardSec": "快进时间",
+  "settingsFastForwardSecDes": "修改播放器快进时间",
+  "settingsFeedback": "反馈",
+  "settingsFeedbackDes": "意见与建议",
+  "settingsHistory": "历史记录",
+  "settingsHistoryDes": "收听记录",
+  "settingsInfo": "信息",
+  "settingsInterface": "界面",
+  "settingsLanguages": "语言",
+  "settingsLanguagesDes": "设置语言",
+  "settingsLayout": "布局",
+  "settingsLayoutDes": "应用布局",
+  "settingsLibraries": "开源",
+  "settingsLibrariesDes": "开源项目使用",
+  "settingsManageDownload": "下载管理",
+  "settingsManageDownloadDes": "管理下载节目文件",
+  "settingsMarkListenedSkip": "跳过后标记为已收听",
+  "@settingsMarkListenedSkip": {
+    "description": "Mark episode as listened when skipped to next."
+  },
+  "settingsMarkListenedSkipDes": "当节目被跳过时自动标记为已收听",
+  "settingsMenuAutoPlay": "自动播放下一节目",
+  "settingsNetworkCellular": "蜂窝数据确认",
+  "settingsNetworkCellularAuto": "是否用蜂窝数据自动下载",
+  "settingsNetworkCellularAutoDes": "你可以在分组管理页面设置自动下载",
+  "settingsNetworkCellularDes": "在使用蜂窝数据下载前确认",
+  "settingsPlayDes": "播放列表和播放器",
+  "settingsPlayerHeight": "播放器高度",
+  "settingsPlayerHeightDes": "选择迷你播放器高度",
+  "settingsPopupMenu": "节目弹出菜单",
+  "settingsPopupMenuDes": "修改节目弹出菜单",
+  "settingsPrefrence": "首选项",
+  "settingsRealDark": "极黑",
+  "settingsRealDarkDes": "如果夜不够黑，请开启",
+  "settingsRewindSec": "快退时间",
+  "settingsRewindSecDes": "修改播放器快退时间",
+  "settingsSpeeds": "播放速度",
+  "@settingsSpeeds": {
+    "description": "Playback speeds setting."
+  },
+  "settingsSpeedsDes": "设置播放速度选项",
+  "@settingsSpeedsDes": {
+    "description": "Playback speed setting description"
+  },
+  "settingsSTAuto": "自动睡眠模式",
+  "settingsSTAutoDes": "定期开启睡眠模式",
+  "settingsSTDefaultTime": "默认时长",
+  "settingsSTDefautTimeDes": "睡眠模式默认时长",
+  "settingsSTMode": "自动睡眠模式默认时长",
+  "settingsStorageDes": "管理缓存和下载空间",
+  "settingsSyncing": "同步",
+  "settingsSyncingDes": "在后台更新播客",
+  "settingsTapToOpenPopupMenu": "轻点打开弹出菜单",
+  "settingsTapToOpenPopupMenuDes": "开启后您需长按打开节目页",
+  "settingsTheme": "主题",
+  "settingStorage": "储存空间",
+  "settingsUpdateInterval": "更新频率",
+  "settingsUpdateIntervalDes": "默认 24 小时",
+  "share": "分享",
+  "showNotesFonts": "节目简介字体",
+  "size": "大小",
+  "skipSecondsAtEnd": "结束跳过秒数",
+  "skipSecondsAtStart": "开头跳过秒数",
+  "skipSilence": "跳过无声",
+  "@skipSilence": {
+    "description": "Feature skip silence"
+  },
+  "skipToNext": "下一首",
+  "sleepTimer": "睡眠模式",
+  "status": "状态",
+  "@status": {
+    "description": "gpodder.net status"
+  },
+  "statusAuthError": "验证错误",
+  "@statusAuthError": {
+    "description": "Sync error"
+  },
+  "statusFail": "失败",
+  "@statusFail": {
+    "description": "Sync fail"
+  },
+  "statusSuccess": "成功",
+  "@statusSuccess": {
+    "description": "Sync status"
+  },
+  "stop": "停止",
+  "subscribe": "订阅",
+  "subscribeExportDes": "导出 OPML 文件",
+  "syncNow": "立即同步",
+  "systemDefault": "系统默认",
+  "timeLastPlayed": "上次播放{time}",
+  "@timeLastPlayed": {
+    "description": "Show last time stop position  in player when a episode have been played.",
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "timeLeft": "剩余 {time}",
+  "@timeLeft": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "to": "到{time}",
+  "@to": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "toastAddPlaylist": "添加到播放列表",
+  "toastDiscovery": "重启应用后可查看",
+  "@toastDiscovery": {
+    "description": "Toast displayed when user tap Discovery Features Again in settings page."
+  },
+  "toastFileError": "文件错误，导入失败",
+  "toastFileNotValid": "文件错误",
+  "toastHomeGroupNotSupport": "Home 分组不支持此功能",
+  "toastImportSettingsSuccess": "导入设置成功",
+  "toastOneGroup": "请至少选择一个分组",
+  "toastPodcastRecovering": "恢复中，请稍后",
+  "@toastPodcastRecovering": {
+    "description": "Resubscribe removed podcast"
+  },
+  "toastReadFile": "读取文件成功",
+  "toastRecoverFailed": "恢复订阅失败",
+  "@toastRecoverFailed": {
+    "description": "Resubscribe removed podast"
+  },
+  "toastRemovePlaylist": "从播放列表移除",
+  "toastSettingSaved": "设置已保存",
+  "toastTimeEqualEnd": "与结束时刻相同",
+  "@toastTimeEqualEnd": {
+    "description": "User can't choose the same time as schedule end time."
+  },
+  "toastTimeEqualStart": "与起始时刻相同",
+  "@toastTimeEqualStart": {
+    "description": "User can't choose the same time as schedule start time."
+  },
+  "translators": "翻译者",
+  "understood": "了解",
+  "undo": "撤销",
+  "unlike": "取消喜欢",
+  "unliked": "从收藏移除",
+  "updateDate": "更新日期",
+  "updateEpisodesCount": "{count, plural, zero{未有更新} other{更新 {count} 集节目}}",
+  "updateFailed": "更新失败",
+  "username": "用户名",
+  "usernameRequired": "用户名为空",
+  "useWallpaperTheme": "使用壁纸主题",
+  "useWallpaperThemeDes": "从壁纸提取主色调并应用到界面。",
+  "version": "版本：{version}",
+  "@version": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "sleepTimerCancel": "取消定时器",
+  "moreOptions": "更多选项",
+  "deleted": "已删除",
+  "keepAndroidOpenDes": "前往 keepandroidopen.org 了解更多并发出你的声音。",
+  "settingsRequirementsAll": "全部满足",
+  "settingsNewEpisodesMarkDuplicate": "重复版本",
+  "settingsLegacy": "设置（旧版）",
+  "close": "关闭",
+  "newPlain": "新",
+  "@newPlain": {
+    "description": "Word to describe a new episode (and use in filterType)"
+  },
+  "settingsBackupConfirmationDatabaseOverwrite": "确定要清空所选数据库分类并替换为备份数据吗？",
+  "deviceStorage": "设备存储",
+  "@deviceStorage": {
+    "description": "Refers to files stored on user's device."
+  },
+  "settingsTrueBlackDes": "在深色主题下使用纯黑背景表面",
+  "settingsNewEpisodesMarkNewPodcast": "新订阅播客",
+  "settingsPlaybackDes": "播放行为设置",
+  "settingsRequirements": "条件组合",
+  "settingsBackupDatabasePlaylists": "播放列表",
+  "settingsNewEpisodesUnmarkDes": "自动移除单集“新”标记的条件。",
+  "sleepTimerStart": "启动定时器",
+  "@sleepTimerStart": {
+    "description": "The timer length is displayed underneath."
+  },
+  "settingsDownloads": "下载",
+  "settingsBackupDatabaseHistory": "播放与订阅历史",
+  "settingsBackupDatabase": "数据库",
+  "toastBackupRestoreFailure": "备份恢复失败！",
+  "subscribed": "已订阅",
+  "vpn": "VPN",
+  "welcome": "欢迎使用 Tsacdop！",
+  "settingsNewEpisodesMarkDes": "同步后将单集标记为“新”的条件。",
+  "settingsSTWaitEpisodeEnd": "播完当前集后停止",
+  "settingsBackupDatabaseBackupFile": "数据库文件",
+  "skipToPrevious": "跳到上一集",
+  "settingsUseSystemAccentColor": "使用系统强调色",
+  "settingsDefaultFilterAndroidAuto": "Android Auto 筛选器",
+  "keepAndroidOpen": "Google 正试图限制你在手机上可以安装哪些应用。",
+  "searchWeb": "网页搜索",
+  "settingsAutoDownloadOnForbidden": "在受限网络下自动下载",
+  "mobileData": "移动数据",
+  "settingsPlayerState": "音频播放器状态",
+  "settingsAutoDeleteAfterTime": "删除旧下载",
+  "@settingsAutoDeleteAfterTime": {
+    "description": "Settings item, displayed alongide a day count picker."
+  },
+  "settingsInterfaceDes": "界面默认选项",
+  "downloadDate": "下载日期",
+  "@downloadDate": {
+    "description": "Download Date sort order"
+  },
+  "downloading": "正在下载",
+  "settingsNewEpisodesUnmarkWaitSyncDes": "仅在同步期间移除“新”标记。",
+  "settingsDiscoveryDes": "确定要重新启用“发现功能”吗？",
+  "settingsSTWaitEpisodeEndDes": "睡眠定时器到期后，等待当前播放的单集结束后再停止播放。",
+  "translate": "翻译",
+  "sortBy": "排序方式",
+  "yearsCount": "{count, plural, zero{{count} 年} one{{count} 年} other{{count} 年}}",
+  "settingsDownloadAskOnForbidden": "在受限网络下开始下载前询问",
+  "settingsHomeTabName": "标签页名称",
+  "settingsEpisodeManagement": "单集管理",
+  "before": "之前",
+  "@before": {
+    "description": "Used in a button to select episodes before the selected one(s) on a list. Not used for time"
+  },
+  "settingsBackupDatabaseBackupFileDes": "导出、导入和重置应用数据。",
+  "settingsDefaultFilters": "默认筛选器",
+  "settingsRequirementsDes": "除上述条件外，需全部满足或满足以下任一条件。",
+  "@settingsRequirementsDes": {
+    "description": "Displayed alongside buttons to pick 'All' or 'Any'."
+  },
+  "haptics": "触感反馈",
+  "@haptics": {
+    "description": "Haptic Feedback (vibrations)"
+  },
+  "scheduleDisabled": "定时计划已禁用。",
+  "settingsNewEpisodes": "新单集",
+  "settingsHomeTabs": "首页标签页",
+  "settingsBackupCategoriesDes": "选择要导出、导入或重置的设置分类。",
+  "settingsBackupPasswordDes": "可选密码，用于导出时加密备份或在导入时解密。",
+  "none": "无",
+  "@none": {
+    "description": "Indicates that no option was selected among the given options."
+  },
+  "wifi": "Wi-Fi",
+  "settingsHomeTabAdd": "添加新标签页",
+  "localEpisodeDescription": "位于 {filePath} 的本地单集",
+  "@localEpisodeDescription": {
+    "placeholders": {
+      "filePath": {}
+    }
+  },
+  "monthsCount": "{count, plural, zero{{count} 个月} one{{count} 个月} other{{count} 个月}}",
+  "settingsPlayback": "播放",
+  "settingsNewEpisodesUnmarkWaitSync": "等待下次同步",
+  "settingsFullStop": "完全停止",
+  "localFolder": "本地文件夹",
+  "@localFolder": {
+    "description": "Podcast name for episodes imported from audio files on device"
+  },
+  "unsupported": "不支持",
+  "settingsBackupConfirmationSettingsOverwrite": "确定要覆盖所选分类的当前设置吗？",
+  "playlistExists": "播放列表已存在",
+  "settingsBackupDatabaseCategoriesDes": "选择要导出、导入或重置的数据库分类。",
+  "settingsAutoDownloadNewPodcastDes": "新订阅播客的默认自动下载开关。",
+  "settingsLookAndFeel": "外观与体验",
+  "settingsAutoDeleteAfterPlayed": "删除已播放的下载",
+  "sleepTimerExpireAt": "到期时间",
+  "@sleepTimerExpireAt": {
+    "description": "The time (as in time of day) at which the sleep timer will end."
+  },
+  "settingsMediaControls": "通知栏媒体控制",
+  "settingsNewEpisodesMarkAge": "最大发布时间",
+  "settingsBackupCategoriesImportDes": "选择要导入的设置分类。",
+  "interaction": "交互",
+  "@interaction": {
+    "description": "Interaction setting menu section title"
+  },
+  "settingsColors": "颜色",
+  "settingsSearchMode": "默认使用网页搜索",
+  "settingsDefaultFilterAndroidAutoDes": "应用于 Android Auto 中可见媒体库的筛选器。仅显示前 108 项。",
+  "filterType": "{type}筛选",
+  "@filterType": {
+    "description": "To use with different episode filter types. Noun, not verb. Ex: {Downloaded} Filter, {Played} Filter, {Group} Filter...",
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "displayVersion": "显示版本",
+  "@displayVersion": {
+    "description": "The version of an episode displayed by default. Used with filterType."
+  },
+  "settingsBackupConfirmationDatabaseReset": "确定要重置所选数据库分类吗？",
+  "settingsLanguage": "语言",
+  "settingsDownloadsDes": "自动下载、自动删除与受限网络规则",
+  "settingsNewEpisodesUnmarkInteractedDes": "已打开单集详情或选中过该单集。",
+  "developerOriginal": "原作者",
+  "settingsBackupDatabasePodcasts": "播客、单集与分组",
+  "settingsNewEpisodesUnmarkPlayed": "已播放",
+  "searchEngine": "搜索引擎",
+  "settingsAutoDownloadDes": "当播客开启自动下载时，在同步后自动下载标记为“新”的单集。",
+  "suggestName": "为 Tsacdop-Fork 提议新名称！",
+  "deselectAll": "取消全选",
+  "settingsAutoDownloadNewPodcast": "默认自动下载",
+  "syncStarted": "同步已开始",
+  "neverAutoUpdateDes": "仍可单独手动同步该播客。",
+  "opmlFile": "OPML 文件",
+  "getStarted": "开始使用",
+  "settingsHomeTabNew": "新标签页",
+  "networkErrorDNS": "网络错误（DNS 问题）",
+  "@networkErrorDNS": {
+    "description": "Notify the user that the host address couldn't be found."
+  },
+  "sleepTimerWait": "等待单集播完",
+  "settingsNewEpisodesUnmarkPlayedDes": "单集已播放。",
+  "settingsRequirementsAny": "满足任一",
+  "searchApi": "搜索 API",
+  "forward": "快进",
+  "settingsNewEpisodesMarkUnseenDes": "同步前该单集尚未存在于数据库中。",
+  "settingsBackupCategories": "分类",
+  "settingsNewEpisodesUnmarkAge": "最小发布时间",
+  "details": "详情",
+  "sync": "同步",
+  "capitalDefault": "默认",
+  "settingsNewEpisodesUnmark": "取消新单集标记",
+  "deletedPodcastDesc": "该播客已从数据库中删除",
+  "between": "介于",
+  "@between": {
+    "description": "Used in a button to select episodes between the selected one(s) on a list"
+  },
+  "settingsReset": "重置",
+  "notificationSubscribing": "正在订阅播客。",
+  "settingsPauseDownloadOnForbiddenConnectedDes": "当网络切换为受限连接时暂停所有下载；当受限连接结束时自动恢复。",
+  "settingsAutoDownloadOnForbiddenDes": "关闭后，在受限网络下触发的自动下载将立即暂停。",
+  "settingsForbiddenDownloadConnectionsDes": "根据上述规则，在所选网络连接下禁止下载。",
+  "random": "随机",
+  "@random": {
+    "description": "Random sort order"
+  },
+  "settingsNewEpisodesMarkAgeDes": "发布日期晚于…",
+  "settingsSearchEngine": "默认网页搜索引擎",
+  "settingsForbiddenDownloadConnections": "禁止下载的网络连接",
+  "selectMode": "选择模式",
+  "globallyDisabled": "全局已禁用",
+  "@globallyDisabled": {
+    "description": "Indicates that a granular setting was disabled globally"
+  },
+  "settingsAutoDeleteAfterTimeDes": "删除早于以下时间的下载…",
+  "@settingsAutoDeleteAfterTimeDes": {
+    "description": "Settings item, displayed alongide a day count picker."
+  },
+  "settingsGeneral": "通用",
+  "settingsMediaControlsDes": "按钮的排列位置可能因 Android 发行版、系统版本及所选按钮而异。",
+  "settingsNewEpisodesDes": "新单集判定条件。",
+  "settingsNewEpisodesMarkDuplicateDes": "同一单集的重复版本也可标记为新单集。",
+  "loadAllSelected": "加载全部已选",
+  "@loadAllSelected": {
+    "description": "Tooltip for button that loads all episodes included in a selection."
+  },
+  "aboutDes": "Tsacdop-Fork 是一款使用 Flutter 构建的优雅且高度可定制的播客播放器。",
+  "settingsNewEpisodesUnmarkAgeDes": "发布日期早于…",
+  "disabled": "已禁用",
+  "settingsFullStopDes": "按下停止按钮时彻底结束应用进程。",
+  "removeDownload": "移除下载",
+  "satellite": "卫星网络",
+  "settingsNewEpisodesMarkUnseen": "未见过",
+  "sleepTimerWaitFor": "等待时长（分钟）",
+  "@sleepTimerWaitFor": {
+    "description": "The time period the sleep timer will run for."
+  },
+  "syncFinished": "同步完成",
+  "settingsAutoSync": "自动同步",
+  "toastResetSuccessful": "重置成功！",
+  "podcastList": "播客列表",
+  "settingsSearchApi": "默认搜索 API",
+  "scheduleTime": "定时计划：{start} - {end}",
+  "@scheduleTime": {
+    "description": "For example 'Schedule: 21:50 - 06:30'",
+    "placeholders": {
+      "start": {},
+      "end": {}
+    }
+  },
+  "hapticsDes": "开关触感反馈并调整反馈强度。（需要设备支持）",
+  "@hapticsDes": {
+    "description": "Haptic Feedback settings item description"
+  },
+  "settingsDownloadAskOnForbiddenDes": "若未批准，则不会开始下载。",
+  "settingsBackupLegacyFileDes": "导入 v0.10 之前创建的备份。",
+  "sortOrder": "排序顺序",
+  "settingsBackupConfirmationSettingsReset": "确定要将所选分类的设置恢复为默认值吗？",
+  "settingsNewEpisodesUnmarkInteracted": "已交互",
+  "settingsManufacturerNotificationLayout": "厂商通知栏布局",
+  "importingOpml": "正在导入 OPML 文件。",
+  "notificationAddingGroups": "正在添加并整理分组。",
+  "restartAppForEffect": "重启应用以使更改生效。",
+  "@restartAppForEffect": {
+    "description": "Notify user that the change will take effect after app restart."
+  },
+  "localFolderDescription": "用于归集导入的本地音频文件的虚拟播客。",
+  "settingsAutoDownload": "全局自动下载",
+  "localizationWeblate": "得益于托管 Weblate 对开源项目的支持，你可以在上面协助完善本应用的本地化翻译。",
+  "loading": "正在加载",
+  "settingsAutoDeleteOldestIfTotalAboveDes": "当已下载音频总大小超过此上限时，将自动删除最旧的下载文件。",
+  "getStartedDes": "点击 {icon} 搜索播客",
+  "settingsLookAndFeelDes": "颜色、字体与触感反馈",
+  "noEpisodesFound": "未找到符合当前筛选条件的单集",
+  "settingsPauseDownloadOnForbiddenConnected": "按网络状态暂停和恢复下载",
+  "settingsBackupFile": "设置备份文件",
+  "settingsNewEpisodesMarkNewPodcastDes": "首次订阅播客时可将其单集标记为新单集。",
+  "settingsAutoSyncDes": "定期在后台刷新所有播客以获取最新单集。",
+  "newPlaylist": "新建播放列表",
+  "after": "之后",
+  "@after": {
+    "description": "Used in a button to select episodes after the selected one(s) on a list. Not used for time"
+  },
+  "apiSearch": "API 搜索",
+  "settingsSyncingInterval": "同步间隔",
+  "settingsBackupLegacyFile": "旧版设置备份文件",
+  "settingsNewEpisodesMark": "标记为新单集",
+  "settingsAutoDeleteOldestIfTotalAbove": "限制下载存储上限",
+  "@settingsAutoDeleteOldestIfTotalAbove": {
+    "description": "Settings item, displayed alongside a storage size picker. (in 100 MiBs)"
+  },
+  "confirmation": "确认",
+  "settingsTrueBlack": "纯黑模式",
+  "searchInstructions": "输入 RSS 订阅链接，或搜索播客后打开其 RSS 订阅源进行订阅。",
+  "toastRestart": "请立即重启应用。",
+  "settingsBackupPassword": "备份密码",
+  "weeksCount": "{count, plural, zero{{count} 周} one{{count} 周} other{{count} 周}}",
+  "toastBackupRestoreSuccess": "备份恢复成功！",
+  "duration": "时长",
+  "@duration": {
+    "description": "Duration sort order"
+  },
+  "deletedEpisodeDesc": "该单集已从数据库中删除",
+  "publishDate": "发布日期",
+  "@publishDate": {
+    "description": "Publish Date sort order"
+  },
+  "contribute": "参与贡献",
+  "settingsBackupOPMLCategoriesDes": "选择要导出的 OPML 文件分类。",
+  "settingsBackupOPMLCategoriesGroupedPodcasts": "按分组整理的播客",
+  "settingsBackupOPMLCategoriesGroupedPodcastsDes": "大多数播放器不支持分组，导入时可能会导致播客重复出现。",
+  "settingsBackupOPMLCategoriesPlainPodcasts": "播客列表",
+  "settingsBackupOPMLCategoriesPlainPodcastsDes": "适合不支持递归解析分组的播放器的纯播客列表。",
+  "settingsDownloadPositionDes": "保存新下载文件的文件夹：",
+  "exportSyncLogs": "导出同步日志",
+  "deleteLogs": "删除日志",
+  "saveLoggerLog": "保存运行日志",
+  "playlistEmpty": "播放列表为空",
+  "playlistOptionEmpty": "空白列表",
+  "playlistOptionEmptyDes": "稍后手动添加单集",
+  "playlistOptionRandom10": "随机 10 集",
+  "playlistOptionRandom10Des": "随机添加 10 集单集到播放列表",
+  "playlistOptionLatest10": "最新 10 集",
+  "playlistOptionLatest10Des": "添加最新更新的 10 集单集到播放列表",
+  "playlistOptionLocalFolderDes": "选择一个本地文件夹",
+  "link": "链接",
+  "donate": "赞赏",
+  "visit": "访问",
+  "total": "共 ",
+  "pickButton": "选择按钮 {index}",
+  "gpodderStatusSucceeded": "成功",
+  "gpodderStatusFailed": "失败",
+  "gpodderStatusUnauthorized": "未授权",
+  "gpodderStatusUnknown": "未知",
+  "logoutSuccessfully": "已退出登录",
+  "deviceId": "设备 ID",
+  "deviceName": "设备名称",
+  "visitGpodder": "访问 gpodder.net",
+  "manageSubscriptionsOnline": "在线管理订阅",
+  "fullSync": "完全同步",
+  "fullSyncDes": "同步出错时使用"
 }

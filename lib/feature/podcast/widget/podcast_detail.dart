@@ -582,7 +582,7 @@ class HostsList extends StatelessWidget {
               children: [
                 _podcastLink(
                   context,
-                  title: 'Link',
+                  title: context.s.link,
                   child: Icon(Icons.link, size: 30, color: Colors.white),
                   backgroundColor: Colors.green[600]!,
                   onTap: pState[podcastId].webpage.launchUrl,
@@ -606,7 +606,7 @@ class HostsList extends StatelessWidget {
                               .map(
                                 (funding) => _podcastLink(
                                   context,
-                                  title: 'Donate',
+                                  title: context.s.donate,
                                   child: Icon(
                                     funding.contains('paypal')
                                         ? LineIcons.paypal

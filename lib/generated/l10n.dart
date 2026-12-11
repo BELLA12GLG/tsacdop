@@ -4364,6 +4364,276 @@ class S {
     return Intl.message('Wi-Fi', name: 'wifi', desc: '', args: []);
   }
 
+  /// `Export sync logs`
+  String get exportSyncLogs {
+    return Intl.message(
+      'Export sync logs',
+      name: 'exportSyncLogs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete logs`
+  String get deleteLogs {
+    return Intl.message(
+      'Delete logs',
+      name: 'deleteLogs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save logger log`
+  String get saveLoggerLog {
+    return Intl.message(
+      'Save logger log',
+      name: 'saveLoggerLog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Playlist is empty`
+  String get playlistEmpty {
+    return Intl.message(
+      'Playlist is empty',
+      name: 'playlistEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Empty`
+  String get playlistOptionEmpty {
+    return Intl.message(
+      'Empty',
+      name: 'playlistOptionEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add episodes later`
+  String get playlistOptionEmptyDes {
+    return Intl.message(
+      'Add episodes later',
+      name: 'playlistOptionEmptyDes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Random 10`
+  String get playlistOptionRandom10 {
+    return Intl.message(
+      'Random 10',
+      name: 'playlistOptionRandom10',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add 10 random episodes to playlists`
+  String get playlistOptionRandom10Des {
+    return Intl.message(
+      'Add 10 random episodes to playlists',
+      name: 'playlistOptionRandom10Des',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Latest 10`
+  String get playlistOptionLatest10 {
+    return Intl.message(
+      'Latest 10',
+      name: 'playlistOptionLatest10',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add 10 latest updated episodes to playlist`
+  String get playlistOptionLatest10Des {
+    return Intl.message(
+      'Add 10 latest updated episodes to playlist',
+      name: 'playlistOptionLatest10Des',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a local folder`
+  String get playlistOptionLocalFolderDes {
+    return Intl.message(
+      'Choose a local folder',
+      name: 'playlistOptionLocalFolderDes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Link`
+  String get link {
+    return Intl.message(
+      'Link',
+      name: 'link',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Donate`
+  String get donate {
+    return Intl.message(
+      'Donate',
+      name: 'donate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Visit`
+  String get visit {
+    return Intl.message(
+      'Visit',
+      name: 'visit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total `
+  String get total {
+    return Intl.message(
+      'Total ',
+      name: 'total',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Succeeded`
+  String get gpodderStatusSucceeded {
+    return Intl.message(
+      'Succeeded',
+      name: 'gpodderStatusSucceeded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed`
+  String get gpodderStatusFailed {
+    return Intl.message(
+      'Failed',
+      name: 'gpodderStatusFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unauthorized`
+  String get gpodderStatusUnauthorized {
+    return Intl.message(
+      'Unauthorized',
+      name: 'gpodderStatusUnauthorized',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unknown`
+  String get gpodderStatusUnknown {
+    return Intl.message(
+      'Unknown',
+      name: 'gpodderStatusUnknown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Logout successfully`
+  String get logoutSuccessfully {
+    return Intl.message(
+      'Logout successfully',
+      name: 'logoutSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Device id`
+  String get deviceId {
+    return Intl.message(
+      'Device id',
+      name: 'deviceId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Device name`
+  String get deviceName {
+    return Intl.message(
+      'Device name',
+      name: 'deviceName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Visit gpodder.net`
+  String get visitGpodder {
+    return Intl.message(
+      'Visit gpodder.net',
+      name: 'visitGpodder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage subscriptions online`
+  String get manageSubscriptionsOnline {
+    return Intl.message(
+      'Manage subscriptions online',
+      name: 'manageSubscriptionsOnline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Full sync`
+  String get fullSync {
+    return Intl.message(
+      'Full sync',
+      name: 'fullSync',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `If error happened when syncing`
+  String get fullSyncDes {
+    return Intl.message(
+      'If error happened when syncing',
+      name: 'fullSyncDes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick button {index}`
+  String pickButton(Object index) {
+    return Intl.message(
+      'Pick button $index',
+      name: 'pickButton',
+      desc: '',
+      args: [index],
+    );
+  }
+
   /// `{count, plural, zero{{count} years} one{{count} year} other{{count} years}}`
   String yearsCount(num count) {
     return Intl.plural(

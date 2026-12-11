@@ -601,13 +601,13 @@ class DataBackup extends StatelessWidget {
   Widget _syncStauts(int? index) {
     switch (index) {
       case 1:
-        return Text('Successed', style: TextStyle(color: Colors.green));
+        return Text(context.s.gpodderStatusSucceeded, style: TextStyle(color: Colors.green));
       case 2:
-        return Text('Failed', style: TextStyle(color: Colors.red));
+        return Text(context.s.gpodderStatusFailed, style: TextStyle(color: Colors.red));
       case 3:
-        return Text('Unauthorized', style: TextStyle(color: Colors.red));
+        return Text(context.s.gpodderStatusUnauthorized, style: TextStyle(color: Colors.red));
       default:
-        return Text('Unknown');
+        return Text(context.s.gpodderStatusUnknown);
     }
   }
 
@@ -616,7 +616,7 @@ class DataBackup extends StatelessWidget {
     await _gpodder.logout();
     // Stop sync also
     Fluttertoast.showToast(
-      msg: 'Logout successfully',
+      msg: context.s.logoutSuccessfully,
       gravity: ToastGravity.BOTTOM,
     );
     // if (mounted) setState(() {});
@@ -1165,11 +1165,11 @@ class __GpodderInfoState extends State<_GpodderInfo> {
                       return Column(
                         children: [
                           ListTile(
-                            title: Text('Device id'),
+                            title: Text(context.s.deviceId),
                             subtitle: Text(deviceId),
                           ),
                           ListTile(
-                            title: Text('Device name'),
+                            title: Text(context.s.deviceName),
                             subtitle: Text(deviceName),
                           ),
                         ],
@@ -1178,13 +1178,13 @@ class __GpodderInfoState extends State<_GpodderInfo> {
                   ),
                   ListTile(
                     onTap: _gpodderUrl.launchUrl,
-                    title: Text('Visit gpodder.net'),
-                    subtitle: Text('Manage subscriptions online'),
+                    title: Text(context.s.visitGpodder),
+                    subtitle: Text(context.s.manageSubscriptionsOnline),
                   ),
                   ListTile(
                     onTap: _fullSync,
-                    title: Text('Full sync'),
-                    subtitle: Text('If error happened when syncing'),
+                    title: Text(context.s.fullSync),
+                    subtitle: Text(context.s.fullSyncDes),
                   ),
                 ]),
               ),

@@ -109,7 +109,7 @@ class HomeMenu extends StatelessWidget {
                     children: <Widget>[
                       Icon(LineIcons.scroll),
                       Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
-                      Text("Export sync logs"),
+                      Text(context.s.exportSyncLogs),
                     ],
                   ),
                 ),
@@ -123,7 +123,7 @@ class HomeMenu extends StatelessWidget {
                     children: <Widget>[
                       Icon(LineIcons.trash),
                       Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
-                      Text("Delete logs"),
+                      Text(context.s.deleteLogs),
                     ],
                   ),
                 ),
@@ -137,7 +137,7 @@ class HomeMenu extends StatelessWidget {
                     children: <Widget>[
                       Icon(Icons.save),
                       Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
-                      Text("Save logger log"),
+                      Text(context.s.saveLoggerLog),
                     ],
                   ),
                 ),
