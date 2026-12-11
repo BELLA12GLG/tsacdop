@@ -251,6 +251,15 @@ class AudioState extends ChangeNotifier {
   /// Position of last player state save
   int _savedPosition = 0;
 
+  bool _appInBackground = false;
+  void setAppInBackground(bool inBackground) {
+    if (_appInBackground == inBackground) return;
+    _appInBackground = inBackground;
+    if (!inBackground) {
+      notifyListeners();
+    }
+  }
+
   /// Audio service plugin
   late CustomAudioHandler _audioHandler;
 
@@ -917,7 +926,9 @@ class AudioState extends ChangeNotifier {
         if (_audioPosition - _savedPosition > 10000 * _currentSpeed) {
           await saveCurrentPosition();
         }
-        notifyListeners();
+        if (!_appInBackground) {
+          notifyListeners();
+        }
       }
       // if (event['duration'] is Duration && _playlistBeingEdited == 0) {
       //   _audioDuration = (event['duration'] as Duration).inMilliseconds;

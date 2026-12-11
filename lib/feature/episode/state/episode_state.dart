@@ -72,6 +72,10 @@ class EpisodeState extends ChangeNotifier {
 
   EpisodeState();
 
+  void trimRemoteCache() {
+    _remoteEpisodeMap.clear();
+  }
+
   /// Ensures the episodes with the given ids are cached.
   /// Returns the ids not found in database.
   Future<List<int>> cacheEpisodes(List<int> episodeIds) async {
