@@ -9,140 +9,176 @@ import '../../episode/state/episode_brief.dart';
 import '../../podcast/model/podcast_brief.dart';
 import 'search_controller.dart';
 
-const String _appVersion = '0.10.3';
+const String _appVersion = '0.10.4';
 
 typedef AddPodcasts = void Function(Iterable<PodcastBrief> feedUrls);
 typedef AddEpisodes = void Function(Iterable<EpisodeBrief> episodes);
-typedef QueryApi =
-    Future<void> Function(
-      String query,
-      AddPodcasts addFeeds,
-      AddEpisodes addEpisodes,
-    );
 
-enum SearchApi {
-  podcastIndex(
-    name: "PodcastIndex",
-    queryApi: _podcastIndexQuery,
-    serial: "podcastIndex",
-  ),
-  itunes(name: "iTunes", queryApi: _itunesQuery, serial: "itunes");
+class SearchApi {
+  static const int maxProviders = 5;
+
+  static const SearchApi podcastIndex = SearchApi(
+    serial: 'podcastIndex',
+    name: 'PodcastIndex',
+    endpoint: 'https://api.podcastindex.org/search',
+    queryParam: 'term',
+  );
+
+  static const SearchApi itunes = SearchApi(
+    serial: 'itunes',
+    name: 'iTunes',
+    endpoint: 'https://itunes.apple.com/search',
+    queryParam: 'term',
+    extraParams: {'media': 'podcast', 'limit': '25'},
+  );
+
+  static const List<SearchApi> defaults = [podcastIndex, itunes];
+  static List<SearchApi> get values => defaults;
 
   const SearchApi({
-    required this.name,
-    required this.queryApi,
-    this.bespokeIcon,
     required this.serial,
+    required this.name,
+    required this.endpoint,
+    this.queryParam = 'term',
+    this.extraParams = const {},
   });
 
-  factory SearchApi.fromSerial(String serial) => switch (serial) {
-    "podcastIndex" => podcastIndex,
-    "itunes" => itunes,
-    _ => itunes,
-  };
-
-  final String name;
-  final QueryApi queryApi;
-  final Widget? bespokeIcon;
   final String serial;
-  Widget get icon => bespokeIcon ?? Text(name.substring(0, 1));
-}
+  final String name;
+  final String endpoint;
+  final String queryParam;
+  final Map<String, String> extraParams;
 
-Future<void> _podcastIndexQuery(
-  String query,
-  AddPodcasts addPodcasts,
-  AddEpisodes addEpisodes,
-) async {
-  const path = "https://api.podcastindex.org/search";
-  try {
-    final response = await TaskScheduler.http.get<String>(
-      path,
-      queryParameters: {"term": query},
-      options: Options(
-        responseType: ResponseType.plain,
-        headers: {"User-Agent": "Tsacdop-Fork/$_appVersion"},
-      ),
-    );
-    final raw = response.data;
-    if (raw == null || raw.trim().isEmpty) {
-      addPodcasts(const []);
-      return;
-    }
-    final decoded = json.decode(raw);
-    final List results = (decoded is Map<String, dynamic>)
-        ? ((decoded['results'] as List?) ?? (decoded['feeds'] as List?) ?? const [])
-        : const [];
-    final podcasts = results
-        .take(25)
-        .map((result) {
-          if (result is! Map) return null;
-          final rssUrl = (result['feedUrl'] ?? result['url']) as String?;
-          if (rssUrl == null || rssUrl.isEmpty) return null;
-          return PodcastBrief.api(
-            title: (result['collectionName'] ?? result['title']) as String? ?? '',
-            rssUrl: rssUrl,
-            imageUrl: (result['artworkUrl100'] ?? result['image']) as String? ?? '',
+  Widget get icon => Text(name.isNotEmpty ? name.substring(0, 1) : '?');
+
+  SearchApi copyWith({
+    String? serial,
+    String? name,
+    String? endpoint,
+    String? queryParam,
+    Map<String, String>? extraParams,
+  }) => SearchApi(
+    serial: serial ?? this.serial,
+    name: name ?? this.name,
+    endpoint: endpoint ?? this.endpoint,
+    queryParam: queryParam ?? this.queryParam,
+    extraParams: extraParams ?? this.extraParams,
+  );
+
+  String toSerial() => json.encode({
+    'serial': serial,
+    'name': name,
+    'endpoint': endpoint,
+    'queryParam': queryParam,
+    if (extraParams.isNotEmpty) 'extraParams': extraParams,
+  });
+
+  factory SearchApi.fromSerial(String raw) {
+    if (raw == 'podcastIndex') return podcastIndex;
+    if (raw == 'itunes') return itunes;
+    try {
+      final map = json.decode(raw);
+      if (map is Map<String, dynamic>) {
+        final serial = (map['serial'] as String?)?.trim() ?? '';
+        final name = (map['name'] as String?)?.trim() ?? '';
+        final endpoint = (map['endpoint'] as String?)?.trim() ?? '';
+        if (serial.isNotEmpty && name.isNotEmpty && endpoint.isNotEmpty) {
+          final extra = <String, String>{};
+          if (map['extraParams'] is Map) {
+            (map['extraParams'] as Map).forEach((k, v) {
+              if (k != null && v != null) extra[k.toString()] = v.toString();
+            });
+          }
+          return SearchApi(
+            serial: serial,
+            name: name,
+            endpoint: endpoint,
+            queryParam: (map['queryParam'] as String?)?.trim().isNotEmpty == true
+                ? (map['queryParam'] as String).trim()
+                : 'term',
+            extraParams: extra,
           );
-        })
-        .nonNulls
-        .toList();
-    // for (var i = 0; i < podcasts.length; i++) {
-    //   podcasts[i] = await podcasts[i].withColorFromImage();
-    // }
-    addPodcasts(podcasts);
-  } catch (e) {
-    developer.log(e.toString());
+        }
+      }
+    } catch (_) {}
+    return itunes;
   }
-}
 
-Future<void> _itunesQuery(
-  String query,
-  AddPodcasts addPodcasts,
-  AddEpisodes addEpisodes,
-) async {
-  const path = "https://itunes.apple.com/search";
-  try {
-    final response = await TaskScheduler.http.get<String>(
-      path,
-      queryParameters: {
-        "term": query,
-        "media": "podcast",
-        "limit": 25,
-      },
-      options: Options(
-        responseType: ResponseType.plain,
-        headers: {"User-Agent": "Tsacdop-Fork/$_appVersion"},
-      ),
-    );
-    // Itunes adds 3 newlines before the json to confuse Dio.
-    final responseJson = json.decode(response.data!);
-    final List results = responseJson['results'] ?? const [];
-    final podcasts = results
-        .take(25)
-        .map(
-          (result) => switch (result['feedUrl']) {
-            String rssUrl when rssUrl.isNotEmpty => PodcastBrief.api(
-              title: (result['collectionName'] as String?) ?? '',
+  Future<void> queryApi(
+    String query,
+    AddPodcasts addPodcasts,
+    AddEpisodes addEpisodes,
+  ) async {
+    try {
+      final hasPlaceholder = endpoint.contains('{query}');
+      final url = hasPlaceholder
+          ? endpoint.replaceAll('{query}', Uri.encodeQueryComponent(query))
+          : endpoint;
+      final params = hasPlaceholder
+          ? null
+          : <String, dynamic>{queryParam: query, ...extraParams};
+
+      final response = await TaskScheduler.http.get<String>(
+        url,
+        queryParameters: params,
+        options: Options(
+          responseType: ResponseType.plain,
+          headers: {'User-Agent': 'Tsacdop-Fork/$_appVersion'},
+        ),
+      );
+      final raw = response.data;
+      if (raw == null || raw.trim().isEmpty) {
+        addPodcasts(const []);
+        return;
+      }
+      final decoded = json.decode(raw);
+      final List results = decoded is Map<String, dynamic>
+          ? ((decoded['results'] as List?) ??
+              (decoded['feeds'] as List?) ??
+              const [])
+          : (decoded is List ? decoded : const []);
+
+      final podcasts = results
+          .take(25)
+          .map((item) {
+            if (item is! Map) return null;
+            final rssUrl = (item['feedUrl'] ?? item['url']) as String?;
+            if (rssUrl == null || rssUrl.isEmpty) return null;
+            return PodcastBrief.api(
+              title: (item['collectionName'] ?? item['title']) as String? ?? '',
               rssUrl: rssUrl,
-              imageUrl: (result['artworkUrl100'] as String?) ?? '',
-            ),
-            _ => null,
-          },
-        )
-        .nonNulls
-        .toList();
-    // for (var i = 0; i < podcasts.length; i++) {
-    //   podcasts[i] = await podcasts[i].withColorFromImage();
-    // }
-    addPodcasts(podcasts);
-  } catch (e) {
-    developer.log(e.toString());
+              imageUrl:
+                  (item['artworkUrl100'] ??
+                          item['image'] ??
+                          item['artwork'])
+                      as String? ??
+                  '',
+            );
+          })
+          .nonNulls
+          .toList();
+      addPodcasts(podcasts);
+    } catch (e) {
+      developer.log('SearchApi($name) error: $e');
+      addPodcasts(const []);
+    }
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SearchApi &&
+          serial == other.serial &&
+          name == other.name &&
+          endpoint == other.endpoint &&
+          queryParam == other.queryParam;
+
+  @override
+  int get hashCode => Object.hash(serial, name, endpoint, queryParam);
 }
 
 class ApiSearch extends RemoteSearch {
   SearchApi _searchApi;
-
   SearchApi get searchApi => _searchApi;
   set searchApi(SearchApi api) {
     _searchApi = api;
@@ -156,12 +192,9 @@ class ApiSearch extends RemoteSearch {
   ]) : _searchApi = searchApi;
 
   @override
-  Future<void> preparePodcastEpisodes(String podcastId) async {}
-
-  @override
   Future<void> newQuery(String query) => _searchApi.queryApi(
     query,
-    (podcasts) => addFeeds(podcasts.map((podcast) => podcast.rssUrl)),
-    addEpisodes,
+    (feeds) => addFeeds(feeds.map((e) => e.rssUrl)),
+    (episodes) => addEpisodes(episodes),
   );
 }

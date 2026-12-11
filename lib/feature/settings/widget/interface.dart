@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../search/state/search_api.dart';
+import '../../search/widget/search_provider_editor.dart';
 import '../../search/state/search_web.dart';
 import '../../player/state/audio_state.dart';
 import '../state/setting_state.dart';
@@ -81,7 +82,15 @@ class _InterfaceSettingState extends State<InterfaceSetting> {
               title: s.settingsSearchApi,
               selector: (_, settings) => settings.searchApi,
               valueToString: (_, value) async => value.name,
-              getOptions: (_) async => SearchApi.values,
+              getOptions: (ctx) async => ctx.settingState.searchProviders.get(),
+            ),
+            Selector<SettingState, int>(
+              selector: (_, settings) => settings.searchProviders.get().length,
+              builder: (context, count, _) => SettingsTile(
+                title: s.searchApi,
+                subtitle: '可编辑搜索提供服务 ($count/${SearchApi.maxProviders})',
+                onTap: (ctx) => showSearchProvidersEditor(ctx),
+              ),
             ),
             SettingsRadioSheetTile(
               title: s.settingsSearchEngine,

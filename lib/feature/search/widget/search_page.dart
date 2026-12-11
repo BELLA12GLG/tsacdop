@@ -14,6 +14,8 @@ import '../../../core/widget/custom_popup_menu.dart';
 import '../state/search_api.dart';
 import '../state/search_controller.dart';
 import '../state/search_web.dart';
+import '../../settings/state/setting_state.dart';
+import 'search_provider_editor.dart';
 import 'search_widgets.dart';
 
 class SearchPanelRoute extends ModalRoute {
@@ -553,48 +555,73 @@ class ControlsState extends State<Controls> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Selector<JointSearch, SearchApi>(
-                    selector: (_, search) => search.searchApi,
-                    builder: (context, searchApi, _) =>
-                        ActionBarDropdownButton<SearchApi>(
-                          expansionController: bottomBarExpansionController,
-                          tooltip: context.s.searchApi,
-                          connectRight: true,
-                          selected: searchApi,
-                          dropsUp: true,
-                          itemBuilder: () => SearchApi.values
-                              .map(
-                                (e) => MyPopupMenuItem(
-                                  width: 120,
-                                  value: e,
-                                  child: Tooltip(
-                                    message: e.name,
-                                    child: Center(
-                                      child: Text(
-                                        e.name,
-                                        style: context.textTheme.bodyLarge!,
+                  Selector2<JointSearch, SettingState, (SearchApi, List<SearchApi>)>(
+                    selector: (_, search, settings) => (
+                      search.searchApi,
+                      settings.searchProviders.get(),
+                    ),
+                    builder: (context, data, _) {
+                      final providers = data.$2;
+                      final searchApi = providers.contains(data.$1)
+                          ? data.$1
+                          : (providers.isNotEmpty ? providers.first : data.$1);
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ActionBarButton(
+                            expansionController: bottomBarExpansionController,
+                            state: false,
+                            buttonType: ActionBarButtonType.single,
+                            tooltip: '编辑搜索服务 (${providers.length}/${SearchApi.maxProviders})',
+                            connectRight: true,
+                            onPressed: (_) => showSearchProvidersEditor(context),
+                            child: const Icon(Icons.tune_rounded, size: 18),
+                          ),
+                          ActionBarDropdownButton<SearchApi>(
+                            expansionController: bottomBarExpansionController,
+                            tooltip: context.s.searchApi,
+                            connectLeft: true,
+                            connectRight: true,
+                            selected: searchApi,
+                            dropsUp: true,
+                            itemBuilder: () => providers
+                                .map(
+                                  (e) => MyPopupMenuItem(
+                                    width: 120,
+                                    value: e,
+                                    child: Tooltip(
+                                      message: e.name,
+                                      child: Center(
+                                        child: Text(
+                                          e.name,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: context.textTheme.bodyLarge!,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              )
-                              .toList(),
-                          onSelected: (value) => search.searchApi = value,
-                          active: (_) => !searchWeb,
-                          onInactiveTap: () {
-                            search.clear();
-                            search.searchWeb = false;
-                          },
-                          maxExpandedWidth: 120,
-                          expandedChild: Center(
-                            child: Text(
-                              searchApi.name,
-                              style: context.textTheme.bodyLarge!,
-                              overflow: TextOverflow.clip,
+                                )
+                                .toList(),
+                            onSelected: (value) => search.searchApi = value,
+                            active: (_) => !searchWeb,
+                            onInactiveTap: () {
+                              search.clear();
+                              search.searchWeb = false;
+                            },
+                            maxExpandedWidth: 120,
+                            expandedChild: Center(
+                              child: Text(
+                                searchApi.name,
+                                style: context.textTheme.bodyLarge!,
+                                overflow: TextOverflow.clip,
+                              ),
                             ),
+                            child: Icon(Icons.api_rounded),
                           ),
-                          child: Icon(Icons.api_rounded),
-                        ),
+                        ],
+                      );
+                    },
                   ),
                   Selector<JointSearch, int>(
                     selector: (_, search) => search.itemCount,

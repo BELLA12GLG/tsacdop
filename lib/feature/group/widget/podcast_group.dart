@@ -1,11 +1,13 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../podcast/state/podcast_state.dart';
 import '../../../core/extension/extension_helper.dart';
 import '../../../core/misc/general_dialog.dart';
+import '../../../core/route/hide_player_route.dart';
+import '../../podcast/state/podcast_state.dart';
+import '../../podcast/widget/podcast_detail.dart';
 import '../../podcast/widget/podcast_settings.dart';
 
 class PodcastGroupList extends StatelessWidget {
@@ -19,6 +21,7 @@ class PodcastGroupList extends StatelessWidget {
       child: Selector<PodcastState, List<String>>(
         selector: (_, pState) => pState.getGroupById(groupId).podcastIds,
         builder: (context, podcastIds, _) => ReorderableListView(
+          padding: const EdgeInsets.symmetric(vertical: 8),
           onReorder: (oldIndex, newIndex) {
             if (newIndex > oldIndex) newIndex -= 1;
             context.podcastState
@@ -31,10 +34,19 @@ class PodcastGroupList extends StatelessWidget {
           },
           children: podcastIds.map<Widget>((podcastId) {
             return Container(
-              margin: EdgeInsets.only(top: 0.5, bottom: 0.5),
-              decoration: BoxDecoration(color: context.surface),
               key: ObjectKey(podcastId),
-              child: _PodcastCard(podcastId: podcastId, groupId: groupId),
+              margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+              decoration: BoxDecoration(
+                color: context.surface,
+                borderRadius: context.radiusMedium,
+                border: Border.all(
+                  color: context.colorScheme.outlineVariant.withValues(
+                    alpha: 0.35,
+                  ),
+                ),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: _PodcastCard(podcastId: podcastId),
             );
           }).toList(),
         ),
@@ -43,176 +55,236 @@ class PodcastGroupList extends StatelessWidget {
   }
 }
 
-class _PodcastCard extends StatefulWidget {
+class _PodcastCard extends StatelessWidget {
   final String podcastId;
-  final String? groupId;
-  const _PodcastCard({required this.podcastId, this.groupId});
-  @override
-  State<_PodcastCard> createState() => __PodcastCardState();
-}
+  const _PodcastCard({required this.podcastId});
 
-class __PodcastCardState extends State<_PodcastCard>
-    with SingleTickerProviderStateMixin {
-  bool _addGroup = false;
-  late final PodcastState pState = context.podcastState;
   @override
   Widget build(BuildContext context) {
     final s = context.s;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: () => setState(() => _addGroup = !_addGroup),
-            child: SizedBox(
-              height: 100,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Selector<PodcastState, Color>(
-                    selector: (_, pState) =>
-                        pState[widget.podcastId].primaryColor,
-                    builder: (context, color, _) =>
-                        Icon(Icons.unfold_more, color: color),
-                  ),
-                  SizedBox(width: 5),
-                  Selector<PodcastState, ImageProvider>(
-                    selector: (_, pState) =>
-                        pState[widget.podcastId].avatarImage,
-                    builder: (context, avatarImage, _) =>
-                        CircleAvatar(radius: 25, backgroundImage: avatarImage),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Selector<PodcastState, String>(
-                          selector: (_, pState) =>
-                              pState[widget.podcastId].title,
-                          builder: (context, title, _) => Text(
-                            title,
-                            maxLines: 2,
-                            overflow: TextOverflow.fade,
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                            ),
-                          ),
-                        ),
-                        Selector<PodcastState, List<String>>(
-                          selector: (_, pState) =>
-                              pState.findPodcastGroups(widget.podcastId),
-                          builder: (context, groupIds, _) => Row(
-                            children: groupIds.map((groupId) {
-                              return Container(
-                                padding: EdgeInsets.only(right: 5.0),
-                                child: Selector<PodcastState, String>(
-                                  selector: (_, pState) =>
-                                      pState.getGroupById(groupId).name,
-                                  builder: (context, name, _) => Text(name),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Icon(Icons.add),
-                  IconButton(
-                    icon: Icon(Icons.more_vert),
-                    splashRadius: 20,
-                    tooltip: s.menu,
-                    onPressed: () => showGeneralSheet(
-                      context,
-                      title: pState[widget.podcastId].title,
-                      child: PodcastSetting(podcastId: widget.podcastId),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+    final pState = context.podcastState;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => Navigator.push(
+          context,
+          HidePlayerRoute(PodcastDetail(podcastId: podcastId)),
         ),
-        AnimatedContainer(
-          duration: Duration(milliseconds: 300),
-          decoration: BoxDecoration(color: context.surface),
-          // border: Border(
-          //     bottom: BorderSide(
-          //         color: Theme.of(context).primaryColorDark),
-          //     top: BorderSide(
-          //         color: Theme.of(context).primaryColorDark))),
-          height: _addGroup ? 50 : 0,
+        child: SizedBox(
+          height: 84,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
+              const SizedBox(width: 8),
+              Selector<PodcastState, Color>(
+                selector: (_, pState) => pState[podcastId].primaryColor,
+                builder: (context, color, _) =>
+                    Icon(Icons.unfold_more, color: color),
+              ),
+              const SizedBox(width: 6),
+              Selector<PodcastState, ImageProvider>(
+                selector: (_, pState) => pState[podcastId].avatarImage,
+                builder: (context, avatarImage, _) =>
+                    CircleAvatar(radius: 24, backgroundImage: avatarImage),
+              ),
+              const SizedBox(width: 12),
               Expanded(
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Selector<PodcastState, List<String>>(
-                    selector: (_, pState) => pState.groupIds,
-                    builder: (context, groupIds, _) => Row(
-                      children: groupIds.map<Widget>((groupId) {
-                        return Container(
-                          padding: EdgeInsets.only(left: 5.0),
-                          child: Selector<PodcastState, bool>(
-                            selector: (_, pState) => pState
-                                .getGroupById(groupId)
-                                .podcastIds
-                                .contains(widget.podcastId),
-                            builder: (context, contains, _) => FilterChip(
-                              backgroundColor: context.accentBackground,
-                              selectedColor: context.primaryColor,
-                              key: ValueKey<String>(groupId),
-                              label: Selector<PodcastState, String>(
-                                selector: (_, pState) =>
-                                    pState.getGroupById(groupId).name,
-                                builder: (context, name, _) => Text(name),
-                              ),
-                              selected: contains,
-                              onSelected: (value) {
-                                if (value) {
-                                  pState.addPodcastToGroup(
-                                    podcastId: widget.podcastId,
-                                    groupId: groupId,
-                                  );
-                                } else {
-                                  final groupIds = pState.findPodcastGroups(
-                                    widget.podcastId,
-                                  );
-                                  if (groupIds.length != 1) {
-                                    pState.removePodcastFromGroup(
-                                      podcastId: widget.podcastId,
-                                      groupId: groupId,
-                                    );
-                                    Fluttertoast.showToast(
-                                      msg: s.toastSettingSaved,
-                                      gravity: ToastGravity.BOTTOM,
-                                    );
-                                  } else {
-                                    Fluttertoast.showToast(
-                                      msg: s.toastOneGroup,
-                                      gravity: ToastGravity.BOTTOM,
-                                    );
-                                  }
-                                }
-                              },
-                            ),
-                          ),
-                        );
-                      }).toList(),
+                child: Selector<PodcastState, String>(
+                  selector: (_, pState) => pState[podcastId].title,
+                  builder: (context, title, _) => Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
                     ),
                   ),
                 ),
               ),
+              IconButton(
+                icon: const Icon(Icons.add),
+                splashRadius: 20,
+                tooltip: s.groups(2),
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => _GroupPickerDialog(podcastId: podcastId),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.more_vert),
+                splashRadius: 20,
+                tooltip: s.menu,
+                onPressed: () => showGeneralSheet(
+                  context,
+                  title: pState[podcastId].title,
+                  child: PodcastSetting(podcastId: podcastId),
+                ),
+              ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GroupPickerDialog extends StatefulWidget {
+  final String podcastId;
+  const _GroupPickerDialog({required this.podcastId});
+
+  @override
+  State<_GroupPickerDialog> createState() => _GroupPickerDialogState();
+}
+
+class _GroupPickerDialogState extends State<_GroupPickerDialog> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final pState = context.podcastState;
+    return AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: context.radiusMedium),
+      titlePadding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+      contentPadding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      title: Text(
+        pState[widget.podcastId].title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: context.textTheme.titleMedium,
+      ),
+      content: SizedBox(
+        width: double.maxFinite,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _searchController,
+              onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
+              decoration: InputDecoration(
+                isDense: true,
+                prefixIcon: const Icon(Icons.search, size: 20),
+                suffixIcon: _query.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.clear, size: 18),
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() => _query = '');
+                        },
+                      )
+                    : null,
+                hintText: s.search,
+                filled: true,
+                border: OutlineInputBorder(
+                  borderRadius: context.radiusSmall,
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Selector<PodcastState, List<String>>(
+              selector: (_, state) => state.groupIds,
+              builder: (context, allGroupIds, _) {
+                final filtered = allGroupIds.where((id) {
+                  if (_query.isEmpty) return true;
+                  return pState
+                      .getGroupById(id)
+                      .name
+                      .toLowerCase()
+                      .contains(_query);
+                }).toList();
+
+                if (filtered.isEmpty) {
+                  return SizedBox(
+                    height: 112,
+                    child: Center(
+                      child: Text(
+                        s.noPodcastGroup,
+                        style: context.textTheme.bodyMedium?.copyWith(
+                          color: context.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  );
+                }
+
+                // Default viewport height shows 5 group rows (5 * 56.0 = 280px).
+                return SizedBox(
+                  height: 280,
+                  child: ListView.builder(
+                    itemExtent: 56,
+                    itemCount: filtered.length,
+                    itemBuilder: (context, index) {
+                      final groupId = filtered[index];
+                      return Selector<PodcastState, (String, bool, int)>(
+                        selector: (_, state) {
+                          final g = state.getGroupById(groupId);
+                          return (
+                            g.name,
+                            g.podcastIds.contains(widget.podcastId),
+                            g.podcastIds.length,
+                          );
+                        },
+                        builder: (context, data, _) => CheckboxListTile(
+                          dense: true,
+                          value: data.$2,
+                          title: Text(
+                            data.$1,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          subtitle: Text('${data.$3}'),
+                          controlAffinity: ListTileControlAffinity.trailing,
+                          onChanged: (value) {
+                            if (value == true) {
+                              pState.addPodcastToGroup(
+                                podcastId: widget.podcastId,
+                                groupId: groupId,
+                              );
+                            } else {
+                              final currentGroups = pState.findPodcastGroups(
+                                widget.podcastId,
+                              );
+                              if (currentGroups.length > 1) {
+                                pState.removePodcastFromGroup(
+                                  podcastId: widget.podcastId,
+                                  groupId: groupId,
+                                );
+                                Fluttertoast.showToast(
+                                  msg: s.toastSettingSaved,
+                                  gravity: ToastGravity.BOTTOM,
+                                );
+                              } else {
+                                Fluttertoast.showToast(
+                                  msg: s.toastOneGroup,
+                                  gravity: ToastGravity.BOTTOM,
+                                );
+                              }
+                            }
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(s.confirm),
         ),
       ],
     );
@@ -233,12 +305,6 @@ class _RenameGroupState extends State<RenameGroup> {
   String? _newName;
 
   @override
-  void initState() {
-    super.initState();
-    _controller;
-  }
-
-  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -252,16 +318,16 @@ class _RenameGroupState extends State<RenameGroup> {
         statusBarColor: Colors.transparent,
         systemNavigationBarColor:
             Theme.of(context).brightness == Brightness.light
-            ? Color.fromRGBO(113, 113, 113, 1)
-            : Color.fromRGBO(5, 5, 5, 1),
+            ? const Color.fromRGBO(113, 113, 113, 1)
+            : const Color.fromRGBO(5, 5, 5, 1),
       ),
       child: AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(20)),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(20)),
         ),
         elevation: 1,
-        contentPadding: EdgeInsets.symmetric(horizontal: 20),
-        titlePadding: EdgeInsets.all(20),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+        titlePadding: const EdgeInsets.all(20),
         actionsPadding: EdgeInsets.zero,
         actions: <Widget>[
           TextButton(
@@ -294,8 +360,8 @@ class _RenameGroupState extends State<RenameGroup> {
           children: <Widget>[
             TextField(
               decoration: InputDecoration(
-                contentPadding: EdgeInsets.symmetric(horizontal: 10),
-                hintStyle: TextStyle(fontSize: 18),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                hintStyle: const TextStyle(fontSize: 18),
                 filled: true,
                 focusedBorder: UnderlineInputBorder(
                   borderSide: BorderSide(
@@ -310,7 +376,7 @@ class _RenameGroupState extends State<RenameGroup> {
                   ),
                 ),
               ),
-              cursorRadius: Radius.circular(2),
+              cursorRadius: const Radius.circular(2),
               autofocus: true,
               maxLines: 1,
               controller: _controller,

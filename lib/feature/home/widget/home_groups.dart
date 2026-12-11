@@ -114,21 +114,31 @@ class _ScrollPodcastsState extends State<ScrollPodcasts>
         double previewHeight = layout.getRowHeight(context.width);
         return Selector<
           PodcastState,
-          ({PodcastGroup group, bool change, int pCount})
+          ({List<PodcastGroup> groups, PodcastGroup group, bool change, int pCount})
         >(
           selector: (_, pState) {
-            final groupId = pState.groupIds[_groupIndex];
-            final group = pState.getGroupById(groupId);
+            final safeIdx = pState.groupIds.isEmpty
+                ? 0
+                : _groupIndex.clamp(0, pState.groupIds.length - 1);
+            final groups = pState.groupIds
+                .map((id) => pState.getGroupById(id))
+                .toList();
+            final group = groups[safeIdx];
             return (
+              groups: groups,
               group: group,
               change: pState.groupsChange,
               pCount: pState.podcastCount,
             );
           },
           builder: (context, data, _) {
+            final safeIdx = data.groups.isEmpty
+                ? 0
+                : _groupIndex.clamp(0, data.groups.length - 1);
             return SizedBox(
-              height: previewHeight + 140,
+              height: previewHeight + 164,
               child: DefaultTabController(
+                key: ValueKey('group_tab_${data.group.id}_${data.group.podcastIds.length}'),
                 length: data.group.podcastIds.isEmpty
                     ? 3
                     : data.group.podcastIds.length,
@@ -148,56 +158,62 @@ class _ScrollPodcastsState extends State<ScrollPodcasts>
                       child: Column(
                         children: <Widget>[
                           SizedBox(
-                            height: 30,
+                            height: 40,
                             child: Row(
                               children: <Widget>[
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 15.0,
-                                  ),
-                                  child: InkWell(
-                                    onTap: () {
-                                      showModalBottomSheet(
-                                        context: context,
-                                        builder: (context) => ListView(
-                                          children: context
-                                              .podcastState
-                                              .groupIds
-                                              .map(
-                                                (id) => context.podcastState
-                                                    .getGroupById(id),
-                                              )
-                                              .mapIndexed(
-                                                (i, e) => ListTile(
-                                                  leading: SizedBox(),
-                                                  title: Text(e.name),
-                                                  onTap: () => setState(
-                                                    () => _groupIndex = i,
-                                                  ),
+                                Expanded(
+                                  child: ListView.separated(
+                                    scrollDirection: Axis.horizontal,
+                                    padding: const EdgeInsets.only(left: 12, right: 8),
+                                    itemCount: data.groups.length,
+                                    separatorBuilder: (_, _) =>
+                                        const SizedBox(width: 8),
+                                    itemBuilder: (context, i) {
+                                      final g = data.groups[i];
+                                      final selected = i == safeIdx;
+                                      return Center(
+                                        child: Material(
+                                          color: selected
+                                              ? context.colorScheme.primaryContainer
+                                              : context.colorScheme.surfaceContainerHigh,
+                                          borderRadius: context.radiusSmall,
+                                          child: InkWell(
+                                            borderRadius: context.radiusSmall,
+                                            onTap: () => setState(() => _groupIndex = i),
+                                            child: Container(
+                                              padding: const EdgeInsets.symmetric(
+                                                horizontal: 12,
+                                                vertical: 6,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                borderRadius: context.radiusSmall,
+                                                border: Border.all(
+                                                  color: selected
+                                                      ? context.primaryColor.withValues(alpha: 0.4)
+                                                      : context.colorScheme.outlineVariant
+                                                          .withValues(alpha: 0.3),
                                                 ),
-                                              )
-                                              .toList(),
+                                              ),
+                                              child: Text(
+                                                g.name,
+                                                style: context.textTheme.labelLarge?.copyWith(
+                                                  color: selected
+                                                      ? context.colorScheme.onPrimaryContainer
+                                                      : context.colorScheme.onSurfaceVariant,
+                                                  fontWeight: selected
+                                                      ? FontWeight.w600
+                                                      : FontWeight.normal,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
                                         ),
                                       );
                                     },
-                                    borderRadius: context.radiusTiny,
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(5.0),
-                                      child: Text(
-                                        data.group.name,
-                                        style: context.textTheme.bodyLarge!
-                                            .copyWith(
-                                              color: context.primaryColor,
-                                            ),
-                                      ),
-                                    ),
                                   ),
                                 ),
-                                Spacer(),
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 15,
-                                  ),
+                                  padding: const EdgeInsets.only(right: 12, left: 4),
                                   child: InkWell(
                                     onTap: () {
                                       Navigator.push(
@@ -211,15 +227,21 @@ class _ScrollPodcastsState extends State<ScrollPodcasts>
                                         SlideLeftRoute(page: PodcastList()),
                                       );
                                     },
-                                    borderRadius: context.radiusTiny,
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(5.0),
+                                    borderRadius: context.radiusSmall,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        borderRadius: context.radiusSmall,
+                                        color: context.colorScheme.surfaceContainerLow,
+                                      ),
                                       child: Text(
                                         s.homeGroupsSeeAll,
-                                        style: context.textTheme.bodyLarge!
-                                            .copyWith(
-                                              color: context.primaryColor,
-                                            ),
+                                        style: context.textTheme.labelLarge!.copyWith(
+                                          color: context.primaryColor,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -288,10 +310,14 @@ class _ScrollPodcastsState extends State<ScrollPodcasts>
                       ),
                     ),
                     Container(
-                      height: previewHeight + 40,
+                      height: previewHeight + 48,
+                      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                       decoration: BoxDecoration(
-                        color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(10),
+                        color: context.colorScheme.surfaceContainerLow,
+                        borderRadius: context.radiusMedium,
+                        border: Border.all(
+                          color: context.colorScheme.outlineVariant.withValues(alpha: 0.35),
+                        ),
                       ),
                       child: data.group.podcastIds.isEmpty
                           ? Center(

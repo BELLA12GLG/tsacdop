@@ -271,13 +271,30 @@ abstract class TsacdopSettings<T extends SharedPreferencesWithCache> {
     deserialize: (serial) => serial == "web",
   );
 
+  /// Editable list of search api providers (max 5).
+  late final searchProviders = StringListProxyPreference<List<SearchApi>>(
+    backend,
+    key: 'searchProviders',
+    defaultValue: SearchApi.defaults,
+    updateCallback: settingsChanged,
+    serialize: (value) =>
+        value.take(SearchApi.maxProviders).map((e) => e.toSerial()).toList(),
+    deserialize: (serial) {
+      final parsed = serial
+          .map((e) => SearchApi.fromSerial(e))
+          .take(SearchApi.maxProviders)
+          .toList();
+      return parsed.isEmpty ? SearchApi.defaults : parsed;
+    },
+  );
+
   /// Api to use with api search.
   late final searchApi = StringProxyPreference<SearchApi>(
     backend,
     key: 'searchApi',
     defaultValue: SearchApi.podcastIndex,
     updateCallback: settingsChanged,
-    serialize: (value) => value.serial,
+    serialize: (value) => value.toSerial(),
     deserialize: (serial) => SearchApi.fromSerial(serial),
   );
 
@@ -914,6 +931,7 @@ abstract class TsacdopSettings<T extends SharedPreferencesWithCache> {
         .killOnAudioStop => killOnAudioStop,
         .manufacturerOverride => manufacturerOverride,
         .searchMode => searchMode,
+        .searchProviders => searchProviders,
         .searchApi => searchApi,
         .searchEngine => searchEngine,
         .actionBarPodcasts => actionBarPodcasts,
@@ -977,6 +995,7 @@ enum TsacdopPreference {
   killOnAudioStop,
   manufacturerOverride,
   searchMode,
+  searchProviders,
   searchApi,
   searchEngine,
   actionBarPodcasts,
@@ -1039,6 +1058,7 @@ enum PreferenceCategory {
     .killOnAudioStop,
     .manufacturerOverride,
     .searchMode,
+    .searchProviders,
     .searchApi,
     .searchEngine,
     .actionBarPodcasts,

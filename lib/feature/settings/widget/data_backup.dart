@@ -1,42 +1,64 @@
-import 'dart:developer' as developer;
 import 'dart:io';
 
-import 'package:confetti/confetti.dart';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/gestures.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:line_icons/line_icons.dart';
-import 'package:path/path.dart' as path;
-import 'package:path_provider/path_provider.dart';
-import 'package:workmanager/workmanager.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../state/key_value_storage.dart';
-import '../../../core/legacy/gpodder_api.dart';
-import '../../podcast/widget/opml_helper.dart';
-import '../../../core/service/database.dart';
-import '../state/tsacdop_settings.dart';
 import '../../../core/extension/extension_helper.dart';
-import '../../../core/misc/helpers.dart';
 import '../../../core/misc/custom_widget.dart';
 import '../../../core/misc/general_dialog.dart';
+import '../../../core/misc/helpers.dart';
+import '../../../core/service/database.dart';
+import '../../podcast/widget/opml_helper.dart';
+import '../state/tsacdop_settings.dart';
 import 'settings_widgets.dart';
 
-class DataBackup extends StatelessWidget {
-  DataBackup({super.key});
+class DataBackup extends StatefulWidget {
+  const DataBackup({super.key});
+
+  @override
+  State<DataBackup> createState() => _DataBackupState();
+}
+
+class _DataBackupState extends State<DataBackup> {
+  final _opmlExportOptions = OpmlExportOptions(
+    includeGroups: true,
+    includePlainList: true,
+  );
+  final _prefCategories = {...PreferenceCategory.values};
+  final _databaseCategories = {...DatabaseCategory.values};
+  final _settingsPasswordController = TextEditingController();
+  final _databasePasswordController = TextEditingController();
+  String? _busyKey;
+
+  @override
+  void dispose() {
+    _settingsPasswordController.dispose();
+    _databasePasswordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _runAction(String key, Future<void> Function() action) async {
+    if (_busyKey != null) return;
+    setState(() => _busyKey = key);
+    try {
+      await action();
+    } finally {
+      if (mounted) setState(() => _busyKey = null);
+    }
+  }
+
+  String? get _settingsPassword => _settingsPasswordController.text.isNotEmpty
+      ? _settingsPasswordController.text
+      : null;
+
+  String? get _databasePassword => _databasePasswordController.text.isNotEmpty
+      ? _databasePasswordController.text
+      : null;
 
   @override
   Widget build(BuildContext context) {
-    final opmlExportOptions = OpmlExportOptions(
-      includeGroups: true,
-      includePlainList: true,
-    );
-    final prefCategories = {...PreferenceCategory.values};
-    final settingsPasswordController = TextEditingController();
-    final databaseCategories = {...DatabaseCategory.values};
-    final databasePasswordController = TextEditingController();
     final s = context.s;
     return SettingsPage(
       title: s.settingsBackup,
@@ -46,43 +68,48 @@ class DataBackup extends StatelessWidget {
           items: [
             SettingsTile(
               title: s.opmlFile,
-              body: Row(
-                mainAxisSize: .min,
-                children: [
-                  SettingsActionButton(
-                    onPressed: () async {
-                      final file = await exportOpml(context, opmlExportOptions);
+              body: _BackupActionBar(
+                busyKey: _busyKey,
+                actions: [
+                  _BackupActionItem(
+                    id: 'opml_save',
+                    label: s.save,
+                    icon: LineIcons.save,
+                    color: Colors.green,
+                    onPressed: () => _runAction('opml_save', () async {
+                      final file = await exportOpml(
+                        context,
+                        _opmlExportOptions,
+                      );
                       await saveExternalFile(file);
-                    },
-                    baseColor: Colors.green,
-                    connectRight: true,
-                    icon: Icon(LineIcons.save),
-                    text: Text(context.s.save, textAlign: .center),
+                    }),
                   ),
-                  SettingsActionButton(
-                    onPressed: () async {
-                      var file = await exportOpml(context, opmlExportOptions);
+                  _BackupActionItem(
+                    id: 'opml_share',
+                    label: s.share,
+                    icon: Icons.share_outlined,
+                    color: Colors.blue,
+                    onPressed: () => _runAction('opml_share', () async {
+                      final file = await exportOpml(
+                        context,
+                        _opmlExportOptions,
+                      );
                       await shareFile(file);
-                    },
-                    baseColor: Colors.blue,
-                    connectLeft: true,
-                    connectRight: true,
-                    icon: Icon(Icons.share),
-                    text: Text(context.s.share, textAlign: .center),
+                    }),
                   ),
-                  SettingsActionButton(
-                    onPressed: () async {
-                      var files = await FilePicker.pickFiles(
+                  _BackupActionItem(
+                    id: 'opml_import',
+                    label: s.import,
+                    icon: LineIcons.paperclip,
+                    color: Colors.amber,
+                    onPressed: () => _runAction('opml_import', () async {
+                      final files = await FilePicker.pickFiles(
                         type: FileType.any,
                       );
                       if (files.isNotEmpty && context.mounted) {
-                        importOpml(context, File(files.first.path!));
+                        await importOpml(context, File(files.first.path!));
                       }
-                    },
-                    baseColor: Colors.amber,
-                    connectLeft: true,
-                    icon: Icon(LineIcons.paperclip),
-                    text: Text(context.s.import, textAlign: .center),
+                    }),
                   ),
                 ],
               ),
@@ -90,45 +117,45 @@ class DataBackup extends StatelessWidget {
             SettingsTile(
               title: s.settingsBackupCategories,
               subtitle: s.settingsBackupOPMLCategoriesDes,
-              onTap: (context) {
-                if (context.mounted) {
-                  showGeneralSheet(
-                    context,
-                    title: s.settingsBackupCategories,
-                    child: StatefulBuilder(
-                      builder: (context, setState) => Column(
-                        children: [
-                          CheckboxListTile(
-                            title: Text(
-                              s.settingsBackupOPMLCategoriesPlainPodcasts,
-                            ),
-                            subtitle: Text(
-                              s.settingsBackupOPMLCategoriesPlainPodcastsDes,
-                            ),
-                            enabled: opmlExportOptions.includeGroups,
-                            value: opmlExportOptions.includePlainList,
-                            onChanged: (value) => setState(
-                              () => opmlExportOptions.includePlainList = value!,
-                            ),
+              onTap: (ctx) {
+                if (!ctx.mounted) return;
+                showGeneralSheet(
+                  ctx,
+                  title: s.settingsBackupCategories,
+                  child: StatefulBuilder(
+                    builder: (context, setSheetState) => Column(
+                      children: [
+                        CheckboxListTile(
+                          title: Text(
+                            s.settingsBackupOPMLCategoriesPlainPodcasts,
                           ),
-                          CheckboxListTile(
-                            title: Text(
-                              s.settingsBackupOPMLCategoriesGroupedPodcasts,
-                            ),
-                            subtitle: Text(
-                              s.settingsBackupOPMLCategoriesGroupedPodcastsDes,
-                            ),
-                            enabled: opmlExportOptions.includePlainList,
-                            value: opmlExportOptions.includeGroups,
-                            onChanged: (value) => setState(
-                              () => opmlExportOptions.includeGroups = value!,
-                            ),
+                          subtitle: Text(
+                            s.settingsBackupOPMLCategoriesPlainPodcastsDes,
                           ),
-                        ],
-                      ),
+                          enabled: _opmlExportOptions.includeGroups,
+                          value: _opmlExportOptions.includePlainList,
+                          onChanged: (value) => setSheetState(
+                            () =>
+                                _opmlExportOptions.includePlainList = value!,
+                          ),
+                        ),
+                        CheckboxListTile(
+                          title: Text(
+                            s.settingsBackupOPMLCategoriesGroupedPodcasts,
+                          ),
+                          subtitle: Text(
+                            s.settingsBackupOPMLCategoriesGroupedPodcastsDes,
+                          ),
+                          enabled: _opmlExportOptions.includePlainList,
+                          value: _opmlExportOptions.includeGroups,
+                          onChanged: (value) => setSheetState(
+                            () => _opmlExportOptions.includeGroups = value!,
+                          ),
+                        ),
+                      ],
                     ),
-                  );
-                }
+                  ),
+                );
               },
             ),
           ],
@@ -139,110 +166,95 @@ class DataBackup extends StatelessWidget {
             SettingsTile(
               title: s.settingsBackupFile,
               subtitle: s.settingsExportDes,
-              body: Row(
-                mainAxisSize: .min,
-                children: [
-                  SettingsActionButton(
-                    onPressed: () async {
-                      var file = await datedSaveFile("settings", "json");
+              body: _BackupActionBar(
+                busyKey: _busyKey,
+                actions: [
+                  _BackupActionItem(
+                    id: 'settings_save',
+                    label: s.save,
+                    icon: LineIcons.save,
+                    color: Colors.green,
+                    onPressed: () => _runAction('settings_save', () async {
+                      final file = await datedSaveFile('settings', 'json');
                       if (context.mounted) {
                         await context.settingState.backup(
                           file,
-                          prefCategories,
-                          settingsPasswordController.text != ""
-                              ? settingsPasswordController.text
-                              : null,
+                          _prefCategories,
+                          _settingsPassword,
                         );
                         await saveExternalFile(file);
                       }
-                    },
-                    baseColor: Colors.green,
-                    connectRight: true,
-                    icon: Icon(LineIcons.save),
-                    text: Text(context.s.save, textAlign: .center),
+                    }),
                   ),
-                  SettingsActionButton(
-                    onPressed: () async {
-                      var file = await datedSaveFile("settings", "json");
+                  _BackupActionItem(
+                    id: 'settings_share',
+                    label: s.share,
+                    icon: Icons.share_outlined,
+                    color: Colors.blue,
+                    onPressed: () => _runAction('settings_share', () async {
+                      final file = await datedSaveFile('settings', 'json');
                       if (context.mounted) {
                         await context.settingState.backup(
                           file,
-                          prefCategories,
-                          settingsPasswordController.text != ""
-                              ? settingsPasswordController.text
-                              : null,
+                          _prefCategories,
+                          _settingsPassword,
                         );
                         await shareFile(file);
                       }
-                    },
-                    baseColor: Colors.blue,
-                    connectLeft: true,
-                    connectRight: true,
-                    icon: Icon(Icons.share),
-                    text: Text(context.s.share, textAlign: .center),
+                    }),
                   ),
-                  SettingsActionButton(
-                    onPressed: () async {
+                  _BackupActionItem(
+                    id: 'settings_import',
+                    label: s.import,
+                    icon: LineIcons.paperclip,
+                    color: Colors.amber,
+                    onPressed: () => _runAction('settings_import', () async {
                       final result = await showConfirmationDialog(
                         context,
                         description:
                             s.settingsBackupConfirmationSettingsOverwrite,
                         color: Colors.amber,
                       );
-                      if (result) {
-                        var files = await FilePicker.pickFiles(
-                          type: FileType.any,
+                      if (!result) return;
+                      final files = await FilePicker.pickFiles(
+                        type: FileType.any,
+                      );
+                      if (files.isNotEmpty && context.mounted) {
+                        final ok = await context.settingState.restore(
+                          File(files.first.path!),
+                          _prefCategories,
+                          _settingsPassword,
                         );
-                        if (files.isNotEmpty && context.mounted) {
-                          final restoreResult = await context.settingState
-                              .restore(
-                                File(files.first.path!),
-                                prefCategories,
-                                settingsPasswordController.text != ""
-                                    ? settingsPasswordController.text
-                                    : null,
-                              );
-                          if (restoreResult) {
-                            await Fluttertoast.showToast(
-                              msg: s.toastBackupRestoreSuccess,
-                              gravity: ToastGravity.BOTTOM,
-                              toastLength: .LENGTH_LONG,
-                            );
-                          } else {
-                            await Fluttertoast.showToast(
-                              msg: s.toastBackupRestoreFailure,
-                              gravity: ToastGravity.BOTTOM,
-                            );
-                          }
-                        }
+                        await Fluttertoast.showToast(
+                          msg: ok
+                              ? s.toastBackupRestoreSuccess
+                              : s.toastBackupRestoreFailure,
+                          gravity: ToastGravity.BOTTOM,
+                          toastLength: ok ? .LENGTH_LONG : .LENGTH_SHORT,
+                        );
                       }
-                    },
-                    baseColor: Colors.amber,
-                    connectLeft: true,
-                    connectRight: true,
-                    icon: Icon(LineIcons.paperclip),
-                    text: Text(context.s.import, textAlign: .center),
+                    }),
                   ),
-                  SettingsActionButton(
-                    onPressed: () async {
+                  _BackupActionItem(
+                    id: 'settings_reset',
+                    label: s.settingsReset,
+                    icon: Icons.restore,
+                    color: Colors.red,
+                    onPressed: () => _runAction('settings_reset', () async {
                       final result = await showConfirmationDialog(
                         context,
                         description: s.settingsBackupConfirmationSettingsReset,
                         color: Colors.red,
                       );
                       if (result && context.mounted) {
-                        await context.settingState.reset(prefCategories);
+                        await context.settingState.reset(_prefCategories);
                         await Fluttertoast.showToast(
                           msg: s.toastResetSuccessful,
                           gravity: ToastGravity.BOTTOM,
                           toastLength: .LENGTH_LONG,
                         );
                       }
-                    },
-                    baseColor: Colors.red,
-                    connectLeft: true,
-                    icon: Icon(Icons.restore),
-                    text: Text(context.s.settingsReset, textAlign: .center),
+                    }),
                   ),
                 ],
               ),
@@ -250,42 +262,7 @@ class DataBackup extends StatelessWidget {
             SettingsTile(
               title: s.settingsBackupCategories,
               subtitle: s.settingsBackupCategoriesDes,
-              onTap: (context) {
-                final options = PreferenceCategory.values;
-                if (context.mounted) {
-                  showGeneralSheet(
-                    context,
-                    title: s.settingsBackupCategories,
-                    child: StatefulBuilder(
-                      builder: (context, setState) => Column(
-                        children: options
-                            .map((option) {
-                              final title = prefCategoryToString(
-                                context,
-                                option,
-                              );
-                              if (title != null) {
-                                return CheckboxListTile(
-                                  title: Text(title),
-                                  value: prefCategories.contains(option),
-                                  onChanged: (value) {
-                                    if (value!) {
-                                      prefCategories.add(option);
-                                    } else {
-                                      prefCategories.remove(option);
-                                    }
-                                    setState(() {});
-                                  },
-                                );
-                              }
-                            })
-                            .nonNulls
-                            .toList(),
-                      ),
-                    ),
-                  );
-                }
-              },
+              onTap: (ctx) => _showPrefCategoriesSheet(ctx),
             ),
             SettingsTile(
               title: s.settingsBackupPassword,
@@ -298,7 +275,7 @@ class DataBackup extends StatelessWidget {
                   border: InputBorder.none,
                 ),
                 obscureText: true,
-                controller: settingsPasswordController,
+                controller: _settingsPasswordController,
               ),
             ),
           ],
@@ -309,80 +286,47 @@ class DataBackup extends StatelessWidget {
             SettingsTile(
               title: s.settingsBackupLegacyFile,
               subtitle: s.settingsBackupLegacyFileDes,
-              body: SettingsActionButton(
-                onPressed: () async {
-                  final result = await showConfirmationDialog(
-                    context,
-                    description: s.settingsBackupConfirmationSettingsOverwrite,
+              body: _BackupActionBar(
+                busyKey: _busyKey,
+                actions: [
+                  _BackupActionItem(
+                    id: 'legacy_import',
+                    label: s.import,
+                    icon: LineIcons.paperclip,
                     color: Colors.amber,
-                  );
-                  if (result) {
-                    var files = await FilePicker.pickFiles(type: FileType.any);
-                    if (files.isNotEmpty && context.mounted) {
-                      final restoreResult = await context.settingState
-                          .restoreLegacy(
-                            File(files.first.path!),
-                            prefCategories,
-                          );
-                      if (restoreResult) {
-                        await Fluttertoast.showToast(
-                          msg: s.toastBackupRestoreSuccess,
-                          gravity: ToastGravity.BOTTOM,
-                          toastLength: .LENGTH_LONG,
+                    onPressed: () => _runAction('legacy_import', () async {
+                      final result = await showConfirmationDialog(
+                        context,
+                        description:
+                            s.settingsBackupConfirmationSettingsOverwrite,
+                        color: Colors.amber,
+                      );
+                      if (!result) return;
+                      final files = await FilePicker.pickFiles(
+                        type: FileType.any,
+                      );
+                      if (files.isNotEmpty && context.mounted) {
+                        final ok = await context.settingState.restoreLegacy(
+                          File(files.first.path!),
+                          _prefCategories,
                         );
-                      } else {
                         await Fluttertoast.showToast(
-                          msg: s.toastBackupRestoreFailure,
+                          msg: ok
+                              ? s.toastBackupRestoreSuccess
+                              : s.toastBackupRestoreFailure,
                           gravity: ToastGravity.BOTTOM,
+                          toastLength: ok ? .LENGTH_LONG : .LENGTH_SHORT,
                         );
                       }
-                    }
-                  }
-                },
-                baseColor: Colors.amber,
-                icon: Icon(LineIcons.paperclip),
-                text: Text(context.s.import, textAlign: .center),
+                    }),
+                  ),
+                ],
               ),
             ),
             SettingsTile(
               title: s.settingsBackupCategories,
               subtitle: s.settingsBackupCategoriesImportDes,
-              onTap: (context) {
-                final options = PreferenceCategory.values;
-                if (context.mounted) {
-                  showGeneralSheet(
-                    context,
-                    title: s.settingsBackupCategories,
-                    child: StatefulBuilder(
-                      builder: (context, setState) => Column(
-                        children: options
-                            .map((option) {
-                              final title = prefCategoryToString(
-                                context,
-                                option,
-                              );
-                              if (title != null) {
-                                return CheckboxListTile(
-                                  title: Text(title),
-                                  value: prefCategories.contains(option),
-                                  onChanged: (value) {
-                                    if (value!) {
-                                      prefCategories.add(option);
-                                    } else {
-                                      prefCategories.remove(option);
-                                    }
-                                    setState(() {});
-                                  },
-                                );
-                              }
-                            })
-                            .nonNulls
-                            .toList(),
-                      ),
-                    ),
-                  );
-                }
-              },
+              onTap: (ctx) => _showPrefCategoriesSheet(ctx),
             ),
           ],
         ),
@@ -392,97 +336,89 @@ class DataBackup extends StatelessWidget {
             SettingsTile(
               title: s.settingsBackupDatabaseBackupFile,
               subtitle: s.settingsBackupDatabaseBackupFileDes,
-              body: Row(
-                mainAxisSize: .min,
-                children: [
-                  SettingsActionButton(
-                    onPressed: () async {
-                      var file = await datedSaveFile("database", "db3");
+              body: _BackupActionBar(
+                busyKey: _busyKey,
+                actions: [
+                  _BackupActionItem(
+                    id: 'db_save',
+                    label: s.save,
+                    icon: LineIcons.save,
+                    color: Colors.green,
+                    onPressed: () => _runAction('db_save', () async {
+                      final file = await datedSaveFile('database', 'db3');
                       if (context.mounted) {
                         await DBHelper().backup(
                           file,
-                          databaseCategories,
-                          databasePasswordController.text != ""
-                              ? databasePasswordController.text
-                              : null,
+                          _databaseCategories,
+                          _databasePassword,
                         );
                         await saveExternalFile(file);
                       }
-                    },
-                    baseColor: Colors.green,
-                    connectRight: true,
-                    icon: Icon(LineIcons.save),
-                    text: Text(context.s.save, textAlign: .center),
+                    }),
                   ),
-                  SettingsActionButton(
-                    onPressed: () async {
-                      var file = await datedSaveFile("database", "db3");
+                  _BackupActionItem(
+                    id: 'db_share',
+                    label: s.share,
+                    icon: Icons.share_outlined,
+                    color: Colors.blue,
+                    onPressed: () => _runAction('db_share', () async {
+                      final file = await datedSaveFile('database', 'db3');
                       if (context.mounted) {
                         await DBHelper().backup(
                           file,
-                          databaseCategories,
-                          databasePasswordController.text != ""
-                              ? databasePasswordController.text
-                              : null,
+                          _databaseCategories,
+                          _databasePassword,
                         );
                         await shareFile(file);
                       }
-                    },
-                    baseColor: Colors.blue,
-                    connectLeft: true,
-                    connectRight: true,
-                    icon: Icon(Icons.share),
-                    text: Text(context.s.share, textAlign: .center),
+                    }),
                   ),
-                  SettingsActionButton(
-                    onPressed: () async {
+                  _BackupActionItem(
+                    id: 'db_import',
+                    label: s.import,
+                    icon: LineIcons.paperclip,
+                    color: Colors.amber,
+                    onPressed: () => _runAction('db_import', () async {
                       final result = await showConfirmationDialog(
                         context,
                         description:
                             s.settingsBackupConfirmationDatabaseOverwrite,
                         color: Colors.amber,
                       );
-                      if (result) {
-                        var files = await FilePicker.pickFiles(
-                          type: FileType.any,
+                      if (!result) return;
+                      final files = await FilePicker.pickFiles(
+                        type: FileType.any,
+                      );
+                      if (files.isNotEmpty && context.mounted) {
+                        final ok = await DBHelper().restore(
+                          File(files.first.path!),
+                          _databaseCategories,
+                          _databasePassword,
+                          context.downloadState,
                         );
-                        if (files.isNotEmpty && context.mounted) {
-                          final restoreResult = await DBHelper().restore(
-                            File(files.first.path!),
-                            databaseCategories,
-                            databasePasswordController.text != ""
-                                ? databasePasswordController.text
-                                : null,
-                            context.downloadState,
+                        await Fluttertoast.showToast(
+                          msg: ok
+                              ? s.toastBackupRestoreSuccess
+                              : s.toastBackupRestoreFailure,
+                          gravity: ToastGravity.BOTTOM,
+                          toastLength: ok ? .LENGTH_LONG : .LENGTH_SHORT,
+                        );
+                        if (ok) {
+                          await Fluttertoast.showToast(
+                            msg: s.toastRestart,
+                            gravity: ToastGravity.BOTTOM,
+                            toastLength: .LENGTH_LONG,
                           );
-                          if (restoreResult) {
-                            await Fluttertoast.showToast(
-                              msg: s.toastBackupRestoreSuccess,
-                              gravity: ToastGravity.BOTTOM,
-                              toastLength: .LENGTH_LONG,
-                            );
-                            await Fluttertoast.showToast(
-                              msg: s.toastRestart,
-                              gravity: ToastGravity.BOTTOM,
-                              toastLength: .LENGTH_LONG,
-                            );
-                          } else {
-                            await Fluttertoast.showToast(
-                              msg: s.toastBackupRestoreFailure,
-                              gravity: ToastGravity.BOTTOM,
-                            );
-                          }
                         }
                       }
-                    },
-                    baseColor: Colors.amber,
-                    connectLeft: true,
-                    connectRight: true,
-                    icon: Icon(LineIcons.paperclip),
-                    text: Text(s.import, textAlign: .center),
+                    }),
                   ),
-                  SettingsActionButton(
-                    onPressed: () async {
+                  _BackupActionItem(
+                    id: 'db_reset',
+                    label: s.settingsReset,
+                    icon: Icons.restore,
+                    color: Colors.red,
+                    onPressed: () => _runAction('db_reset', () async {
                       final result = await showConfirmationDialog(
                         context,
                         description: s.settingsBackupConfirmationDatabaseReset,
@@ -490,7 +426,7 @@ class DataBackup extends StatelessWidget {
                       );
                       if (result && context.mounted) {
                         await DBHelper().reset(
-                          databaseCategories,
+                          _databaseCategories,
                           context.downloadState,
                         );
                         await Fluttertoast.showToast(
@@ -504,11 +440,7 @@ class DataBackup extends StatelessWidget {
                           toastLength: .LENGTH_LONG,
                         );
                       }
-                    },
-                    baseColor: Colors.red,
-                    connectLeft: true,
-                    icon: Icon(Icons.restore),
-                    text: Text(context.s.settingsReset, textAlign: .center),
+                    }),
                   ),
                 ],
               ),
@@ -516,41 +448,38 @@ class DataBackup extends StatelessWidget {
             SettingsTile(
               title: s.settingsBackupCategories,
               subtitle: s.settingsBackupDatabaseCategoriesDes,
-              onTap: (context) {
-                final options = DatabaseCategory.values;
-                if (context.mounted) {
-                  showGeneralSheet(
-                    context,
-                    title: s.settingsBackupCategories,
-                    child: StatefulBuilder(
-                      builder: (context, setState) => Column(
-                        children: options
-                            .map((option) {
-                              final title = databaseCategoryToString(
-                                context,
-                                option,
-                              );
-                              if (title != null) {
-                                return CheckboxListTile(
-                                  title: Text(title),
-                                  value: databaseCategories.contains(option),
-                                  onChanged: (value) {
-                                    if (value!) {
-                                      databaseCategories.add(option);
-                                    } else {
-                                      databaseCategories.remove(option);
-                                    }
-                                    setState(() {});
-                                  },
-                                );
-                              }
-                            })
-                            .nonNulls
-                            .toList(),
-                      ),
+              onTap: (ctx) {
+                if (!ctx.mounted) return;
+                showGeneralSheet(
+                  ctx,
+                  title: s.settingsBackupCategories,
+                  child: StatefulBuilder(
+                    builder: (context, setSheetState) => Column(
+                      children: DatabaseCategory.values
+                          .map((option) {
+                            final title = _databaseCategoryToString(
+                              context,
+                              option,
+                            );
+                            if (title == null) return null;
+                            return CheckboxListTile(
+                              title: Text(title),
+                              value: _databaseCategories.contains(option),
+                              onChanged: (value) {
+                                if (value!) {
+                                  _databaseCategories.add(option);
+                                } else {
+                                  _databaseCategories.remove(option);
+                                }
+                                setSheetState(() {});
+                              },
+                            );
+                          })
+                          .nonNulls
+                          .toList(),
                     ),
-                  );
-                }
+                  ),
+                );
               },
             ),
             SettingsTile(
@@ -564,7 +493,7 @@ class DataBackup extends StatelessWidget {
                   border: InputBorder.none,
                 ),
                 obscureText: true,
-                controller: databasePasswordController,
+                controller: _databasePasswordController,
               ),
             ),
           ],
@@ -573,7 +502,38 @@ class DataBackup extends StatelessWidget {
     );
   }
 
-  String? prefCategoryToString(
+  void _showPrefCategoriesSheet(BuildContext ctx) {
+    if (!ctx.mounted) return;
+    showGeneralSheet(
+      ctx,
+      title: ctx.s.settingsBackupCategories,
+      child: StatefulBuilder(
+        builder: (context, setSheetState) => Column(
+          children: PreferenceCategory.values
+              .map((option) {
+                final title = _prefCategoryToString(context, option);
+                if (title == null) return null;
+                return CheckboxListTile(
+                  title: Text(title),
+                  value: _prefCategories.contains(option),
+                  onChanged: (value) {
+                    if (value!) {
+                      _prefCategories.add(option);
+                    } else {
+                      _prefCategories.remove(option);
+                    }
+                    setSheetState(() {});
+                  },
+                );
+              })
+              .nonNulls
+              .toList(),
+        ),
+      ),
+    );
+  }
+
+  String? _prefCategoryToString(
     BuildContext context,
     PreferenceCategory prefClass,
   ) => switch (prefClass) {
@@ -589,7 +549,7 @@ class DataBackup extends StatelessWidget {
     .download => context.s.settingsDownloads,
   };
 
-  String? databaseCategoryToString(
+  String? _databaseCategoryToString(
     BuildContext context,
     DatabaseCategory prefClass,
   ) => switch (prefClass) {
@@ -597,552 +557,61 @@ class DataBackup extends StatelessWidget {
     .history => context.s.settingsBackupDatabaseHistory,
     .playlists => context.s.settingsBackupDatabasePlaylists,
   };
-
 }
 
-enum LoginStatus { none, error, start, syncing, complete }
+class _BackupActionItem {
+  final String id;
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onPressed;
 
-class _LoginGpodder extends StatefulWidget {
-  const _LoginGpodder();
-
-  @override
-  __LoginGpodderState createState() => __LoginGpodderState();
-}
-
-class __LoginGpodderState extends State<_LoginGpodder> {
-  String? _username = '';
-  var _password = '';
-  LoginStatus? _loginStatus;
-  late ConfettiController _controller;
-
-  @override
-  void initState() {
-    _loginStatus = LoginStatus.none;
-    _controller = ConfettiController(duration: Duration(seconds: 3));
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  final GlobalKey<FormFieldState<String>> _passwordFieldKey =
-      GlobalKey<FormFieldState<String>>();
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final _gpodder = Gpodder();
-
-  Future<void> _handleLogin() async {
-    setState(() => _loginStatus = LoginStatus.start);
-    final form = _formKey.currentState!;
-    if (form.validate()) {
-      form.save();
-      final status = await _gpodder.login(
-        username: _username,
-        password: _password,
-      );
-      if (status == 200) {
-        final updateDevice = await _gpodder.updateDevice(_username);
-        if (updateDevice == 200) {
-          if (mounted) {
-            setState(() {
-              _loginStatus = LoginStatus.syncing;
-            });
-          }
-          final uploadStatus = await _gpodder.uploadSubscriptions();
-          await _getSubscriptions(_gpodder);
-          if (uploadStatus == 200) {
-            if (mounted) {
-              setState(() {
-                _loginStatus = LoginStatus.complete;
-                _controller.play();
-              });
-            }
-          }
-        } else {
-          if (mounted) setState(() => _loginStatus = LoginStatus.error);
-          Fluttertoast.showToast(
-            msg: context.s.loginFailed,
-            gravity: ToastGravity.BOTTOM,
-          );
-        }
-      } else {
-        if (mounted) setState(() => _loginStatus = LoginStatus.error);
-        Fluttertoast.showToast(
-          msg: context.s.loginFailed,
-          gravity: ToastGravity.BOTTOM,
-        );
-      }
-    } else {
-      if (mounted) setState(() => _loginStatus = LoginStatus.none);
-    }
-  }
-
-  Future<void> _getSubscriptions(Gpodder gpodder) async {
-    await Workmanager().cancelByUniqueName('2');
-    developer.log('work job cancelled');
-    var pState = context.podcastState;
-    final opml = await gpodder.getAllPodcast();
-    if (opml != null && opml != '') {
-      pState.subscribeOpml(opml);
-    }
-    await Workmanager().registerPeriodicTask(
-      "2",
-      "gpodder_sync",
-      frequency: Duration(hours: 4),
-      initialDelay: Duration(seconds: 10),
-      constraints: Constraints(networkType: NetworkType.connected),
-    );
-    developer.log('work manager init done + (gpodder sync)');
-  }
-
-  String? _validateName(String? value) {
-    if (value!.isEmpty) {
-      return context.s.usernameRequired;
-    }
-    final nameExp = RegExp(r'^[A-Za-z ]+$');
-    if (!nameExp.hasMatch(value)) {
-      return context.s.invalidName;
-    }
-    return null;
-  }
-
-  String? _validatePassword(String? value) {
-    final passwordField = _passwordFieldKey.currentState!;
-    if (passwordField.value == null || passwordField.value!.isEmpty) {
-      return context.s.passwdRequired;
-    }
-    return null;
-  }
-
-  Widget _loginStatusButton() {
-    switch (_loginStatus) {
-      case LoginStatus.none:
-        return Text(context.s.login, style: TextStyle(color: Colors.white));
-      case LoginStatus.syncing:
-        return Text(
-          context.s.settingsSyncing,
-          style: TextStyle(color: Colors.white),
-        );
-      case LoginStatus.start:
-        return SizedBox(
-          height: 20,
-          width: 20,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-          ),
-        );
-      default:
-        return Text(context.s.login, style: TextStyle(color: Colors.white));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final s = context.s;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: context.overlay,
-      child: Scaffold(
-        resizeToAvoidBottomInset: true,
-        body: SafeArea(
-          top: false,
-          child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                iconTheme: IconThemeData(color: Colors.white),
-                elevation: 0,
-                leading: CustomBackButton(),
-                backgroundColor: context.primaryColor,
-                expandedHeight: 200,
-                flexibleSpace: Container(
-                  height: 200,
-                  width: double.infinity,
-                  color: context.primaryColor,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Hero(
-                        tag: 'gpodder.net',
-                        child: CircleAvatar(
-                          minRadius: 50,
-                          backgroundColor: context.onPrimary.withValues(
-                            alpha: 0.3,
-                          ),
-                          child: SizedBox(
-                            height: 80,
-                            width: 80,
-                            child: Image.asset('assets/gpodder.png'),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          s.intergateWith('gpodder.net'),
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                systemOverlayStyle: SystemUiOverlayStyle.light,
-              ),
-              _loginStatus == LoginStatus.complete
-                  ? SliverList(
-                      delegate: SliverChildListDelegate([
-                        Stack(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                40.0,
-                                50,
-                                40,
-                                100,
-                              ),
-                              child: Text(
-                                s.gpodderLoginDes,
-                                textAlign: TextAlign.center,
-                                style: context.textTheme.titleMedium!.copyWith(
-                                  height: 2,
-                                ),
-                              ),
-                            ),
-                            Align(
-                              alignment: Alignment.center,
-                              child: ConfettiWidget(
-                                confettiController: _controller,
-                                blastDirectionality:
-                                    BlastDirectionality.explosive,
-                                emissionFrequency: 0.05,
-                                maximumSize: Size(20, 10),
-                                shouldLoop: false,
-                                colors: const [
-                                  Colors.green,
-                                  Colors.blue,
-                                  Colors.pink,
-                                  Colors.orange,
-                                  Colors.purple,
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        Center(
-                          child: OutlinedButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            style: OutlinedButton.styleFrom(
-                              side: BorderSide(color: context.primaryColor),
-                            ),
-                            child: Text(s.back),
-                          ),
-                        ),
-                      ]),
-                    )
-                  : Form(
-                      key: _formKey,
-                      autovalidateMode: AutovalidateMode.disabled,
-                      child: AutofillGroup(
-                        child: SliverList(
-                          delegate: SliverChildListDelegate([
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                40,
-                                20,
-                                40,
-                                10,
-                              ),
-                              child: TextFormField(
-                                decoration: InputDecoration(
-                                  labelStyle: TextStyle(
-                                    color: context.primaryColor,
-                                  ),
-                                  focusColor: context.primaryColor,
-                                  focusedBorder: OutlineInputBorder(
-                                    borderSide: BorderSide(
-                                      color: context.primaryColor,
-                                      width: 2,
-                                    ),
-                                  ),
-                                  border: OutlineInputBorder(
-                                    borderSide: BorderSide(
-                                      color: context.primaryColor,
-                                    ),
-                                  ),
-                                  labelText: s.username,
-                                ),
-                                maxLines: 1,
-                                autofocus: true,
-                                validator: _validateName,
-                                autofillHints: [AutofillHints.username],
-                                onSaved: (value) {
-                                  setState(() => _username = value);
-                                },
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                40,
-                                10,
-                                40,
-                                20,
-                              ),
-                              child: PasswordField(
-                                fieldKey: _passwordFieldKey,
-                                labelText: s.password,
-                                validator: _validatePassword,
-                                onSaved: (value) {
-                                  if (value == null) {
-                                    return setState(() {
-                                      _password = value!;
-                                    });
-                                  }
-                                },
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                40,
-                                10,
-                                40,
-                                20,
-                              ),
-                              child: InkWell(
-                                onTap: () {
-                                  _handleLogin();
-                                },
-                                borderRadius: BorderRadius.circular(5.0),
-                                child: Container(
-                                  height: 40,
-                                  width: 150,
-                                  decoration: BoxDecoration(
-                                    color: context.primaryColor,
-                                    borderRadius: BorderRadius.circular(5.0),
-                                  ),
-                                  child: Center(child: _loginStatusButton()),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: MediaQuery.of(context).viewInsets.bottom,
-                            ),
-                          ]),
-                        ),
-                      ),
-                    ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class PasswordField extends StatefulWidget {
-  const PasswordField({
-    super.key,
-    this.fieldKey,
-    this.hintText,
-    this.labelText,
-    this.helperText,
-    this.onSaved,
-    this.validator,
-    this.onFieldSubmitted,
+  const _BackupActionItem({
+    required this.id,
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.onPressed,
   });
-
-  final Key? fieldKey;
-  final String? hintText;
-  final String? labelText;
-  final String? helperText;
-  final FormFieldSetter<String>? onSaved;
-  final FormFieldValidator<String>? validator;
-  final ValueChanged<String>? onFieldSubmitted;
-
-  @override
-  _PasswordFieldState createState() => _PasswordFieldState();
 }
 
-class _PasswordFieldState extends State<PasswordField> {
-  bool _obscureText = true;
+class _BackupActionBar extends StatelessWidget {
+  final List<_BackupActionItem> actions;
+  final String? busyKey;
+
+  const _BackupActionBar({required this.actions, required this.busyKey});
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      key: widget.fieldKey,
-      obscureText: _obscureText,
-      autofillHints: [AutofillHints.password],
-      maxLength: 100,
-      onSaved: widget.onSaved,
-      validator: widget.validator,
-      onFieldSubmitted: widget.onFieldSubmitted,
-      decoration: InputDecoration(
-        hintStyle: TextStyle(color: context.primaryColor),
-        labelStyle: TextStyle(color: context.primaryColor),
-        border: OutlineInputBorder(
-          borderSide: BorderSide(color: context.primaryColor),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: context.primaryColor, width: 2),
-        ),
-        hintText: widget.hintText,
-        labelText: widget.labelText,
-        helperText: widget.helperText,
-        suffixIcon: GestureDetector(
-          dragStartBehavior: DragStartBehavior.down,
-          onTap: () {
-            setState(() {
-              _obscureText = !_obscureText;
-            });
-          },
-          child: Icon(
-            _obscureText ? Icons.visibility : Icons.visibility_off,
-            color: context.primaryColor,
-            semanticLabel: _obscureText ? 'Show' : 'Hide',
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      alignment: WrapAlignment.center,
+      children: actions.map((item) {
+        final isBusy = busyKey == item.id;
+        final isDisabled = busyKey != null && !isBusy;
+        final scheme = getColorSchemeFromSeed(item.color, context.tbrightness);
+        return FilledButton.tonalIcon(
+          onPressed: isDisabled || isBusy ? null : item.onPressed,
+          style: FilledButton.styleFrom(
+            backgroundColor: scheme.secondaryContainer,
+            foregroundColor: scheme.onSecondaryContainer,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            shape: RoundedRectangleBorder(borderRadius: context.radiusSmall),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _GpodderInfo extends StatefulWidget {
-  const _GpodderInfo();
-
-  @override
-  __GpodderInfoState createState() => __GpodderInfoState();
-}
-
-class __GpodderInfoState extends State<_GpodderInfo> {
-  final _gpodder = Gpodder();
-  var _syncing = false;
-  final _gpodderUrl = "https://gpodder.net";
-
-  Future<List<String>?> _getLoginInfo() async {
-    final androidInfo = await DeviceInfoPlugin().androidInfo;
-    final deviceInfo = await KeyValueStorage().getStringList(gpodderApiKey);
-    deviceInfo!.add("Tsacdop on ${androidInfo.model}");
-    return deviceInfo;
-  }
-
-  Future<void> _fullSync() async {
-    final pState = context.podcastState;
-    if (mounted) {
-      setState(() {
-        _syncing = true;
-      });
-    }
-    final uploadStatus = await _gpodder.uploadSubscriptions();
-    if (uploadStatus == 200) {
-      final opml = await _gpodder.getAllPodcast();
-      if (opml != null && opml != '') {
-        pState.subscribeOpml(opml);
-      }
-    }
-    //await _syncNow();
-    if (mounted) {
-      setState(() {
-        _syncing = false;
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: context.overlay,
-      child: Scaffold(
-        resizeToAvoidBottomInset: true,
-        body: SafeArea(
-          top: false,
-          child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                iconTheme: IconThemeData(color: Colors.white),
-                leading: CustomBackButton(),
-                elevation: 0,
-                backgroundColor: context.primaryColor,
-                expandedHeight: 200,
-                flexibleSpace: Container(
-                  height: 200,
-                  width: double.infinity,
-                  color: context.primaryColor,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      CircleAvatar(
-                        minRadius: 50,
-                        backgroundColor: context.onPrimary.withValues(
-                          alpha: 0.3,
-                        ),
-                        child: SizedBox(
-                          height: 80,
-                          width: 80,
-                          child: Image.asset('assets/gpodder.png'),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          'gpodder.net',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ],
+          icon: isBusy
+              ? SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: scheme.onSecondaryContainer,
                   ),
-                ),
-                systemOverlayStyle: SystemUiOverlayStyle.light,
-              ),
-              SliverList(
-                delegate: SliverChildListDelegate([
-                  FutureBuilder<List<String>?>(
-                    future: _getLoginInfo(),
-                    initialData: [],
-                    builder: (context, snapshot) {
-                      final deviceId = snapshot.data!.isNotEmpty
-                          ? snapshot.data![1]
-                          : '';
-                      final deviceName = snapshot.data!.isNotEmpty
-                          ? snapshot.data![3]
-                          : '';
-                      return Column(
-                        children: [
-                          ListTile(
-                            title: Text(context.s.deviceId),
-                            subtitle: Text(deviceId),
-                          ),
-                          ListTile(
-                            title: Text(context.s.deviceName),
-                            subtitle: Text(deviceName),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                  ListTile(
-                    onTap: _gpodderUrl.launchUrl,
-                    title: Text(context.s.visitGpodder),
-                    subtitle: Text(context.s.manageSubscriptionsOnline),
-                  ),
-                  ListTile(
-                    onTap: _fullSync,
-                    title: Text(context.s.fullSync),
-                    subtitle: Text(context.s.fullSyncDes),
-                  ),
-                ]),
-              ),
-            ],
-          ),
-        ),
-      ),
+                )
+              : Icon(item.icon, size: 18),
+          label: Text(item.label, style: context.textTheme.labelLarge),
+        );
+      }).toList(),
     );
   }
 }
