@@ -13,7 +13,6 @@ import '../../podcast/widget/opml_helper.dart';
 import '../../settings/widget/settings.dart';
 import '../../../core/extension/extension_helper.dart';
 import '../../../core/misc/logger.dart';
-import '../../settings/widget/about.dart';
 
 class HomeMenu extends StatelessWidget {
   const HomeMenu({super.key});
@@ -87,19 +86,6 @@ class HomeMenu extends StatelessWidget {
                 ),
               ),
             ),
-            PopupMenuItem(
-              value: 4,
-              child: Container(
-                padding: EdgeInsets.only(left: 10),
-                child: Row(
-                  children: <Widget>[
-                    Icon(LineIcons.infoCircle),
-                    Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
-                    Text(s.homeToprightMenuAbout),
-                  ],
-                ),
-              ),
-            ),
             if (!kReleaseMode)
               PopupMenuItem(
                 value: 5,
@@ -156,11 +142,6 @@ class HomeMenu extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => Settings()),
-                );
-              case 4:
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => AboutApp()),
                 );
               case 5:
                 await _exportLogs();

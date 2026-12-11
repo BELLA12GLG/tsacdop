@@ -2,11 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:line_icons/line_icons.dart';
 
-import 'about.dart';
-import '../../intro/widget/app_intro.dart';
 import '../../../core/extension/extension_helper.dart';
 import '../../../core/misc/locales.dart';
-import '../../../core/misc/general_dialog.dart';
 import 'data_backup.dart';
 import 'history.dart';
 import 'interface.dart';
@@ -18,26 +15,6 @@ import 'appearance.dart';
 
 class Settings extends StatelessWidget {
   const Settings({super.key});
-
-  Widget _feedbackItem(
-    BuildContext context,
-    IconData icon,
-    String name,
-    String url,
-  ) => ListTile(
-    onTap: () {
-      url.launchUrl();
-      Navigator.pop(context);
-    },
-    dense: true,
-    title: Row(
-      children: [
-        Icon(icon, size: 20),
-        SizedBox(width: 20),
-        Text(name, maxLines: 2, style: context.textTheme.bodyMedium),
-      ],
-    ),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -139,73 +116,6 @@ class Settings extends StatelessWidget {
               onTap: (context) => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => DataBackup()),
-              ),
-            ),
-          ],
-        ),
-        SettingsSection(
-          title: s.settingsInfo,
-          items: [
-            SettingsTile(
-              title: s.keepAndroidOpen,
-              subtitle: s.keepAndroidOpenDes,
-              leading: Icon(Icons.lock_outline, color: Colors.deepOrange[400]),
-              onTap: (_) => "https://keepandroidopen.org/".launchUrl(),
-            ),
-            SettingsTile(
-              title: s.homeToprightMenuAbout,
-              leading: Icon(LineIcons.infoCircle),
-              onTap: (context) => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => AboutApp()),
-              ),
-            ),
-            SettingsTile(
-              title: s.settingsFeedback,
-              subtitle: s.settingsFeedbackDes,
-              leading: Icon(LineIcons.bug, color: Colors.pink[700]),
-              onTap: (context) => showGeneralSheet(
-                context,
-                title: s.settingsFeedback,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    _feedbackItem(
-                      context,
-                      LineIcons.github,
-                      s.feedbackGithub,
-                      'https://github.com/Lojcs/tsacdop/issues',
-                    ),
-                    _feedbackItem(
-                      context,
-                      LineIcons.envelopeOpenText,
-                      s.feedbackEmail,
-                      'mailto:<lojcsgit+tsacdop@gmail.com>?subject=Tsacdop Feedback',
-                    ),
-                    // _feedbackItem(LineIcons.googlePlay, s.feedbackPlay,
-                    //     'https://play.google.com/store/apps/details?id=com.stonegate.tsacdop'),
-                  ],
-                ),
-              ),
-            ),
-            SettingsTile(
-              title: s.settingsLibraries,
-              subtitle: s.settingsLibrariesDes,
-              leading: Icon(LineIcons.bookOpen, color: Colors.purple[700]),
-              onTap: (context) => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => LicensePage()),
-              ),
-            ),
-            SettingsTile(
-              title: s.settingsAppIntro,
-              leading: Icon(LineIcons.columns, color: Colors.blueGrey),
-              onTap: (context) => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => SlideIntro(goto: Goto.settings),
-                ),
               ),
             ),
           ],

@@ -4,7 +4,7 @@ import 'dart:developer' as developer;
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../settings/widget/about.dart';
+const String _appVersion = '0.10.3';
 import '../../episode/state/episode_brief.dart';
 import '../../podcast/model/podcast_brief.dart';
 import 'search_controller.dart';
@@ -64,7 +64,7 @@ Future<void> _podcastIndexQuery(
       queryParameters: {"term": query},
       options: Options(
         responseType: ResponseType.json,
-        headers: {"User-Agent": "Tsacdop-Fork/$version"},
+        headers: {"User-Agent": "Tsacdop-Fork/$_appVersion"},
       ),
     );
     final List results = response.data['results'] ?? [];
@@ -111,7 +111,7 @@ Future<void> _itunesQuery(
       },
       options: Options(
         responseType: ResponseType.plain,
-        headers: {"User-Agent": "Tsacdop-Fork/$version"},
+        headers: {"User-Agent": "Tsacdop-Fork/$_appVersion"},
       ),
     );
     // Itunes adds 3 newlines before the json to confuse Dio.
