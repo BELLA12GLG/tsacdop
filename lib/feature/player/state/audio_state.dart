@@ -273,8 +273,8 @@ class AudioState extends ChangeNotifier {
     androidNotificationOngoing: true,
     androidStopForegroundOnPause: false,
     preloadArtwork: true,
-    artDownscaleWidth: 320,
-    artDownscaleHeight: 320,
+    artDownscaleWidth: 256,
+    artDownscaleHeight: 256,
     fastForwardInterval: _settingState.fastForwardInterval.get(),
     rewindInterval: _settingState.rewindInterval.get(),
   );
@@ -1749,6 +1749,10 @@ class CustomAudioHandler extends BaseAudioHandler
           androidCompactActionIndices: compactIndices,
           controls: remapped,
           systemActions: {
+            MediaAction.play,
+            MediaAction.pause,
+            MediaAction.playPause,
+            MediaAction.stop,
             MediaAction.seek,
             MediaAction.seekForward,
             MediaAction.seekBackward,
@@ -1914,11 +1918,11 @@ class CustomAudioHandler extends BaseAudioHandler
       _audioSession = session;
       final activated = await session.setActive(true);
       if (!activated) return;
-      await _player.play();
-      await super.play();
       if (seekBack) {
-        await _seekRelative(Duration(seconds: -3));
+        await _seekRelative(const Duration(seconds: -3));
       }
+      unawaited(_player.play());
+      await super.play();
     }
   }
 
@@ -2138,6 +2142,10 @@ class CustomAudioHandler extends BaseAudioHandler
   Future<void> rewind() async {
     _seekRelative(-rewindInterval);
   }
+
+  @override
+  Future<void> click([MediaButton button = MediaButton.media]) =>
+      onClick(button);
 
   Future<void> onClick(MediaButton button) async {
     switch (button) {

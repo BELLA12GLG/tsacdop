@@ -636,6 +636,7 @@ class HostsList extends StatelessWidget {
                               children: <Widget>[
                                 CachedNetworkImage(
                                   imageUrl: host.image!,
+                                  memCacheWidth: 160,
                                   progressIndicatorBuilder:
                                       (context, url, downloadProgress) =>
                                           CircleAvatar(

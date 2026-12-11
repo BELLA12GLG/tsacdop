@@ -34,6 +34,8 @@ Future main() async {
 
     timeDilation = 1.0;
     WidgetsFlutterBinding.ensureInitialized();
+    PaintingBinding.instance.imageCache.maximumSize = 80;
+    PaintingBinding.instance.imageCache.maximumSizeBytes = 24 << 20;
 
     await Logger.instance.log("Settings state starting.");
     final settings = SettingState();

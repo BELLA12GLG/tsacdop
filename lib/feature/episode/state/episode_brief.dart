@@ -214,35 +214,56 @@ class EpisodeBrief extends Equatable {
   );
 
   ImageProvider get avatarImage {
-    // TODO: Get rid of this
     if (podcastImagePath != '') {
       if (File(podcastImagePath).existsSync()) {
-        return FileImage(File(podcastImagePath));
+        return ResizeImage.resizeIfNeeded(
+          256,
+          256,
+          FileImage(File(podcastImagePath)),
+        );
       }
     } else if (episodeImageUrl != '') {
       if (File(episodeImageUrl).existsSync()) {
-        return FileImage(File(episodeImageUrl));
-      } else if (episodeImageUrl != '') {
-        return CachedNetworkImageProvider(episodeImageUrl);
+        return ResizeImage.resizeIfNeeded(
+          256,
+          256,
+          FileImage(File(episodeImageUrl)),
+        );
+      } else {
+        return CachedNetworkImageProvider(
+          episodeImageUrl,
+          maxWidth: 256,
+          maxHeight: 256,
+        );
       }
     }
-    return AssetImage('assets/avatar_backup.png');
+    return const AssetImage('assets/avatar_backup.png');
   }
 
   late final ImageProvider episodeImageProvider =
       ((episodeImageUrl != '')
               ? (File(episodeImageUrl).existsSync())
-                    ? FileImage(File(episodeImageUrl))
-                    : (episodeImageUrl != '')
-                    ? CachedNetworkImageProvider(episodeImageUrl)
-                    : const AssetImage('assets/avatar_backup.png')
+                    ? ResizeImage.resizeIfNeeded(
+                        400,
+                        400,
+                        FileImage(File(episodeImageUrl)),
+                      )
+                    : CachedNetworkImageProvider(
+                        episodeImageUrl,
+                        maxWidth: 400,
+                        maxHeight: 400,
+                      )
               : const AssetImage('assets/avatar_backup.png'))
           as ImageProvider;
 
   late final ImageProvider podcastImageProvider =
       ((podcastImagePath != '')
               ? (File(podcastImagePath).existsSync())
-                    ? FileImage(File(podcastImagePath))
+                    ? ResizeImage.resizeIfNeeded(
+                        400,
+                        400,
+                        FileImage(File(podcastImagePath)),
+                      )
                     : const AssetImage('assets/avatar_backup.png')
               : const AssetImage('assets/avatar_backup.png'))
           as ImageProvider;

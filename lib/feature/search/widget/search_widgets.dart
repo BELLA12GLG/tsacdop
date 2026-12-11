@@ -260,6 +260,7 @@ class SearchPodcastPreviewState extends State<SearchPodcastPreview> {
                   selector: (_, pState) => pState[widget.podcastId].imageUrl,
                   builder: (context, imageUrl, _) => CachedNetworkImage(
                     imageUrl: imageUrl,
+                    memCacheWidth: 256,
                     progressIndicatorBuilder:
                         (context, url, downloadProgress) => Container(
                           height: 50,

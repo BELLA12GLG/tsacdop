@@ -987,6 +987,7 @@ class _ChaptersWidgetState extends State<ChaptersWidget> {
                             borderRadius: BorderRadius.circular(10.0),
                             child: CachedNetworkImage(
                               width: 100,
+                              memCacheWidth: 256,
                               fit: BoxFit.fitWidth,
                               alignment: Alignment.center,
                               imageUrl: episode.episodeImageUrl,
@@ -1098,6 +1099,7 @@ class __ChapterImageState extends State<_ChapterImage> {
           children: [
             CachedNetworkImage(
               width: double.infinity,
+              memCacheWidth: 600,
               height: _openFullImage ? null : 50,
               fit: BoxFit.fitWidth,
               alignment: Alignment.center,
