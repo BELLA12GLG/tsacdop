@@ -263,7 +263,7 @@ class AudioState extends ChangeNotifier {
     androidNotificationChannelName: 'Tsacdop Podcast',
     androidNotificationIcon: 'drawable/ic_notification',
     androidNotificationOngoing: true,
-    androidStopForegroundOnPause: true,
+    androidStopForegroundOnPause: false,
     preloadArtwork: false,
   );
 
@@ -1580,6 +1580,7 @@ class CustomAudioHandler extends BaseAudioHandler
     // Using cache size to determine buffer size. TODO: Use [LockCachingAudioSource] for online streams to actually cache them
     // audioLoadConfiguration: AudioLoadConfiguration(
     //     androidLoadControl: AndroidLoadControl(targetBufferBytes: _cacheMax)),
+    handleInterruptions: false,
     audioPipeline: AudioPipeline(
       androidAudioEffects: [_loudnessEnhancer, _equalizer],
     ),
@@ -1596,11 +1597,12 @@ class CustomAudioHandler extends BaseAudioHandler
       _player.playing && _playerReady && _player.currentIndex != null;
   bool _playerReady = false;
 
+  AudioSession? _audioSession;
   late StreamSubscription<PlaybackEvent> _playbackEventSubscription;
   late StreamSubscription<int?> _currentIndexSubscription;
   late StreamSubscription<Duration> _positionSubscription;
-  late StreamSubscription<List<IndexedAudioSource>?> _sequenceSubscription;
-  late StreamSubscription<Duration?> _durationSubscription;
+  StreamSubscription<AudioInterruptionEvent>? _interruptionSubscription;
+  StreamSubscription<void>? _becomingNoisySubscription;
 
   bool get playerReady => _playerReady;
 
@@ -1653,7 +1655,7 @@ class CustomAudioHandler extends BaseAudioHandler
     );
     _playbackEventSubscription = _player.playbackEventStream.distinct().listen((
       event,
-    ) async {
+    ) {
       final layout = settings.notificationLayout.get();
       var remapped = layout.mapIndexed((i, c) => layout[mapper[i]]).toList();
 
@@ -1688,7 +1690,7 @@ class CustomAudioHandler extends BaseAudioHandler
         ),
       );
       // _player.durationStream is transmitted only on new audio load, so doesn't work when playing already loaded episodes
-      if (event.duration != null) {
+      if (event.duration != null && mediaItem.value != null) {
         customEvent.add({'duration': event.duration});
         mediaItem.add(mediaItem.value!.copyWith(duration: event.duration));
       }
@@ -1723,56 +1725,45 @@ class CustomAudioHandler extends BaseAudioHandler
       await _playbackEventSubscription.cancel();
       await _currentIndexSubscription.cancel();
       await _positionSubscription.cancel();
-      await _sequenceSubscription.cancel();
-      await _durationSubscription.cancel();
+      await _interruptionSubscription?.cancel();
+      await _becomingNoisySubscription?.cancel();
     }
   }
 
   /// Handles interruptions from the os
   void _handleInterruption() async {
     final session = await AudioSession.instance;
+    _audioSession = session;
     await session.configure(AudioSessionConfiguration.speech());
-    session.interruptionEventStream.listen((event) {
+    _interruptionSubscription = session.interruptionEventStream.listen((
+      event,
+    ) async {
       if (event.begin) {
         switch (event.type) {
           case AudioInterruptionType.pause:
-            if (playing) {
-              pause();
-              _interrupted = true;
-            }
-            break;
           case AudioInterruptionType.duck:
-            if (playing) {
-              pause();
-              _interrupted = true;
-            }
-            break;
           case AudioInterruptionType.unknown:
             if (playing) {
-              pause();
               _interrupted = true;
+              await _pauseInternal();
             }
             break;
         }
       } else {
         switch (event.type) {
           case AudioInterruptionType.pause:
-            if (!playing && _interrupted) {
-              play();
-            }
-            break;
           case AudioInterruptionType.duck:
-            if (!playing && _interrupted) {
-              play();
-            }
-            break;
           case AudioInterruptionType.unknown:
+            if (!playing && _interrupted) {
+              _interrupted = false;
+              await play(seekBack: false);
+            }
             break;
         }
         _interrupted = false;
       }
     });
-    session.becomingNoisyEventStream.listen((_) {
+    _becomingNoisySubscription = session.becomingNoisyEventStream.listen((_) {
       if (playing) pause();
     });
   }
@@ -1829,20 +1820,32 @@ class CustomAudioHandler extends BaseAudioHandler
   }
 
   @override
-  Future<void> play() async {
+  Future<void> play({bool seekBack = true}) async {
     if (_playerReady) {
+      _interrupted = false;
+      final session = _audioSession ?? await AudioSession.instance;
+      _audioSession = session;
+      final activated = await session.setActive(true);
+      if (!activated) return;
       await _player.play();
       await super.play();
-      await _seekRelative(Duration(seconds: -3));
+      if (seekBack) {
+        await _seekRelative(Duration(seconds: -3));
+      }
+    }
+  }
+
+  Future<void> _pauseInternal() async {
+    if (_playerReady) {
+      await _player.pause();
+      await super.pause();
     }
   }
 
   @override
   Future<void> pause() async {
-    if (_playerReady) {
-      await _player.pause();
-      await super.pause();
-    }
+    _interrupted = false;
+    await _pauseInternal();
   }
 
   @override
@@ -1999,7 +2002,7 @@ class CustomAudioHandler extends BaseAudioHandler
     }
     if (newPosition < Duration.zero) {
       newPosition = Duration.zero;
-    } else if (mediaItem.value!.duration != null &&
+    } else if (mediaItem.value?.duration != null &&
         newPosition >= mediaItem.value!.duration!) {
       newPosition = mediaItem.value!.duration!;
     }

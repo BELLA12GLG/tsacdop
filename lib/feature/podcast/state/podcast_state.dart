@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:developer' as dev;
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:collection/collection.dart';
 import 'package:crypto/crypto.dart';
@@ -42,10 +43,14 @@ Future<String> downloadPodcastImage(PodcastBrief podcast) async {
       receiveTimeout: Duration(seconds: 90),
     ),
   );
-  var image = img.decodeImage(Uint8List.fromList(imageResponse.data!))!;
-  img.Image? thumbnail = img.copyResize(image, width: 300);
+  final rawBytes = Uint8List.fromList(imageResponse.data!);
+  final pngBytes = await Isolate.run(() {
+    final image = img.decodeImage(rawBytes)!;
+    final thumbnail = img.copyResize(image, width: 300);
+    return img.encodePng(thumbnail);
+  });
   final imagePath = "${dir.path}/${podcast.id}.png";
-  await File(imagePath).writeAsBytes(img.encodePng(thumbnail));
+  await File(imagePath).writeAsBytes(pngBytes);
   return imagePath;
 }
 
@@ -205,7 +210,12 @@ class PodcastState extends ChangeNotifier {
     PodcastBrief? podcast;
     List<EpisodeBrief> episodes = [];
     try {
-      final dio = Dio();
+      final dio = Dio(
+        BaseOptions(
+          connectTimeout: Duration(seconds: 20),
+          receiveTimeout: Duration(seconds: 60),
+        ),
+      );
       final response = await dio.get<List<int>>(
         feedUrl,
         options: Options(responseType: ResponseType.bytes),

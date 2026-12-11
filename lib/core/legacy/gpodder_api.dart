@@ -166,6 +166,7 @@ class Gpodder {
 
   Future<int?> logout() async {
     final loginInfo = await _storage.getStringList();
+    if (loginInfo.isEmpty) return 0;
     final username = loginInfo[0];
     await _initDio();
     int? status;
@@ -232,6 +233,7 @@ class Gpodder {
 
   Future<String?> getAllPodcast() async {
     final loginInfo = await _storage.getStringList();
+    if (loginInfo.isEmpty) return '';
     final username = loginInfo[0];
     Response response;
     await _initDio();

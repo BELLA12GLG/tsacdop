@@ -129,7 +129,13 @@ class DownloadState extends ChangeNotifier {
     final filePath = await downloadTask.filePath();
     var fileStat = await File(filePath).stat();
     final fileUri = Uri.file(filePath).toString();
-    var duration = await AudioPlayer().setUrl(fileUri);
+    final probePlayer = AudioPlayer();
+    Duration? duration;
+    try {
+      duration = await probePlayer.setUrl(fileUri);
+    } finally {
+      await probePlayer.dispose();
+    }
     if (!background) {
       await _episodeState.cacheEpisodes([episodeId]);
       await _episodeState.setDownloaded(

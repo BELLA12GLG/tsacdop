@@ -1603,15 +1603,16 @@ class DBHelper {
   }
 
   Future<void> removeGroupNewMark(List<String?> group) async {
+    final ids = group.nonNulls.toList();
+    if (ids.isEmpty) return;
     var dbClient = await database;
-    if (group.isNotEmpty) {
-      var s = group.map<String>((e) => "'$e'").toList();
-      await dbClient.transaction((txn) async {
-        await txn.rawUpdate(
-          "UPDATE Episodes SET is_new = 0 WHERE feed_id in (${s.join(',')})",
-        );
-      });
-    }
+    final placeholders = List.filled(ids.length, '?').join(',');
+    await dbClient.transaction((txn) async {
+      await txn.rawUpdate(
+        "UPDATE Episodes SET is_new = 0 WHERE feed_id IN ($placeholders)",
+        ids,
+      );
+    });
   }
 
   Future<void> removeEpisodesNewMark(List<int> ids) async {

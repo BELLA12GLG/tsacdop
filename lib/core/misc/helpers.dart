@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:isolate';
 import 'dart:ui' as ui;
 import 'dart:async';
@@ -149,12 +151,31 @@ Future<bool> showConfirmationDialog(
     )) ==
     true;
 
+const _backupEncV2Header = [0x54, 0x53, 0x45, 0x32]; // "TSE2"
+
+Future<SecretKey> _deriveBackupKeyV2(String password, List<int> salt) {
+  final pbkdf2 = Pbkdf2(
+    macAlgorithm: Hmac.sha256(),
+    iterations: 100000,
+    bits: 256,
+  );
+  return pbkdf2.deriveKey(
+    secretKey: SecretKey(utf8.encode(password)),
+    nonce: salt,
+  );
+}
+
 Future<Uint8List> encryptWithPassword(List<int> data, String password) async {
   final aes = FlutterAesGcm.with256bits();
-  final passwordHash = await Sha256().hash(password.codeUnits);
-  final key = SecretKey(passwordHash.bytes);
+  final random = Random.secure();
+  final salt = List<int>.generate(16, (_) => random.nextInt(256));
+  final key = await _deriveBackupKeyV2(password, salt);
   final eBox = await aes.encrypt(data, secretKey: key);
-  return eBox.concatenation();
+  return Uint8List.fromList([
+    ..._backupEncV2Header,
+    ...salt,
+    ...eBox.concatenation(),
+  ]);
 }
 
 Future<List<int>> decryptWithPassword(
@@ -162,6 +183,23 @@ Future<List<int>> decryptWithPassword(
   String password,
 ) async {
   final aes = FlutterAesGcm.with256bits();
+  final isV2 = encrypted.length > 20 &&
+      encrypted[0] == _backupEncV2Header[0] &&
+      encrypted[1] == _backupEncV2Header[1] &&
+      encrypted[2] == _backupEncV2Header[2] &&
+      encrypted[3] == _backupEncV2Header[3];
+  if (isV2) {
+    final salt = encrypted.sublist(4, 20);
+    final payload = encrypted.sublist(20);
+    final box = SecretBox.fromConcatenation(
+      payload,
+      nonceLength: aes.nonceLength,
+      macLength: aes.macAlgorithm.macLength,
+    );
+    final key = await _deriveBackupKeyV2(password, salt);
+    return aes.decrypt(box, secretKey: key);
+  }
+  // Legacy fallback for backups created before TSE2.
   final box = SecretBox.fromConcatenation(
     encrypted,
     nonceLength: aes.nonceLength,

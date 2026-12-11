@@ -15,8 +15,11 @@ abstract class WebSearch extends RemoteSearch {
     _webViewController.setNavigationDelegate(
       NavigationDelegate(
         onUrlChange: (change) async {
-          if (change.url != null && change.url != "") {
-            await tryAddFeed(change.url!);
+          if (change.url != null && change.url!.isNotEmpty) {
+            final uri = Uri.tryParse(change.url!);
+            if (uri != null && (uri.isScheme('http') || uri.isScheme('https'))) {
+              await tryAddFeed(change.url!);
+            }
           }
         },
         onPageFinished: (url) async {
@@ -41,7 +44,12 @@ abstract class WebSearch extends RemoteSearch {
     );
     _webViewController.addJavaScriptChannel(
       "linksChannel",
-      onMessageReceived: (p0) => tryAddFeed(p0.message),
+      onMessageReceived: (p0) {
+        final uri = Uri.tryParse(p0.message);
+        if (uri != null && (uri.isScheme('http') || uri.isScheme('https'))) {
+          tryAddFeed(p0.message);
+        }
+      },
     );
     background = WebViewWidget(controller: _webViewController);
   }
