@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:dio/dio.dart';
 
+import 'memory_scheduler.dart';
+
 /// Centralized task dispatcher providing shared HTTP pooling,
 /// bounded concurrency, re-entrancy coalescing, and per-key async mutex locks.
 class TaskScheduler {
@@ -59,7 +61,10 @@ class TaskScheduler {
     if (list.isEmpty) return <R>[];
     final results = List<R?>.filled(list.length, null);
     var nextIndex = 0;
-    final workerCount = math.min(math.max(1, concurrency), list.length);
+    final effectiveConcurrency = MemoryScheduler.inBackground
+        ? math.min(2, concurrency)
+        : concurrency;
+    final workerCount = math.min(math.max(1, effectiveConcurrency), list.length);
 
     Future<void> worker() async {
       while (nextIndex < list.length) {
