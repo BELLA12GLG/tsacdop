@@ -4,6 +4,7 @@ import 'dart:developer' as developer;
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/service/task_scheduler.dart';
 import '../../episode/state/episode_brief.dart';
 import '../../podcast/model/podcast_brief.dart';
 import 'search_controller.dart';
@@ -47,13 +48,6 @@ enum SearchApi {
   Widget get icon => bespokeIcon ?? Text(name.substring(0, 1));
 }
 
-final Dio _searchDio = Dio(
-  BaseOptions(
-    connectTimeout: Duration(seconds: 15),
-    receiveTimeout: Duration(seconds: 30),
-  ),
-);
-
 Future<void> _podcastIndexQuery(
   String query,
   AddPodcasts addPodcasts,
@@ -61,7 +55,7 @@ Future<void> _podcastIndexQuery(
 ) async {
   const path = "https://api.podcastindex.org/search";
   try {
-    final response = await _searchDio.get<String>(
+    final response = await TaskScheduler.http.get<String>(
       path,
       queryParameters: {"term": query},
       options: Options(
@@ -108,7 +102,7 @@ Future<void> _itunesQuery(
 ) async {
   const path = "https://itunes.apple.com/search";
   try {
-    final response = await _searchDio.get<String>(
+    final response = await TaskScheduler.http.get<String>(
       path,
       queryParameters: {
         "term": query,

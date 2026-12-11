@@ -71,21 +71,19 @@ class _DownloadListState extends State<DownloadList> {
   final Set<String> _collapsedPodcastIds = {};
   final Set<int> _selectedIds = {};
 
-  bool _isTaskActive(EpisodeTask task) {
-    final status = task.status?.status;
-    return status == null ||
-        status == TaskStatus.enqueued ||
-        status == TaskStatus.running ||
-        status == TaskStatus.waitingToRetry;
-  }
+  bool _isTaskActive(EpisodeTask task) => const {
+    null,
+    TaskStatus.enqueued,
+    TaskStatus.running,
+    TaskStatus.waitingToRetry,
+  }.contains(task.status?.status);
 
-  bool _isTaskResumable(EpisodeTask task) {
-    final status = task.status?.status;
-    return status == TaskStatus.paused ||
-        status == TaskStatus.failed ||
-        status == TaskStatus.canceled ||
-        status == TaskStatus.notFound;
-  }
+  bool _isTaskResumable(EpisodeTask task) => const {
+    TaskStatus.paused,
+    TaskStatus.failed,
+    TaskStatus.canceled,
+    TaskStatus.notFound,
+  }.contains(task.status?.status);
 
   List<_PodcastDownloadGroup> _groupTasks(
     BuildContext context,

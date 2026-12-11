@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:collection';
 import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:developer' as dev;
@@ -17,6 +16,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:webfeed/webfeed.dart';
 
 import '../../../core/service/database.dart';
+import '../../../core/service/task_scheduler.dart';
 import '../widget/opml_helper.dart';
 import '../../episode/state/episode_brief.dart';
 
@@ -36,7 +36,7 @@ const deletedPodcastId = "46e48103-06c7-4fe1-a0b1-68aa7205b7f0";
 
 Future<String> downloadPodcastImage(PodcastBrief podcast) async {
   final dir = await getApplicationDocumentsDirectory();
-  var imageResponse = await Dio().get<List<int>>(
+  var imageResponse = await TaskScheduler.http.get<List<int>>(
     podcast.imageUrl,
     options: Options(
       responseType: ResponseType.bytes,
@@ -450,19 +450,11 @@ class PodcastState extends ChangeNotifier {
     }
     final rssUrls = {for (var (_, urls) in groups) ...urls}.toList();
     opmlProgress.begin(rssUrls.length, groups.length);
-    final futures = Queue<Future<String?>>();
-    final ids = <String?>[];
-    for (var rssUrl in rssUrls) {
-      if (futures.length >= 4) ids.add(await futures.removeFirst());
-      futures.add(
-        Future(() async {
-          final result = await subscribePodcastByUrl(rssUrl);
-          opmlProgress.subscribe();
-          return result;
-        }),
-      );
-    }
-    ids.addAll(await Future.wait(futures));
+    final ids = await TaskScheduler.runPool<String, String?>(rssUrls, (rssUrl) async {
+      final result = await subscribePodcastByUrl(rssUrl);
+      opmlProgress.subscribe();
+      return result;
+    });
     opmlProgress.beginAddingGroups();
     for (var (name, urls) in groups) {
       if (name == "Home") {
@@ -597,34 +589,29 @@ class PodcastState extends ChangeNotifier {
 
   /// Syncs all podcasts.
   /// Safe to call from the background.
-  Future<int> syncAllPodcasts() async {
-    var total = 0;
-    final ids = await getPodcasts();
-    Queue<Future<int?>> futures = Queue();
-    for (var id in ids) {
-      if (!_podcastMap[id]!.noAutoSync) {
-        if (futures.length >= 4) total += await futures.removeFirst() ?? 0;
-        futures.add(syncPodcast(id));
-      }
-    }
-    final remaining = await Future.wait(futures);
-    for (final c in remaining) {
-      total += c ?? 0;
-    }
-    final downloader = background ? DownloadState() : _downloadState;
-    await downloader.ready;
-    await downloader.autoDelete();
-    if (!kReleaseMode) {
-      final dir = await getApplicationDocumentsDirectory();
-      final logFile = File(path.join(dir.path, "syncLog.txt"));
-      if (!logFile.existsSync()) logFile.createSync();
-      final prevLog = logFile.readAsStringSync();
-      final newLog =
-          "$prevLog\n${DateTime.now()} - Synced all. Background: $background, new episodes: $total";
-      logFile.writeAsStringSync(newLog);
-    }
-    return total;
-  }
+  Future<int> syncAllPodcasts() =>
+      TaskScheduler.coalesce('sync_all_podcasts', () async {
+        final ids = await getPodcasts();
+        final syncIds = ids.where((id) => !_podcastMap[id]!.noAutoSync);
+        final counts = await TaskScheduler.runPool<String, int?>(
+          syncIds,
+          syncPodcast,
+        );
+        final total = counts.fold<int>(0, (sum, c) => sum + (c ?? 0));
+        final downloader = background ? DownloadState() : _downloadState;
+        await downloader.ready;
+        await downloader.autoDelete();
+        if (!kReleaseMode) {
+          final dir = await getApplicationDocumentsDirectory();
+          final logFile = File(path.join(dir.path, "syncLog.txt"));
+          if (!logFile.existsSync()) logFile.createSync();
+          final prevLog = logFile.readAsStringSync();
+          final newLog =
+              "$prevLog\n${DateTime.now()} - Synced all. Background: $background, new episodes: $total";
+          logFile.writeAsStringSync(newLog);
+        }
+        return total;
+      });
 
   /// Starts downloading the episodes. Safe to call from the background.
   Future<void> startAutoDownload(List<EpisodeBrief> episodes) async {
