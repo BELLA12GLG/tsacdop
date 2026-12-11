@@ -564,6 +564,14 @@ abstract class TsacdopSettings<T extends SharedPreferencesWithCache> {
     },
   );
 
+  /// Kill the app process to save battery after sleep timer expires and progress is saved.
+  late final sleepTimerKillApp = BoolPreference(
+    backend,
+    key: 'sleepTimerKillApp',
+    defaultValue: true,
+    updateCallback: playbackChanged,
+  );
+
   /// Wait for playing episode to end to stop playback when sleep timer expires.
   late final sleepTimerWaitEpisodeEnd = BoolPreference(
     backend,
@@ -922,6 +930,7 @@ abstract class TsacdopSettings<T extends SharedPreferencesWithCache> {
         .sleepTimerAuto => sleepTimerAuto,
         .sleepTimerScheduleStart => sleepTimerScheduleStart,
         .sleepTimerScheduleEnd => sleepTimerScheduleEnd,
+        .sleepTimerKillApp => sleepTimerKillApp,
         .sleepTimerWaitEpisodeEnd => sleepTimerWaitEpisodeEnd,
         .sleepTimerInterval => sleepTimerInterval,
         .currentPlaylistId => currentPlaylistId,
@@ -984,6 +993,7 @@ enum TsacdopPreference {
   sleepTimerAuto,
   sleepTimerScheduleStart,
   sleepTimerScheduleEnd,
+  sleepTimerKillApp,
   sleepTimerWaitEpisodeEnd,
   sleepTimerInterval,
   currentPlaylistId,
@@ -1049,6 +1059,7 @@ enum PreferenceCategory {
     .sleepTimerAuto,
     .sleepTimerScheduleStart,
     .sleepTimerScheduleEnd,
+    .sleepTimerKillApp,
     .sleepTimerWaitEpisodeEnd,
     .sleepTimerInterval,
   ]),

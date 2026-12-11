@@ -577,6 +577,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage("默认时长"),
     "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage("睡眠模式默认时长"),
     "settingsSTMode": MessageLookupByLibrary.simpleMessage("自动睡眠模式默认时长"),
+    "settingsSTKillApp": MessageLookupByLibrary.simpleMessage("定时结束后关闭应用"),
+    "settingsSTKillAppDes": MessageLookupByLibrary.simpleMessage(
+      "睡眠定时器倒计时结束并暂停后，保存播放进度并彻底关闭进程以节省电量。",
+    ),
     "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage("播完当前集后停止"),
     "settingsSTWaitEpisodeEndDes": MessageLookupByLibrary.simpleMessage("睡眠定时器到期后，等待当前播放的单集结束后再停止播放。"),
     "settingsSearchApi": MessageLookupByLibrary.simpleMessage("默认搜索 API"),

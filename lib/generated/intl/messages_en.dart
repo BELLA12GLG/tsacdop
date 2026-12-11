@@ -902,6 +902,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "settingsSTMode": MessageLookupByLibrary.simpleMessage(
       "Auto sleep timer mode",
     ),
+    "settingsSTKillApp": MessageLookupByLibrary.simpleMessage(
+      "Close app when timer expires",
+    ),
+    "settingsSTKillAppDes": MessageLookupByLibrary.simpleMessage(
+      "Save playback progress and exit the app process after sleep timer pauses playback to save battery.",
+    ),
     "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage(
       "Play until end",
     ),

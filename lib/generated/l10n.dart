@@ -3687,6 +3687,26 @@ class S {
   }
 
   /// `Play until end`
+  /// `Close app when timer expires`
+  String get settingsSTKillApp {
+    return Intl.message(
+      'Close app when timer expires',
+      name: 'settingsSTKillApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save playback progress and exit the app process after sleep timer pauses playback to save battery.`
+  String get settingsSTKillAppDes {
+    return Intl.message(
+      'Save playback progress and exit the app process after sleep timer pauses playback to save battery.',
+      name: 'settingsSTKillAppDes',
+      desc: '',
+      args: [],
+    );
+  }
+
   String get settingsSTWaitEpisodeEnd {
     return Intl.message(
       'Play until end',

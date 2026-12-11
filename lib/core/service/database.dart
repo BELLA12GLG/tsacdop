@@ -98,6 +98,17 @@ class DBHelper {
   Database? _db;
   Future<Database> get database async => _db ??= await initDb();
 
+  Future<void> flushAndClose() async {
+    final db = _db;
+    if (db != null && db.isOpen) {
+      try {
+        await db.rawQuery('PRAGMA wal_checkpoint(TRUNCATE)');
+      } catch (_) {}
+      await db.close();
+      _db = null;
+    }
+  }
+
   Future<Database> initDb() async {
     documentsDirectory = await getDatabasesPath();
     var path = join(documentsDirectory, databaseName);

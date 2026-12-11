@@ -74,6 +74,12 @@ class AudioState extends ChangeNotifier {
   /// Wheter to kill the app when stop button is pressed.
   late bool _killOnAudioStop = _settingState.killOnAudioStop.get();
 
+  /// Whether to kill the app process when sleep timer expires.
+  late bool _sleepTimerKillApp = _settingState.sleepTimerKillApp.get();
+
+  /// Guard against re-entrant graceful shutdown.
+  bool _shuttingDown = false;
+
   /// Mark as listened when skipped
   bool get _markPlayedOnSkip => _settingState.markPlayedWhenSkipped.get();
 
@@ -424,6 +430,10 @@ class AudioState extends ChangeNotifier {
     if (_killOnAudioStop != killOnAudioStop) {
       _killOnAudioStop = killOnAudioStop;
       _audioHandler.killOnAudioStop = _killOnAudioStop;
+    }
+    final sleepTimerKillApp = _settingState.sleepTimerKillApp.get();
+    if (_sleepTimerKillApp != sleepTimerKillApp) {
+      _sleepTimerKillApp = sleepTimerKillApp;
     }
     final fastForwardInterval = _settingState.fastForwardInterval.get();
     if (_fastForwardInterval != fastForwardInterval) {
@@ -791,6 +801,8 @@ class AudioState extends ChangeNotifier {
           if (event.processingState == AudioProcessingState.completed &&
               _audioState != AudioProcessingState.completed) {
             _audioState = event.processingState; // Before the async!
+            final shouldKillAfterSleep =
+                _sleepTimerRunning && (_sleepTimerKillApp || _killOnAudioStop);
             await _audioHandler.pause();
             if (_playingTemp) {
               _playingTemp = false;
@@ -804,7 +816,11 @@ class AudioState extends ChangeNotifier {
                 _episodeIndex++;
               }
             }
-            await _audioHandler.stop();
+            if (shouldKillAfterSleep || _killOnAudioStop) {
+              await _gracefulShutdownAndExit();
+            } else {
+              await _audioHandler.stop(allowExit: false);
+            }
           }
           _audioState = event.processingState;
 
@@ -827,8 +843,11 @@ class AudioState extends ChangeNotifier {
         await saveHistory(savePosition: true);
         _historyPosition = _audioPosition;
         _playerRunning = false;
-        if (_sleepTimerRunning) _cancelSleepTimer();
+        if (_sleepTimerRunning) await _cancelSleepTimer();
         notifyListeners();
+        if (event['requestExit'] == true) {
+          await _gracefulShutdownAndExit();
+        }
       }
       if (event['preSeekPosition'] != null && !_undoSeekOngoing) {
         Duration seekAmount = Duration(
@@ -1518,6 +1537,30 @@ class AudioState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Saves playback progress, flushes database/preferences, stops audio service,
+  /// and exits the app process cleanly to save battery.
+  Future<void> _gracefulShutdownAndExit() async {
+    if (_shuttingDown) return;
+    _shuttingDown = true;
+    try {
+      _sleepTimer.cancel();
+      _scheduleTimer.cancel();
+      _clearUndoSeekTimer?.cancel();
+      _sleepTimerRunning = false;
+      await _audioHandler.pause();
+      await saveCurrentPosition();
+      await saveHistory(savePosition: true);
+      _historyPosition = _audioPosition;
+      _playerRunning = false;
+      notifyListeners();
+      await _audioHandler.stop(allowExit: false);
+      await _audioHandler.disposePlayer();
+      await _dbHelper.flushAndClose();
+    } finally {
+      await FlutterExitApp.exitApp();
+    }
+  }
+
   /// What to do when sleep timer expires.
   Future<void> _onSleepTimerExpired() async {
     if (_sleepWaitEpisodeEnd) {
@@ -1526,8 +1569,13 @@ class AudioState extends ChangeNotifier {
       }
     } else {
       _sleepTimerRunning = false;
+      if (_sleepTimerKillApp || _killOnAudioStop) {
+        await _gracefulShutdownAndExit();
+        return;
+      }
       if (_playerRunning) {
-        await _audioHandler.stop();
+        await saveHistory(savePosition: true);
+        await _audioHandler.stop(allowExit: false);
       }
     }
     notifyListeners();
@@ -1849,12 +1897,14 @@ class CustomAudioHandler extends BaseAudioHandler
   }
 
   @override
-  Future<void> stop() async {
+  Future<void> stop({bool allowExit = true}) async {
     await pause();
     await _player.stop();
-    customEvent.add({'playerRunning': false});
+    customEvent.add({
+      'playerRunning': false,
+      'requestExit': allowExit && killOnAudioStop,
+    });
     await super.stop();
-    if (killOnAudioStop) await FlutterExitApp.exitApp();
   }
 
   @override

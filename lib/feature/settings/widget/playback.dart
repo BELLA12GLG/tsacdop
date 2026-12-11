@@ -76,6 +76,11 @@ class PlaybackSetting extends StatelessWidget {
               subtitle: s.settingsSTWaitEpisodeEndDes,
               selector: (_, settings) => settings.sleepTimerWaitEpisodeEnd,
             ),
+            SettingsSwitchTile(
+              title: s.settingsSTKillApp,
+              subtitle: s.settingsSTKillAppDes,
+              selector: (_, settings) => settings.sleepTimerKillApp,
+            ),
             SettingsDurationSliderTile(
               title: s.settingsSTDefaultTime,
               subtitle: s.settingsSTDefautTimeDes,
