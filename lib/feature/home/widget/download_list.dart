@@ -1,4 +1,3 @@
-import 'package:background_downloader/background_downloader.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -70,20 +69,6 @@ Widget _downloadButton(EpisodeTask task, BuildContext context) {
 class _DownloadListState extends State<DownloadList> {
   final Set<String> _collapsedPodcastIds = {};
   final Set<int> _selectedIds = {};
-
-  bool _isTaskActive(EpisodeTask task) => const {
-    null,
-    TaskStatus.enqueued,
-    TaskStatus.running,
-    TaskStatus.waitingToRetry,
-  }.contains(task.status?.status);
-
-  bool _isTaskResumable(EpisodeTask task) => const {
-    TaskStatus.paused,
-    TaskStatus.failed,
-    TaskStatus.canceled,
-    TaskStatus.notFound,
-  }.contains(task.status?.status);
 
   List<_PodcastDownloadGroup> _groupTasks(
     BuildContext context,
@@ -182,12 +167,12 @@ class _DownloadListState extends State<DownloadList> {
 
         final activeIds = targetIds.where((id) {
           final task = dState.ongoingEpisodeTasks[id];
-          return task != null && _isTaskActive(task);
+          return task != null && task.isActive;
         }).toList();
 
         final resumableIds = targetIds.where((id) {
           final task = dState.ongoingEpisodeTasks[id];
-          return task != null && _isTaskResumable(task);
+          return task != null && task.isResumable;
         }).toList();
 
         return SliverPadding(
@@ -313,11 +298,11 @@ class _DownloadListState extends State<DownloadList> {
                 );
                 final groupActiveIds = group.episodeIds.where((id) {
                   final task = dState.ongoingEpisodeTasks[id];
-                  return task != null && _isTaskActive(task);
+                  return task != null && task.isActive;
                 }).toList();
                 final groupResumableIds = group.episodeIds.where((id) {
                   final task = dState.ongoingEpisodeTasks[id];
-                  return task != null && _isTaskResumable(task);
+                  return task != null && task.isResumable;
                 }).toList();
                 final allGroupSelected =
                     group.episodeIds.isNotEmpty &&

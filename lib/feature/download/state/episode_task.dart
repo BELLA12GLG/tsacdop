@@ -30,6 +30,20 @@ class EpisodeTask({
   /// [FileDownloader] download task id.
   late final String taskId = episodeId.toString();
 
+  bool get isActive => const {
+    null,
+    TaskStatus.enqueued,
+    TaskStatus.running,
+    TaskStatus.waitingToRetry,
+  }.contains(status?.status);
+
+  bool get isResumable => const {
+    TaskStatus.paused,
+    TaskStatus.failed,
+    TaskStatus.canceled,
+    TaskStatus.notFound,
+  }.contains(status?.status);
+
   new fromDownloadTask(DownloadTask downloadTask)
     : this(
         episodeId: int.parse(downloadTask.taskId),

@@ -158,22 +158,6 @@ class _DownloadsManageState extends State<DownloadsManage> {
     return dirs;
   }
 
-  bool _isTaskActive(EpisodeTask task) {
-    final status = task.status?.status;
-    return status == null ||
-        status == TaskStatus.enqueued ||
-        status == TaskStatus.running ||
-        status == TaskStatus.waitingToRetry;
-  }
-
-  bool _isTaskResumable(EpisodeTask task) {
-    final status = task.status?.status;
-    return status == TaskStatus.paused ||
-        status == TaskStatus.failed ||
-        status == TaskStatus.canceled ||
-        status == TaskStatus.notFound;
-  }
-
   @override
   Widget build(BuildContext context) {
     final dState = context.watch<DownloadState>();
@@ -186,11 +170,11 @@ class _DownloadsManageState extends State<DownloadsManage> {
     _lastOngoingCount = ongoingCount;
     final directories = _buildDirectories(dState);
     final activeTasks = dState.ongoingEpisodeTasks.values
-        .where(_isTaskActive)
+        .where((t) => t.isActive)
         .map((t) => t.episodeId)
         .toList();
     final resumableTasks = dState.ongoingEpisodeTasks.values
-        .where(_isTaskResumable)
+        .where((t) => t.isResumable)
         .map((t) => t.episodeId)
         .toList();
 
@@ -334,11 +318,11 @@ class _DownloadsManageState extends State<DownloadsManage> {
                         );
                         final dirActive = dir.ongoingIds.where((id) {
                           final task = dState.ongoingEpisodeTasks[id];
-                          return task != null && _isTaskActive(task);
+                          return task != null && task.isActive;
                         }).length;
                         final dirPaused = dir.ongoingIds.where((id) {
                           final task = dState.ongoingEpisodeTasks[id];
-                          return task != null && _isTaskResumable(task);
+                          return task != null && task.isResumable;
                         }).length;
 
                         return Column(
@@ -560,11 +544,11 @@ class _PodcastDownloadFolderPageState
         .toList();
     final dirActiveIds = dirOngoingIds.where((id) {
       final task = dState.ongoingEpisodeTasks[id];
-      return task != null && _isTaskActive(task);
+      return task != null && task.isActive;
     }).toList();
     final dirResumableIds = dirOngoingIds.where((id) {
       final task = dState.ongoingEpisodeTasks[id];
-      return task != null && _isTaskResumable(task);
+      return task != null && task.isResumable;
     }).toList();
 
     final selectedToDownload = _selectedList
@@ -576,11 +560,11 @@ class _PodcastDownloadFolderPageState
         .toList();
     final selectedToPause = _selectedList.where((id) {
       final task = dState.ongoingEpisodeTasks[id];
-      return task != null && _isTaskActive(task);
+      return task != null && task.isActive;
     }).toList();
     final selectedToResume = _selectedList.where((id) {
       final task = dState.ongoingEpisodeTasks[id];
-      return task != null && _isTaskResumable(task);
+      return task != null && task.isResumable;
     }).toList();
     final selectedToDelete = _selectedList
         .where(

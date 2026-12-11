@@ -334,11 +334,7 @@ class DownloadState extends ChangeNotifier {
   Future<void> batchPauseDownloads(Iterable<int> episodeIds) =>
       TaskScheduler.synchronized('download_ops', () async {
         for (final episodeId in episodeIds.toList()) {
-          final status = ongoingEpisodeTasks[episodeId]?.status?.status;
-          if (status == null ||
-              status == .enqueued ||
-              status == .running ||
-              status == .waitingToRetry) {
+          if (ongoingEpisodeTasks[episodeId]?.isActive == true) {
             await pauseDownload(episodeId);
           }
         }
@@ -349,12 +345,11 @@ class DownloadState extends ChangeNotifier {
   Future<void> batchResumeDownloads(Iterable<int> episodeIds) =>
       TaskScheduler.synchronized('download_ops', () async {
         for (final episodeId in episodeIds.toList()) {
-          final status = ongoingEpisodeTasks[episodeId]?.status?.status;
-          if (status == .paused) {
+          final task = ongoingEpisodeTasks[episodeId];
+          if (task == null) continue;
+          if (task.status?.status == .paused) {
             await resumeDownload(episodeId);
-          } else if (status == .failed ||
-              status == .canceled ||
-              status == .notFound) {
+          } else if (task.isResumable) {
             await retryDownload(episodeId);
           }
         }
@@ -372,8 +367,9 @@ class DownloadState extends ChangeNotifier {
 
   /// Deletes old downloads.
   /// Uses dbHelper directly as caching is done during removal if needed.
-  Future<void> autoDelete() async {
-    developer.log("Start to auto delete outdated episodes");
+  Future<void> autoDelete() =>
+      TaskScheduler.synchronized('download_ops', () async {
+        developer.log("Start to auto delete outdated episodes");
     var deleteAfterTime = _settingState.autoDeleteAfterTime.get();
     final deletePlayed = _settingState.autoDeleteAfterPlayed.get();
     final deleteIfLargerThan = _settingState.autoDeleteOldestIfTotalAbove.get();
@@ -418,7 +414,7 @@ class DownloadState extends ChangeNotifier {
       }
     }
     developer.log("Auto deleted ${episodes.length} episodes");
-  }
+      });
 
   /// Listens to network changes to pause or unpause downloads.
   Future<void> _startNetworkListener() async {
