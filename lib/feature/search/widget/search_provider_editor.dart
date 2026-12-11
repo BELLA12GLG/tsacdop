@@ -233,7 +233,7 @@ class _SearchProvidersEditorSheetState
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              tooltip: context.s.edit,
+                              tooltip: '编辑',
                               icon: const Icon(Icons.edit_outlined, size: 20),
                               onPressed: () => _openProviderDialog(
                                 providers: providers,

@@ -192,6 +192,9 @@ class ApiSearch extends RemoteSearch {
   ]) : _searchApi = searchApi;
 
   @override
+  Future<void> preparePodcastEpisodes(String podcastId) async {}
+
+  @override
   Future<void> newQuery(String query) => _searchApi.queryApi(
     query,
     (feeds) => addFeeds(feeds.map((e) => e.rssUrl)),
