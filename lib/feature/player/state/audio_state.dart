@@ -804,6 +804,9 @@ class AudioState extends ChangeNotifier {
             final shouldKillAfterSleep =
                 _sleepTimerRunning && (_sleepTimerKillApp || _killOnAudioStop);
             await _audioHandler.pause();
+            if (shouldKillAfterSleep || _killOnAudioStop) {
+              await saveHistory(savePosition: false);
+            }
             if (_playingTemp) {
               _playingTemp = false;
               await loadSavedPosition(saveCurrent: false);
@@ -815,9 +818,11 @@ class AudioState extends ChangeNotifier {
               } else if (_episodeIndex != _playlist.length - 1) {
                 _episodeIndex++;
               }
+              _audioPosition = 0;
             }
             if (shouldKillAfterSleep || _killOnAudioStop) {
-              await _gracefulShutdownAndExit();
+              await saveCurrentPosition();
+              await _gracefulShutdownAndExit(saveProgress: false);
             } else {
               await _audioHandler.stop(allowExit: false);
             }
@@ -1539,7 +1544,7 @@ class AudioState extends ChangeNotifier {
 
   /// Saves playback progress, flushes database/preferences, stops audio service,
   /// and exits the app process cleanly to save battery.
-  Future<void> _gracefulShutdownAndExit() async {
+  Future<void> _gracefulShutdownAndExit({bool saveProgress = true}) async {
     if (_shuttingDown) return;
     _shuttingDown = true;
     try {
@@ -1548,10 +1553,15 @@ class AudioState extends ChangeNotifier {
       _clearUndoSeekTimer?.cancel();
       _sleepTimerRunning = false;
       await _audioHandler.pause();
-      await saveCurrentPosition();
-      await saveHistory(savePosition: true);
-      _historyPosition = _audioPosition;
+      if (saveProgress && _playerRunning && _episodeId != null) {
+        await saveCurrentPosition();
+        await saveHistory(savePosition: true);
+        _historyPosition = _audioPosition;
+      }
       _playerRunning = false;
+      await _mediaItemSubscription?.cancel();
+      await _playbackStateSubscription?.cancel();
+      await _customEventSubscription?.cancel();
       notifyListeners();
       await _audioHandler.stop(allowExit: false);
       await _audioHandler.disposePlayer();
@@ -1569,11 +1579,11 @@ class AudioState extends ChangeNotifier {
       }
     } else {
       _sleepTimerRunning = false;
-      if (_sleepTimerKillApp || _killOnAudioStop) {
-        await _gracefulShutdownAndExit();
-        return;
-      }
       if (_playerRunning) {
+        if (_sleepTimerKillApp || _killOnAudioStop) {
+          await _gracefulShutdownAndExit();
+          return;
+        }
         await saveHistory(savePosition: true);
         await _audioHandler.stop(allowExit: false);
       }
