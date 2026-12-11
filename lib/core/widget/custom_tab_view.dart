@@ -98,19 +98,27 @@ class _CustomTabsState extends State<CustomTabView>
       children: <Widget>[
         Container(
           alignment: Alignment.centerLeft,
-          height: 50.0,
-          padding: EdgeInsets.all(10.0),
+          height: 52.0,
+          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
           child: TabBar(
-            indicatorSize: TabBarIndicatorSize.label,
-            labelPadding: EdgeInsets.symmetric(horizontal: 5.0),
-            indicatorPadding: EdgeInsets.symmetric(horizontal: 5.0),
+            tabAlignment: TabAlignment.start,
+            dividerHeight: 0,
+            indicatorSize: TabBarIndicatorSize.tab,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 4.0),
+            indicatorPadding: EdgeInsets.zero,
             isScrollable: true,
             controller: controller,
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.grey[700],
+            labelColor: context.colorScheme.onPrimaryContainer,
+            labelStyle: context.textTheme.labelLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+            unselectedLabelColor: context.colorScheme.onSurfaceVariant,
             indicator: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(15)),
-              color: context.primaryColor,
+              borderRadius: const BorderRadius.all(Radius.circular(12)),
+              color: context.colorScheme.primaryContainer,
+              border: Border.all(
+                color: context.primaryColor.withValues(alpha: 0.45),
+              ),
             ),
             tabs: List.generate(
               widget.itemCount,

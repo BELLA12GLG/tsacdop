@@ -136,7 +136,7 @@ class _ScrollPodcastsState extends State<ScrollPodcasts>
                 ? 0
                 : _groupIndex.clamp(0, data.groups.length - 1);
             return SizedBox(
-              height: previewHeight + 164,
+              height: data.group.podcastIds.isEmpty ? 180 : previewHeight + 164,
               child: DefaultTabController(
                 key: ValueKey('group_tab_${data.group.id}_${data.group.podcastIds.length}'),
                 length: data.group.podcastIds.isEmpty
@@ -249,11 +249,12 @@ class _ScrollPodcastsState extends State<ScrollPodcasts>
                               ],
                             ),
                           ),
-                          Container(
-                            height: 70,
-                            alignment: Alignment.centerLeft,
-                            color: Colors.transparent,
-                            child: TabBar(
+                          if (data.group.podcastIds.isNotEmpty)
+                            Container(
+                              height: 70,
+                              alignment: Alignment.centerLeft,
+                              color: Colors.transparent,
+                              child: TabBar(
                               enableFeedback: false,
                               splashFactory: NoSplash.splashFactory,
                               labelPadding: EdgeInsets.fromLTRB(
@@ -310,7 +311,7 @@ class _ScrollPodcastsState extends State<ScrollPodcasts>
                       ),
                     ),
                     Container(
-                      height: previewHeight + 48,
+                      height: data.group.podcastIds.isEmpty ? 120 : previewHeight + 48,
                       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                       decoration: BoxDecoration(
                         color: context.colorScheme.surfaceContainerLow,

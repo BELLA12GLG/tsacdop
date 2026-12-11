@@ -97,12 +97,10 @@ class _PodcastManageState extends State<PodcastManage>
                       itemCount: groupIds.length,
                       tabBuilder: (context, index) => Tab(
                         child: Container(
-                          height: 40.0,
-                          margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                          height: 38.0,
                           padding: const EdgeInsets.symmetric(horizontal: 16.0),
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: context.colorScheme.surfaceContainerHigh,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: context.colorScheme.outlineVariant.withValues(alpha: 0.35),
