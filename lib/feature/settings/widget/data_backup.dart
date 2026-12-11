@@ -598,39 +598,6 @@ class DataBackup extends StatelessWidget {
     .playlists => context.s.settingsBackupDatabasePlaylists,
   };
 
-  Widget _syncStauts(BuildContext context, int? index) {
-    switch (index) {
-      case 1:
-        return Text(context.s.gpodderStatusSucceeded, style: TextStyle(color: Colors.green));
-      case 2:
-        return Text(context.s.gpodderStatusFailed, style: TextStyle(color: Colors.red));
-      case 3:
-        return Text(context.s.gpodderStatusUnauthorized, style: TextStyle(color: Colors.red));
-      default:
-        return Text(context.s.gpodderStatusUnknown);
-    }
-  }
-
-  final _gpodder = Gpodder();
-  Future<void> _logout(BuildContext context) async {
-    await _gpodder.logout();
-    // Stop sync also
-    Fluttertoast.showToast(
-      msg: context.s.logoutSuccessfully,
-      gravity: ToastGravity.BOTTOM,
-    );
-    // if (mounted) setState(() {});
-  }
-
-  Future<List<String?>?> _getLoginInfo() async {
-    return await KeyValueStorage().getStringList(gpodderApiKey);
-  }
-
-  Future<List<int?>> _getSyncStatus() async {
-    final syncDateTime = await KeyValueStorage().getInt(gpodderSyncDateTimeKey);
-    final statusIndex = await KeyValueStorage().getInt(gpodderSyncStatusKey);
-    return [syncDateTime, statusIndex];
-  }
 }
 
 enum LoginStatus { none, error, start, syncing, complete }
