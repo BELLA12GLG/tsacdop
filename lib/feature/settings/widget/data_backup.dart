@@ -633,21 +633,6 @@ class DataBackup extends StatelessWidget {
   }
 }
 
-@pragma('vm:entry-point')
-void callbackDispatcher() {
-  if (Platform.isAndroid) {
-    Workmanager().executeTask((task, inputData) async {
-      final gpodder = Gpodder();
-      final status = await gpodder.getChanges();
-      if (status == 200) {
-        await gpodder.updateChange();
-        developer.log('Gpodder sync successfully');
-      }
-      return Future.value(true);
-    });
-  }
-}
-
 enum LoginStatus { none, error, start, syncing, complete }
 
 class _LoginGpodder extends StatefulWidget {
@@ -735,7 +720,6 @@ class __LoginGpodderState extends State<_LoginGpodder> {
     if (opml != null && opml != '') {
       pState.subscribeOpml(opml);
     }
-    await Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
     await Workmanager().registerPeriodicTask(
       "2",
       "gpodder_sync",

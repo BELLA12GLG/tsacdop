@@ -53,23 +53,33 @@ Future<void> _podcastIndexQuery(
 ) async {
   const path = "https://api.podcastindex.org/search";
   try {
-    final response = await Dio().get(
+    final dio = Dio(
+      BaseOptions(
+        connectTimeout: Duration(seconds: 15),
+        receiveTimeout: Duration(seconds: 30),
+      ),
+    );
+    final response = await dio.get(
       path,
-      queryParameters: {"term": Uri.encodeQueryComponent(query)},
+      queryParameters: {"term": query},
       options: Options(
         responseType: ResponseType.json,
         headers: {"User-Agent": "Tsacdop-Fork/$version"},
       ),
     );
-    final List results = response.data['results'];
+    final List results = response.data['results'] ?? [];
     final podcasts = results
         .map(
-          (result) => PodcastBrief.api(
-            title: result['collectionName'] as String,
-            rssUrl: result['feedUrl'] as String,
-            imageUrl: result['artworkUrl100'] as String,
-          ),
+          (result) => switch (result['feedUrl']) {
+            String rssUrl when rssUrl.isNotEmpty => PodcastBrief.api(
+              title: (result['collectionName'] as String?) ?? '',
+              rssUrl: rssUrl,
+              imageUrl: (result['artworkUrl100'] as String?) ?? '',
+            ),
+            _ => null,
+          },
         )
+        .nonNulls
         .toList();
     // for (var i = 0; i < podcasts.length; i++) {
     //   podcasts[i] = await podcasts[i].withColorFromImage();
@@ -87,10 +97,16 @@ Future<void> _itunesQuery(
 ) async {
   const path = "https://itunes.apple.com/search";
   try {
-    final response = await Dio().get<String>(
+    final dio = Dio(
+      BaseOptions(
+        connectTimeout: Duration(seconds: 15),
+        receiveTimeout: Duration(seconds: 30),
+      ),
+    );
+    final response = await dio.get<String>(
       path,
       queryParameters: {
-        "term": Uri.encodeQueryComponent(query),
+        "term": query,
         "media": "podcast",
       },
       options: Options(
