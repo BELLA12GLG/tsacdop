@@ -590,7 +590,7 @@ class _BackupActionBar extends StatelessWidget {
       children: actions.map((item) {
         final isBusy = busyKey == item.id;
         final isDisabled = busyKey != null && !isBusy;
-        final scheme = ColorScheme.fromSeed(seedColor: item.color, brightness: context.tbrightness);
+        final scheme = ColorScheme.fromSeed(seedColor: item.color, brightness: context.brightness);
         return FilledButton.tonalIcon(
           onPressed: isDisabled || isBusy ? null : item.onPressed,
           style: FilledButton.styleFrom(
