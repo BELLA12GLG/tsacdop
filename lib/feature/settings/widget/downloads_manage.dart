@@ -1,19 +1,39 @@
 import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:background_downloader/background_downloader.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:line_icons/line_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/service/database.dart';
-import '../../episode/state/episode_state.dart';
-import '../../home/model/tab_configuration.dart';
-import '../model/theme_data.dart';
 import '../../../core/extension/extension_helper.dart';
-import '../../episode/grid/widget/action_bar.dart';
 import '../../../core/misc/custom_widget.dart';
+import '../../../core/service/database.dart';
+import '../../download/state/download_state.dart';
+import '../../download/state/episode_task.dart';
+import '../../episode/state/episode_brief.dart';
+import '../../episode/state/episode_state.dart';
+import '../model/theme_data.dart';
+
+class _PodcastDownloadDirectory {
+  final String podcastId;
+  final String podcastTitle;
+  final EpisodeBrief sampleEpisode;
+  final List<int> downloadedIds;
+  final List<int> ongoingIds;
+
+  _PodcastDownloadDirectory({
+    required this.podcastId,
+    required this.podcastTitle,
+    required this.sampleEpisode,
+    required this.downloadedIds,
+    required this.ongoingIds,
+  });
+
+  int get totalCount => downloadedIds.length + ongoingIds.length;
+}
 
 class DownloadsManage extends StatefulWidget {
   const DownloadsManage({super.key});
@@ -23,114 +43,147 @@ class DownloadsManage extends StatefulWidget {
 }
 
 class _DownloadsManageState extends State<DownloadsManage> {
-  //Downloaded size
-  late int _size;
-  //Downloaded files
-  late int _fileNum;
-  late bool _clearing;
-  late List<int> _selectedList;
+  int _size = 0;
+  int _fileNum = 0;
+  List<int> _downloadedIds = [];
+  bool _loading = true;
+  late final ScrollController _controller;
 
-  /// Episodes to display
-  List<int> _episodeIds = [];
-
-  /// Function to get episodes
-  Future<List<int>> Function(int count, {int offset}) _getEpisodeIds =
-      (int _, {int offset = 0}) async {
-        return <int>[];
-      };
-
-  /// If true, stop grid load animation.
-  bool _scroll = false;
-
-  late ScrollController _controller;
-
-  /// Episodes num load first time.
-  late int _top = 108;
-
-  /// Load more episodes when scroll to bottom.
-  bool _loadMore = false;
-
-  late EpisodeState eState = Provider.of<EpisodeState>(context, listen: false);
-
-  Future<void> _getStorageSize() async {
-    _size = 0;
-    _fileNum = 0;
-    final dirs = await getExternalStorageDirectories();
-    for (var dir in dirs!) {
-      dir.list().forEach((d) {
-        var fileDir = Directory(d.path);
-        fileDir.list().forEach((file) async {
-          await File(file.path).stat().then((value) {
-            _size += value.size;
-            _fileNum += 1;
-            if (mounted) setState(() {});
-          });
-        });
-      });
-    }
-  }
-
-  Future<void> _delSelectedEpisodes() async {
-    setState(() => _clearing = true);
-    // await Future.forEach(_selectedList, (EpisodeBrief episode) async
-    for (var id in _selectedList) {
-      await context.downloadState.removeDownload(id);
-      if (mounted) setState(() {});
-    }
-    await Future.delayed(Duration(seconds: 1));
-    if (mounted) {
-      setState(() {
-        _clearing = false;
-      });
-    }
-    await Future.delayed(Duration(seconds: 1));
-    if (mounted) setState(() => _selectedList = []);
-    _getStorageSize();
-  }
-
-  String _downloadDateToString(
-    BuildContext context, {
-    required int downloadDate,
-    int? pubDate,
-  }) {
-    final s = context.s;
-    var date = DateTime.fromMillisecondsSinceEpoch(downloadDate);
-    var diffrence = DateTime.now().toUtc().difference(date);
-    if (diffrence.inHours < 24) {
-      return s.hoursAgo(diffrence.inHours);
-    } else if (diffrence.inDays < 7) {
-      return s.daysAgo(diffrence.inDays);
-    } else {
-      return DateFormat.yMMMd().format(
-        DateTime.fromMillisecondsSinceEpoch(pubDate!, isUtc: true).toLocal(),
-      );
-    }
-  }
-
-  int sumSelected() {
-    return _selectedList.fold(0, (size, id) => size + eState[id].enclosureSize);
-  }
+  EpisodeState get eState => Provider.of<EpisodeState>(context, listen: false);
 
   @override
   void initState() {
     super.initState();
-    _clearing = false;
-    _selectedList = [];
     _controller = ScrollController();
-    _getStorageSize();
+    _refreshAll();
   }
 
   @override
-  void deactivate() {
+  void dispose() {
     _controller.dispose();
-    super.deactivate();
+    super.dispose();
+  }
+
+  Future<void> _refreshAll() async {
+    await Future.wait([_loadDownloadedIds(), _getStorageSize()]);
+    if (mounted) {
+      setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _loadDownloadedIds() async {
+    final ongoingIds = context.downloadState.ongoingEpisodeTasks.keys.toList();
+    if (ongoingIds.isNotEmpty) {
+      await eState.cacheEpisodes(ongoingIds);
+    }
+    final ids = await eState.getEpisodes(
+      filterDownloaded: true,
+      sortBy: Sorter.downloadDate,
+      sortOrder: SortOrder.desc,
+    );
+    if (mounted) {
+      setState(() => _downloadedIds = ids);
+    }
+  }
+
+  Future<void> _getStorageSize() async {
+    int size = 0;
+    int fileNum = 0;
+    final dirs = await getExternalStorageDirectories();
+    if (dirs != null) {
+      for (final dir in dirs) {
+        if (!await dir.exists()) continue;
+        await for (final entity in dir.list(recursive: true, followLinks: false)) {
+          if (entity is File) {
+            final stat = await entity.stat();
+            size += stat.size;
+            fileNum += 1;
+          }
+        }
+      }
+    }
+    if (mounted) {
+      setState(() {
+        _size = size;
+        _fileNum = fileNum;
+      });
+    }
+  }
+
+  List<_PodcastDownloadDirectory> _buildDirectories(DownloadState dState) {
+    final Map<String, List<int>> downloadedByPodcast = {};
+    final Map<String, List<int>> ongoingByPodcast = {};
+    final Map<String, EpisodeBrief> sampleByPodcast = {};
+
+    for (final id in _downloadedIds) {
+      final ep = eState[id];
+      sampleByPodcast.putIfAbsent(ep.podcastId, () => ep);
+      downloadedByPodcast.putIfAbsent(ep.podcastId, () => []).add(id);
+    }
+
+    for (final entry in dState.ongoingEpisodeTasks.entries) {
+      final id = entry.key;
+      final ep = eState[id];
+      sampleByPodcast.putIfAbsent(ep.podcastId, () => ep);
+      ongoingByPodcast.putIfAbsent(ep.podcastId, () => []).add(id);
+    }
+
+    final dirs = <_PodcastDownloadDirectory>[];
+    for (final podcastId in sampleByPodcast.keys) {
+      final sample = sampleByPodcast[podcastId]!;
+      dirs.add(
+        _PodcastDownloadDirectory(
+          podcastId: podcastId,
+          podcastTitle: sample.podcastTitle,
+          sampleEpisode: sample,
+          downloadedIds: downloadedByPodcast[podcastId] ?? const [],
+          ongoingIds: ongoingByPodcast[podcastId] ?? const [],
+        ),
+      );
+    }
+
+    dirs.sort((a, b) {
+      final ongoingCmp = b.ongoingIds.length.compareTo(a.ongoingIds.length);
+      if (ongoingCmp != 0) return ongoingCmp;
+      return b.totalCount.compareTo(a.totalCount);
+    });
+    return dirs;
+  }
+
+  bool _isTaskActive(EpisodeTask task) {
+    final status = task.status?.status;
+    return status == null ||
+        status == TaskStatus.enqueued ||
+        status == TaskStatus.running ||
+        status == TaskStatus.waitingToRetry;
+  }
+
+  bool _isTaskResumable(EpisodeTask task) {
+    final status = task.status?.status;
+    return status == TaskStatus.paused ||
+        status == TaskStatus.failed ||
+        status == TaskStatus.canceled ||
+        status == TaskStatus.notFound;
   }
 
   @override
   Widget build(BuildContext context) {
-    Color appBarColor = context.trueBlack
+    final dState = context.watch<DownloadState>();
+    final directories = _buildDirectories(dState);
+    final activeTasks = dState.ongoingEpisodeTasks.values
+        .where(_isTaskActive)
+        .map((t) => t.episodeId)
+        .toList();
+    final resumableTasks = dState.ongoingEpisodeTasks.values
+        .where(_isTaskResumable)
+        .map((t) => t.episodeId)
+        .toList();
+
+    final Color appBarColor = context.trueBlack
         ? Colors.black
         : Theme.of(context).extension<CardColorScheme>()!.saturated;
+    final s = context.s;
+
     return AnnotatedRegion(
       value: context.overlay,
       child: Scaffold(
@@ -138,273 +191,621 @@ class _DownloadsManageState extends State<DownloadsManage> {
         body: SafeArea(
           child: ColoredBox(
             color: context.surface,
-            child: Stack(
-              children: <Widget>[
-                CustomScrollView(
-                  controller: _controller
-                    ..addListener(() async {
-                      if (_controller.offset >=
-                              _controller.position.maxScrollExtent -
-                                  context.width &&
-                          _episodeIds.length == _top) {
-                        if (!_loadMore) {
-                          if (mounted) setState(() => _loadMore = true);
-                          int newCount = 9 * (_top ~/ 36);
-                          _episodeIds.addAll(
-                            await _getEpisodeIds(newCount, offset: _top),
-                          );
-                          _top = _top + newCount;
-                          if (mounted) setState(() => _loadMore = false);
-                        }
-                      }
-                      if (mounted && !_scroll && _controller.offset > 0) {
-                        setState(() => _scroll = true);
-                      }
-                    }),
-                  slivers: [
-                    SliverAppBar(
-                      pinned: true,
-                      leading: CustomBackButton(),
-                      elevation: 0,
-                      scrolledUnderElevation: 0,
-                      backgroundColor: appBarColor,
-                    ),
-                    SliverAppBar(
-                      pinned: true,
-                      leading: Center(),
-                      toolbarHeight: 100,
-                      flexibleSpace: Container(
-                        height: 140.0,
-                        color: appBarColor,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(left: 10),
-                              child: RichText(
-                                text: TextSpan(
-                                  text: context.s.total,
-                                  style: TextStyle(
-                                    color: context.primaryColor,
-                                    fontSize: 20,
-                                  ),
-                                  children: <TextSpan>[
-                                    TextSpan(
-                                      text: _fileNum.toString(),
-                                      style: GoogleFonts.cairo(
-                                        textStyle: TextStyle(
-                                          color: context.primaryColor,
-                                          fontSize: 40,
-                                        ),
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text: ' ${context.s.episode(_fileNum)} ',
-                                      style: TextStyle(
-                                        color: context.primaryColor,
-                                        fontSize: 20,
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text: (_size ~/ 1000000) < 1000
-                                          ? (_size ~/ 1000000).toString()
-                                          : (_size / 1000000000)
-                                                .toStringAsFixed(1),
-                                      style: GoogleFonts.cairo(
-                                        textStyle: TextStyle(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .secondary,
-                                          fontSize: 50,
-                                        ),
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text: (_size ~/ 1000000) < 1000
-                                          ? 'Mb'
-                                          : 'Gb',
-                                      style: TextStyle(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .secondary,
-                                        fontSize: 20,
-                                      ),
-                                    ),
-                                  ],
+            child: RefreshIndicator(
+              onRefresh: _refreshAll,
+              child: CustomScrollView(
+                controller: _controller,
+                slivers: [
+                  SliverAppBar(
+                    pinned: true,
+                    leading: CustomBackButton(),
+                    elevation: 0,
+                    scrolledUnderElevation: 0,
+                    backgroundColor: appBarColor,
+                    actions: [
+                      if (activeTasks.isNotEmpty)
+                        TextButton.icon(
+                          onPressed: () =>
+                              dState.batchPauseDownloads(activeTasks),
+                          icon: const Icon(Icons.pause, size: 18),
+                          label: Text(s.pauseAll),
+                        ),
+                      if (resumableTasks.isNotEmpty)
+                        TextButton.icon(
+                          onPressed: () =>
+                              dState.batchResumeDownloads(resumableTasks),
+                          icon: const Icon(Icons.play_arrow, size: 18),
+                          label: Text(s.resumeAll),
+                        ),
+                    ],
+                  ),
+                  SliverAppBar(
+                    pinned: true,
+                    leading: const SizedBox.shrink(),
+                    toolbarHeight: 100,
+                    flexibleSpace: Container(
+                      height: 140.0,
+                      color: appBarColor,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(left: 10),
+                            child: RichText(
+                              text: TextSpan(
+                                text: s.total,
+                                style: TextStyle(
+                                  color: context.primaryColor,
+                                  fontSize: 20,
                                 ),
+                                children: <TextSpan>[
+                                  TextSpan(
+                                    text: _fileNum.toString(),
+                                    style: GoogleFonts.cairo(
+                                      textStyle: TextStyle(
+                                        color: context.primaryColor,
+                                        fontSize: 40,
+                                      ),
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: ' ${s.episode(_fileNum)} ',
+                                    style: TextStyle(
+                                      color: context.primaryColor,
+                                      fontSize: 20,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: (_size ~/ 1000000) < 1000
+                                        ? (_size ~/ 1000000).toString()
+                                        : (_size / 1000000000).toStringAsFixed(
+                                            1,
+                                          ),
+                                    style: GoogleFonts.cairo(
+                                      textStyle: TextStyle(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.secondary,
+                                        fontSize: 50,
+                                      ),
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: (_size ~/ 1000000) < 1000
+                                        ? 'Mb'
+                                        : 'Gb',
+                                    style: TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.secondary,
+                                      fontSize: 20,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (_loading)
+                    const SliverFillRemaining(
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  else if (directories.isEmpty)
+                    SliverFillRemaining(
+                      child: Center(
+                        child: Text(
+                          s.noEpisodeDownload,
+                          style: context.textTheme.bodyLarge,
                         ),
                       ),
-                    ),
-                    ActionBar(
-                      onConfigurationChanged: (configuration) async {
-                        _getEpisodeIds = (count, {offset = -1}) =>
-                            context.episodeState.getEpisodesWithConfiguration(
-                              configuration,
-                              count,
-                              offset: offset,
-                            );
-                        _episodeIds = await _getEpisodeIds(_top);
-                        if (mounted) setState(() {});
-                      },
-                      sendInitialConfig: true,
-                      widgetsFirstRow: const [
-                        ActionBarDropdownSortBy(0, 0),
-                        ActionBarSwitchSortOrder(0, 1),
-                        ActionBarSpacer(0, 2),
-                        ActionBarFilterLiked(0, 3),
-                        ActionBarFilterPlayed(0, 4),
-                      ],
-                      sortByItems: const [
-                        Sorter.downloadDate,
-                        Sorter.enclosureSize,
-                        Sorter.enclosureDuration,
-                        Sorter.pubDate,
-                      ],
-                      configuration: ActionBarConfiguration(
-                        sortBy: Sorter.downloadDate,
-                        filterDownloaded: true,
-                      ),
-                    ),
+                    )
+                  else
                     SliverList.builder(
-                      itemCount: _episodeIds.length,
+                      itemCount: directories.length,
                       itemBuilder: (context, index) {
+                        final dir = directories[index];
+                        final dirBytes = dir.downloadedIds.fold<int>(
+                          0,
+                          (sum, id) => sum + eState[id].enclosureSize,
+                        );
+                        final dirActive = dir.ongoingIds.where((id) {
+                          final task = dState.ongoingEpisodeTasks[id];
+                          return task != null && _isTaskActive(task);
+                        }).length;
+                        final dirPaused = dir.ongoingIds.where((id) {
+                          final task = dState.ongoingEpisodeTasks[id];
+                          return task != null && _isTaskResumable(task);
+                        }).length;
+
                         return Column(
-                          children: <Widget>[
+                          children: [
                             ListTile(
-                              onTap: () {
-                                if (_selectedList.contains(
-                                  _episodeIds[index],
-                                )) {
-                                  setState(
-                                    () => _selectedList.remove(
-                                      _episodeIds[index],
-                                    ),
-                                  );
-                                } else {
-                                  setState(
-                                    () => _selectedList.add(_episodeIds[index]),
-                                  );
-                                }
-                              },
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 6,
+                              ),
                               leading: CircleAvatar(
-                                backgroundImage:
-                                    eState[_episodeIds[index]].avatarImage,
+                                radius: 24,
+                                backgroundImage: dir.sampleEpisode.avatarImage,
                               ),
                               title: Text(
-                                eState[_episodeIds[index]].title,
+                                dir.podcastTitle,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
-                              subtitle: Row(
+                              subtitle: Wrap(
+                                spacing: 10,
                                 children: [
-                                  Text(
-                                    _downloadDateToString(
-                                      context,
-                                      downloadDate: eState[_episodeIds[index]]
-                                          .downloadDate,
-                                      pubDate:
-                                          eState[_episodeIds[index]].pubDate,
-                                    ),
-                                  ),
-                                  SizedBox(width: 20),
-                                  if (eState[_episodeIds[index]]
-                                          .enclosureSize !=
-                                      0)
+                                  Text(s.downloadDirectoryEpisodes(dir.totalCount)),
+                                  if (dirBytes > 0)
+                                    Text('${dirBytes ~/ 1000000} Mb'),
+                                  if (dirActive > 0)
                                     Text(
-                                      '${eState[_episodeIds[index]].enclosureSize ~/ 1000000} Mb',
+                                      '${s.batchDownload}: $dirActive',
+                                      style: TextStyle(
+                                        color: context.primaryColor,
+                                      ),
+                                    ),
+                                  if (dirPaused > 0)
+                                    Text(
+                                      '${s.batchPause}: $dirPaused',
+                                      style: TextStyle(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.secondary,
+                                      ),
                                     ),
                                 ],
                               ),
-                              trailing: Checkbox(
-                                value: _selectedList.contains(
-                                  _episodeIds[index],
-                                ),
-                                onChanged: (boo) {
-                                  if (boo!) {
-                                    setState(
-                                      () =>
-                                          _selectedList.add(_episodeIds[index]),
-                                    );
-                                  } else {
-                                    setState(
-                                      () => _selectedList.remove(
-                                        _episodeIds[index],
-                                      ),
-                                    );
-                                  }
-                                },
-                              ),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () async {
+                                await Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) => _PodcastDownloadFolderPage(
+                                      podcastId: dir.podcastId,
+                                      podcastTitle: dir.podcastTitle,
+                                      avatarImage:
+                                          dir.sampleEpisode.avatarImage,
+                                    ),
+                                  ),
+                                );
+                                await _refreshAll();
+                              },
                             ),
-                            Divider(height: 2),
+                            const Divider(height: 1),
                           ],
                         );
                       },
                     ),
-                  ],
-                ),
-                AnimatedPositioned(
-                  duration: Duration(milliseconds: 800),
-                  curve: Curves.elasticInOut,
-                  left: context.width / 2 - 50,
-                  bottom: _selectedList.isEmpty ? -100 : 30,
-                  child: InkWell(
-                    onTap: _delSelectedEpisodes,
-                    child: Stack(
-                      alignment: _clearing
-                          ? Alignment.centerLeft
-                          : Alignment.centerRight,
-                      children: <Widget>[
-                        Container(
-                          alignment: Alignment.center,
-                          width: 100,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(20.0),
-                            ),
-                            color: Theme.of(context).colorScheme.secondary,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: <Widget>[
-                              Icon(
-                                LineIcons.alternateTrash,
-                                color: Colors.white,
-                              ),
-                              Text(
-                                '${sumSelected() ~/ 1000000}Mb',
-                                style: TextStyle(color: Colors.white),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: AnimatedContainer(
-                            duration: Duration(milliseconds: 500),
-                            alignment: Alignment.center,
-                            width: _clearing ? 100 : 0,
-                            height: _clearing ? 40 : 0,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(20.0),
-                              ),
-                              color: Colors.red.withValues(alpha: 0.6),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _PodcastDownloadFolderPage extends StatefulWidget {
+  final String podcastId;
+  final String podcastTitle;
+  final ImageProvider avatarImage;
+
+  const _PodcastDownloadFolderPage({
+    required this.podcastId,
+    required this.podcastTitle,
+    required this.avatarImage,
+  });
+
+  @override
+  State<_PodcastDownloadFolderPage> createState() =>
+      _PodcastDownloadFolderPageState();
+}
+
+class _PodcastDownloadFolderPageState
+    extends State<_PodcastDownloadFolderPage> {
+  int _tabIndex = 0; // 0: downloaded & tasks, 1: available to download
+  List<int> _downloadedIds = [];
+  List<int> _availableIds = [];
+  final Set<int> _selectedIds = {};
+  bool _loading = true;
+  bool _busy = false;
+
+  EpisodeState get eState => Provider.of<EpisodeState>(context, listen: false);
+
+  @override
+  void initState() {
+    super.initState();
+    _loadEpisodes();
+  }
+
+  Future<void> _loadEpisodes() async {
+    final downloaded = await eState.getEpisodes(
+      podcastIds: [widget.podcastId],
+      filterDownloaded: true,
+      sortBy: Sorter.downloadDate,
+      sortOrder: SortOrder.desc,
+    );
+    final available = await eState.getEpisodes(
+      podcastIds: [widget.podcastId],
+      filterDownloaded: false,
+      sortBy: Sorter.pubDate,
+      sortOrder: SortOrder.desc,
+      limit: 60,
+    );
+    if (mounted) {
+      setState(() {
+        _downloadedIds = downloaded;
+        _availableIds = available;
+        _loading = false;
+      });
+    }
+  }
+
+  bool _isTaskActive(EpisodeTask task) {
+    final status = task.status?.status;
+    return status == null ||
+        status == TaskStatus.enqueued ||
+        status == TaskStatus.running ||
+        status == TaskStatus.waitingToRetry;
+  }
+
+  bool _isTaskResumable(EpisodeTask task) {
+    final status = task.status?.status;
+    return status == TaskStatus.paused ||
+        status == TaskStatus.failed ||
+        status == TaskStatus.canceled ||
+        status == TaskStatus.notFound;
+  }
+
+  List<int> _currentItems(DownloadState dState) {
+    if (_tabIndex == 1) {
+      return _availableIds
+          .where((id) => !dState.ongoingEpisodeTasks.containsKey(id))
+          .toList();
+    }
+    final ongoingIds = dState.ongoingEpisodeTasks.keys
+        .where((id) => eState[id].podcastId == widget.podcastId)
+        .toList();
+    final ongoingSet = ongoingIds.toSet();
+    return [
+      ...ongoingIds,
+      ..._downloadedIds.where((id) => !ongoingSet.contains(id)),
+    ];
+  }
+
+  Future<void> _runBatch(Future<void> Function() action) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await action();
+      await _loadEpisodes();
+    } finally {
+      if (mounted) {
+        setState(() {
+          _selectedIds.clear();
+          _busy = false;
+        });
+      }
+    }
+  }
+
+  String _formatDate(int millis) {
+    if (millis <= 0) return '';
+    return DateFormat.yMMMd().format(
+      DateTime.fromMillisecondsSinceEpoch(millis, isUtc: true).toLocal(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dState = context.watch<DownloadState>();
+    final items = _currentItems(dState);
+    final s = context.s;
+    final allSelected =
+        items.isNotEmpty && items.every((id) => _selectedIds.contains(id));
+
+    final dirOngoingIds = dState.ongoingEpisodeTasks.keys
+        .where((id) => eState[id].podcastId == widget.podcastId)
+        .toList();
+    final dirActiveIds = dirOngoingIds.where((id) {
+      final task = dState.ongoingEpisodeTasks[id];
+      return task != null && _isTaskActive(task);
+    }).toList();
+    final dirResumableIds = dirOngoingIds.where((id) {
+      final task = dState.ongoingEpisodeTasks[id];
+      return task != null && _isTaskResumable(task);
+    }).toList();
+
+    final selectedToDownload = _selectedIds
+        .where(
+          (id) =>
+              !eState[id].isDownloaded &&
+              !dState.ongoingEpisodeTasks.containsKey(id),
+        )
+        .toList();
+    final selectedToPause = _selectedIds.where((id) {
+      final task = dState.ongoingEpisodeTasks[id];
+      return task != null && _isTaskActive(task);
+    }).toList();
+    final selectedToResume = _selectedIds.where((id) {
+      final task = dState.ongoingEpisodeTasks[id];
+      return task != null && _isTaskResumable(task);
+    }).toList();
+    final selectedToDelete = _selectedIds
+        .where(
+          (id) =>
+              eState[id].isDownloaded ||
+              dState.ongoingEpisodeTasks.containsKey(id),
+        )
+        .toList();
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: CustomBackButton(),
+        title: Row(
+          children: [
+            CircleAvatar(radius: 16, backgroundImage: widget.avatarImage),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                widget.podcastTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          if (dirActiveIds.isNotEmpty)
+            IconButton(
+              tooltip: s.pauseAll,
+              icon: const Icon(Icons.pause_circle_outline),
+              onPressed: () => dState.batchPauseDownloads(dirActiveIds),
+            ),
+          if (dirResumableIds.isNotEmpty)
+            IconButton(
+              tooltip: s.resumeAll,
+              icon: const Icon(Icons.play_circle_outline),
+              onPressed: () => dState.batchResumeDownloads(dirResumableIds),
+            ),
+          if (items.isNotEmpty)
+            TextButton(
+              onPressed: () {
+                setState(() {
+                  if (allSelected) {
+                    _selectedIds.removeAll(items);
+                  } else {
+                    _selectedIds.addAll(items);
+                  }
+                });
+              },
+              child: Text(allSelected ? s.deselectAll : s.selectAll),
+            ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: SegmentedButton<int>(
+              segments: [
+                ButtonSegment(value: 0, label: Text(s.downloadTabDownloaded)),
+                ButtonSegment(value: 1, label: Text(s.downloadTabAvailable)),
+              ],
+              selected: {_tabIndex},
+              onSelectionChanged: (selection) {
+                setState(() {
+                  _tabIndex = selection.first;
+                  _selectedIds.clear();
+                });
+              },
+            ),
+          ),
+          Expanded(
+            child: _loading
+                ? const Center(child: CircularProgressIndicator())
+                : items.isEmpty
+                    ? Center(child: Text(s.noEpisodeDownload))
+                    : ListView.separated(
+                        itemCount: items.length,
+                        separatorBuilder: (_, _) => const Divider(height: 1),
+                        itemBuilder: (context, index) {
+                          final id = items[index];
+                          final ep = eState[id];
+                          final task = dState.ongoingEpisodeTasks[id];
+                          final selected = _selectedIds.contains(id);
+                          final progress = task?.progress?.progress ?? 0.0;
+
+                          return ListTile(
+                            onTap: () {
+                              setState(() {
+                                if (selected) {
+                                  _selectedIds.remove(id);
+                                } else {
+                                  _selectedIds.add(id);
+                                }
+                              });
+                            },
+                            leading: Checkbox(
+                              value: selected,
+                              onChanged: (val) {
+                                setState(() {
+                                  if (val == true) {
+                                    _selectedIds.add(id);
+                                  } else {
+                                    _selectedIds.remove(id);
+                                  }
+                                });
+                              },
+                            ),
+                            title: Text(
+                              ep.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      _formatDate(
+                                        ep.downloadDate > 0
+                                            ? ep.downloadDate
+                                            : ep.pubDate,
+                                      ),
+                                    ),
+                                    if (ep.enclosureSize > 0) ...[
+                                      const SizedBox(width: 12),
+                                      Text('${ep.enclosureSize ~/ 1000000} Mb'),
+                                    ],
+                                    if (task != null) ...[
+                                      const SizedBox(width: 12),
+                                      Text('${(progress * 100).toInt()}%'),
+                                    ],
+                                  ],
+                                ),
+                                if (task != null) ...[
+                                  const SizedBox(height: 4),
+                                  LinearProgressIndicator(
+                                    value: progress > 0 ? progress : null,
+                                  ),
+                                ],
+                              ],
+                            ),
+                            trailing: _buildItemTrailing(dState, ep, task),
+                          );
+                        },
+                      ),
+          ),
+          if (_selectedIds.isNotEmpty)
+            SafeArea(
+              top: false,
+              child: Material(
+                elevation: 8,
+                color: context.colorScheme.surfaceContainerHighest,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      if (selectedToDownload.isNotEmpty)
+                        FilledButton.icon(
+                          onPressed: _busy
+                              ? null
+                              : () => _runBatch(
+                                  () => dState.manualDownload(
+                                    context,
+                                    selectedToDownload,
+                                  ),
+                                ),
+                          icon: const Icon(Icons.download, size: 18),
+                          label: Text(
+                            '${s.batchDownload} (${selectedToDownload.length})',
+                          ),
+                        ),
+                      if (selectedToPause.isNotEmpty)
+                        FilledButton.tonalIcon(
+                          onPressed: _busy
+                              ? null
+                              : () => _runBatch(
+                                  () => dState.batchPauseDownloads(
+                                    selectedToPause,
+                                  ),
+                                ),
+                          icon: const Icon(Icons.pause, size: 18),
+                          label: Text(
+                            '${s.batchPause} (${selectedToPause.length})',
+                          ),
+                        ),
+                      if (selectedToResume.isNotEmpty)
+                        FilledButton.tonalIcon(
+                          onPressed: _busy
+                              ? null
+                              : () => _runBatch(
+                                  () => dState.batchResumeDownloads(
+                                    selectedToResume,
+                                  ),
+                                ),
+                          icon: const Icon(Icons.play_arrow, size: 18),
+                          label: Text(
+                            '${s.batchResume} (${selectedToResume.length})',
+                          ),
+                        ),
+                      if (selectedToDelete.isNotEmpty)
+                        FilledButton.icon(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: context.error,
+                          ),
+                          onPressed: _busy
+                              ? null
+                              : () => _runBatch(
+                                  () => dState.batchRemoveDownloads(
+                                    selectedToDelete,
+                                  ),
+                                ),
+                          icon: const Icon(LineIcons.alternateTrash, size: 18),
+                          label: Text(
+                            '${s.batchDelete} (${selectedToDelete.length})',
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildItemTrailing(
+    DownloadState dState,
+    EpisodeBrief ep,
+    EpisodeTask? task,
+  ) {
+    if (task != null) {
+      if (_isTaskActive(task)) {
+        return IconButton(
+          icon: const Icon(Icons.pause),
+          onPressed: () => dState.pauseDownload(ep.id),
+        );
+      }
+      if (_isTaskResumable(task)) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.play_arrow),
+              onPressed: () => dState.batchResumeDownloads([ep.id]),
+            ),
+            IconButton(
+              icon: const Icon(LineIcons.alternateTrash),
+              onPressed: () => _runBatch(() => dState.removeDownload(ep.id)),
+            ),
+          ],
+        );
+      }
+    }
+    if (ep.isDownloaded) {
+      return IconButton(
+        icon: const Icon(LineIcons.alternateTrash),
+        onPressed: () => _runBatch(() => dState.removeDownload(ep.id)),
+      );
+    }
+    return IconButton(
+      icon: const Icon(Icons.download),
+      onPressed: () => dState.manualDownload(context, [ep.id]),
     );
   }
 }

@@ -3687,6 +3687,55 @@ class S {
   }
 
   /// `Play until end`
+  String get batchDelete {
+    return Intl.message('Delete', name: 'batchDelete', desc: '', args: []);
+  }
+
+  String get batchDownload {
+    return Intl.message('Download', name: 'batchDownload', desc: '', args: []);
+  }
+
+  String get batchPause {
+    return Intl.message('Pause', name: 'batchPause', desc: '', args: []);
+  }
+
+  String get batchResume {
+    return Intl.message('Resume', name: 'batchResume', desc: '', args: []);
+  }
+
+  String get deselectAll {
+    return Intl.message('Deselect all', name: 'deselectAll', desc: '', args: []);
+  }
+
+  String downloadDirectoryEpisodes(Object count) {
+    return Intl.message(
+      '$count episodes',
+      name: 'downloadDirectoryEpisodes',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  String get downloadTabAvailable {
+    return Intl.message('Available', name: 'downloadTabAvailable', desc: '', args: []);
+  }
+
+  String get downloadTabDownloaded {
+    return Intl.message('Downloaded & Tasks', name: 'downloadTabDownloaded', desc: '', args: []);
+  }
+
+  String get pauseAll {
+    return Intl.message('Pause all', name: 'pauseAll', desc: '', args: []);
+  }
+
+  String get resumeAll {
+    return Intl.message('Resume all', name: 'resumeAll', desc: '', args: []);
+  }
+
+  String get selectAll {
+    return Intl.message('Select all', name: 'selectAll', desc: '', args: []);
+  }
+
   /// `Close app when timer expires`
   String get settingsSTKillApp {
     return Intl.message(

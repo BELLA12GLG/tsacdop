@@ -20,6 +20,8 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m_dlDirEp(count) => "${count} episodes";
+
   static String m0(groupName, count) =>
       "${Intl.plural(count, zero: '', one: '${count} episode in ${groupName} added to playlist', other: '${count} episodes in ${groupName} added to playlist')}";
 
@@ -902,6 +904,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "settingsSTMode": MessageLookupByLibrary.simpleMessage(
       "Auto sleep timer mode",
     ),
+    "batchDelete": MessageLookupByLibrary.simpleMessage("Delete"),
+    "batchDownload": MessageLookupByLibrary.simpleMessage("Download"),
+    "batchPause": MessageLookupByLibrary.simpleMessage("Pause"),
+    "batchResume": MessageLookupByLibrary.simpleMessage("Resume"),
+    "deselectAll": MessageLookupByLibrary.simpleMessage("Deselect all"),
+    "downloadDirectoryEpisodes": m_dlDirEp,
+    "downloadTabAvailable": MessageLookupByLibrary.simpleMessage("Available"),
+    "downloadTabDownloaded": MessageLookupByLibrary.simpleMessage("Downloaded & Tasks"),
+    "pauseAll": MessageLookupByLibrary.simpleMessage("Pause all"),
+    "resumeAll": MessageLookupByLibrary.simpleMessage("Resume all"),
+    "selectAll": MessageLookupByLibrary.simpleMessage("Select all"),
     "settingsSTKillApp": MessageLookupByLibrary.simpleMessage(
       "Close app when timer expires",
     ),

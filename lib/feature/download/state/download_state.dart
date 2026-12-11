@@ -328,6 +328,47 @@ class DownloadState extends ChangeNotifier {
     }
   }
 
+  /// Pauses all active/queued downloads in [episodeIds].
+  Future<void> batchPauseDownloads(Iterable<int> episodeIds) async {
+    for (final episodeId in episodeIds.toList()) {
+      final task = ongoingEpisodeTasks[episodeId];
+      if (task == null) continue;
+      final status = task.status?.status;
+      if (status == null ||
+          status == .enqueued ||
+          status == .running ||
+          status == .waitingToRetry) {
+        await pauseDownload(episodeId);
+      }
+    }
+    notifyListeners();
+  }
+
+  /// Resumes paused downloads and retries failed/canceled downloads in [episodeIds].
+  Future<void> batchResumeDownloads(Iterable<int> episodeIds) async {
+    for (final episodeId in episodeIds.toList()) {
+      final task = ongoingEpisodeTasks[episodeId];
+      if (task == null) continue;
+      final status = task.status?.status;
+      if (status == .paused) {
+        await resumeDownload(episodeId);
+      } else if (status == .failed ||
+          status == .canceled ||
+          status == .notFound) {
+        await retryDownload(episodeId);
+      }
+    }
+    notifyListeners();
+  }
+
+  /// Cancels ongoing downloads or deletes completed files for all [episodeIds].
+  Future<void> batchRemoveDownloads(Iterable<int> episodeIds) async {
+    for (final episodeId in episodeIds.toList()) {
+      await removeDownload(episodeId);
+    }
+    notifyListeners();
+  }
+
   /// Deletes old downloads.
   /// Uses dbHelper directly as caching is done during removal if needed.
   Future<void> autoDelete() async {

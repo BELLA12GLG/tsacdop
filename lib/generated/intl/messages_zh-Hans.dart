@@ -20,6 +20,8 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'zh_Hans';
 
+  static String m_dlDirEp(count) => "共 ${count} 集";
+
   static String m0(groupName, count) =>
       "${Intl.plural(count, zero: '', other: '${groupName}分组${count}集节目添加到播放列表')}";
 
@@ -577,6 +579,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage("默认时长"),
     "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage("睡眠模式默认时长"),
     "settingsSTMode": MessageLookupByLibrary.simpleMessage("自动睡眠模式默认时长"),
+    "batchDelete": MessageLookupByLibrary.simpleMessage("批量删除"),
+    "batchDownload": MessageLookupByLibrary.simpleMessage("批量下载"),
+    "batchPause": MessageLookupByLibrary.simpleMessage("批量暂停"),
+    "batchResume": MessageLookupByLibrary.simpleMessage("批量继续"),
+    "deselectAll": MessageLookupByLibrary.simpleMessage("取消全选"),
+    "downloadDirectoryEpisodes": m_dlDirEp,
+    "downloadTabAvailable": MessageLookupByLibrary.simpleMessage("未下载单集"),
+    "downloadTabDownloaded": MessageLookupByLibrary.simpleMessage("已下载与任务"),
+    "pauseAll": MessageLookupByLibrary.simpleMessage("全部暂停"),
+    "resumeAll": MessageLookupByLibrary.simpleMessage("全部继续"),
+    "selectAll": MessageLookupByLibrary.simpleMessage("全选"),
     "settingsSTKillApp": MessageLookupByLibrary.simpleMessage("定时结束后关闭应用"),
     "settingsSTKillAppDes": MessageLookupByLibrary.simpleMessage(
       "睡眠定时器倒计时结束并暂停后，保存播放进度并彻底关闭进程以节省电量。",
