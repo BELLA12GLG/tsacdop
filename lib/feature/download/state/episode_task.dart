@@ -43,21 +43,20 @@ class EpisodeTask({
     EpisodeBrief episode,
     String downloadStoragePath,
   ) async {
+    final sanitize = RegExp(r'[\\/:*?"<>|]');
+    final safePodcastTitle = episode.podcastTitle.replaceAll(sanitize, '_').trim();
     final localPath = path.join(
       downloadStoragePath,
-      episode.podcastTitle.replaceAll('/', ''),
+      safePodcastTitle.isEmpty ? 'podcast' : safePodcastTitle,
     );
     final saveDir = Directory(localPath);
-    if (!(await saveDir.exists())) await saveDir.create();
-    final dateFull = DateTime.now().toIso8601String();
-    var cleanTitle = episode.title.replaceAll('/', '');
-    final extension = episode.enclosureUrl
-        .split('/')
-        .last
-        .split('.')
-        .last
-        .split('?')
-        .first;
+    if (!(await saveDir.exists())) await saveDir.create(recursive: true);
+    final dateFull = DateTime.now().toIso8601String().replaceAll(':', '-');
+    var cleanTitle = episode.title.replaceAll(sanitize, '_').trim();
+    if (cleanTitle.isEmpty) cleanTitle = 'episode';
+    final lastSeg = episode.enclosureUrl.split('/').last.split('?').first;
+    final rawExt = lastSeg.contains('.') ? lastSeg.split('.').last : 'mp3';
+    final extension = (rawExt.isEmpty || rawExt.length > 10) ? 'mp3' : rawExt;
     final titleTail = " - $dateFull.$extension";
     if (cleanTitle.length > 100 - titleTail.length) {
       cleanTitle = cleanTitle.substring(0, 100 - titleTail.length);

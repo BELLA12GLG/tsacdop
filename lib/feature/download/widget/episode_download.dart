@@ -49,7 +49,7 @@ class _DownloadButtonState extends State<DownloadButton> {
           children: <Widget>[
             _downloadButton(task, context),
             AnimatedContainer(
-              duration: Duration(seconds: 1),
+              duration: Duration(milliseconds: 250),
               curve: Curves.ease,
               decoration: BoxDecoration(
                 color: context.primaryColor,
@@ -152,7 +152,7 @@ class _DownloadButtonState extends State<DownloadButton> {
       case .failed || .canceled || .notFound:
         return _buttonOnMenu(
           Icon(Icons.refresh, color: Colors.red),
-          () => context.downloadState.pauseDownload(widget.episodeId),
+          () => context.downloadState.retryDownload(widget.episodeId),
         );
       case .paused:
         return Material(

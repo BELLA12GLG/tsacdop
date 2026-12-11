@@ -34,7 +34,7 @@ class DownloadsSetting extends StatelessWidget {
               valueToString: (_, value) async =>
                   "${s.settingsDownloadPositionDes}\n$value",
               getOptions: (context) async => [
-                for (var dir in (await getExternalStorageDirectories())!)
+                for (var dir in (await getExternalStorageDirectories()) ?? const [])
                   dir.path,
               ],
             ),

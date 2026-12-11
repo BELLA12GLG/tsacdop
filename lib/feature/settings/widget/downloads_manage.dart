@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/extension/extension_helper.dart';
 import '../../../core/misc/custom_widget.dart';
+import '../../../core/misc/general_dialog.dart';
 import '../../../core/service/database.dart';
 import '../../download/state/download_state.dart';
 import '../../download/state/episode_task.dart';
@@ -50,6 +51,7 @@ class _DownloadsManageState extends State<DownloadsManage> {
   int _fileNum = 0;
   List<int> _downloadedIds = [];
   bool _loading = true;
+  int _lastOngoingCount = -1;
   late final ScrollController _controller;
 
   EpisodeState get eState => Provider.of<EpisodeState>(context, listen: false);
@@ -175,6 +177,13 @@ class _DownloadsManageState extends State<DownloadsManage> {
   @override
   Widget build(BuildContext context) {
     final dState = context.watch<DownloadState>();
+    final ongoingCount = dState.ongoingEpisodeTasks.length;
+    if (_lastOngoingCount != -1 && ongoingCount != _lastOngoingCount) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _refreshAll();
+      });
+    }
+    _lastOngoingCount = ongoingCount;
     final directories = _buildDirectories(dState);
     final activeTasks = dState.ongoingEpisodeTasks.values
         .where(_isTaskActive)
@@ -309,7 +318,7 @@ class _DownloadsManageState extends State<DownloadsManage> {
                     SliverFillRemaining(
                       child: Center(
                         child: Text(
-                          s.noEpisodeDownload,
+                          s.noEpisodesFound,
                           style: context.textTheme.bodyLarge,
                         ),
                       ),
@@ -712,7 +721,7 @@ class _PodcastDownloadFolderPageState
                       ),
                     if (items.isEmpty)
                       SliverFillRemaining(
-                        child: Center(child: Text(s.noEpisodeDownload)),
+                        child: Center(child: Text(s.noEpisodesFound)),
                       )
                     else
                       SliverList.builder(
@@ -863,11 +872,37 @@ class _PodcastDownloadFolderPageState
                             TextButton.icon(
                               onPressed: _clearing
                                   ? null
-                                  : () => _runBatch(
-                                      () => dState.batchRemoveDownloads(
-                                        selectedToDelete,
-                                      ),
-                                    ),
+                                  : () async {
+                                      bool confirmed = false;
+                                      await generalDialog(
+                                        context,
+                                        title: Text(s.removeDownload),
+                                        content: Text(s.removeConfirm),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: Navigator.of(context).pop,
+                                            child: Text(s.cancel),
+                                          ),
+                                          TextButton(
+                                            onPressed: () {
+                                              confirmed = true;
+                                              Navigator.of(context).pop();
+                                            },
+                                            child: Text(
+                                              s.confirm,
+                                              style: TextStyle(color: context.error),
+                                            ),
+                                          ),
+                                        ],
+                                      );
+                                      if (confirmed && mounted) {
+                                        await _runBatch(
+                                          () => dState.batchRemoveDownloads(
+                                            selectedToDelete,
+                                          ),
+                                        );
+                                      }
+                                    },
                               icon: const Icon(
                                 LineIcons.alternateTrash,
                                 color: Colors.white,

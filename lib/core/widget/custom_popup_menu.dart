@@ -42,9 +42,9 @@ class _RenderMenuItem extends RenderShiftedBox {
     } else {
       child!.layout(constraints, parentUsesSize: true);
       size = constraints.constrain(child!.size);
+      final childParentData = child!.parentData as BoxParentData;
+      childParentData.offset = Offset.zero;
     }
-    final childParentData = child!.parentData as BoxParentData;
-    childParentData.offset = Offset.zero;
     onLayout(size);
   }
 }
@@ -561,7 +561,7 @@ class MyPopupMenuButtonState<T> extends State<MyPopupMenuButton<T>> {
         visibleItemCount: widget.visibleItemCount,
         itemExtent: widget.itemExtent,
         captureInheritedThemes: widget.captureInheritedThemes,
-        animateWidth: widget.position == PopupMenuPosition.over,
+        animateWidth: widget.position == MyPopupMenuPosition.over,
       ).then<void>((newValue) async {
         if (!mounted) return;
         if (newValue == null) {

@@ -199,6 +199,7 @@ class DownloadState extends ChangeNotifier {
         ],
       );
     }
+    if (showWarning && !context.mounted) return false;
     if (downloadWarningApproved || !showWarning) {
       for (var episodeId in episodeIds) {
         await download(_episodeState[episodeId]);
@@ -285,7 +286,7 @@ class DownloadState extends ChangeNotifier {
   /// Returns the uris of all downloaded files.
   Future<Set<String>> getAllFileUris() async =>
       (await Future.wait(
-            (await getExternalStorageDirectories())!.map(
+            ((await getExternalStorageDirectories()) ?? []).map(
               (dir) => dir.list().toList(),
             ),
           ))
@@ -413,7 +414,7 @@ class DownloadState extends ChangeNotifier {
     }
     if (episodes.isNotEmpty) {
       for (var episode in episodes) {
-        await removeOngoingDownload(episode.id);
+        await removeCompletedDownload(episode.id);
       }
     }
     developer.log("Auto deleted ${episodes.length} episodes");

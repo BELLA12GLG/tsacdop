@@ -1328,7 +1328,7 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                                 context.downloadState.removeDownload(episode),
                               );
                             }
-                            Future.wait(futures);
+                            await Future.wait(futures);
                             Fluttertoast.showToast(
                               msg: context.s.downloadRemovedToast,
                               gravity: ToastGravity.BOTTOM,

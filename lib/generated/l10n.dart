@@ -3703,10 +3703,6 @@ class S {
     return Intl.message('Resume', name: 'batchResume', desc: '', args: []);
   }
 
-  String get deselectAll {
-    return Intl.message('Deselect all', name: 'deselectAll', desc: '', args: []);
-  }
-
   String downloadDirectoryEpisodes(Object count) {
     return Intl.message(
       '$count episodes',

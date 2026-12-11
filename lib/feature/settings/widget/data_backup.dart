@@ -598,7 +598,7 @@ class DataBackup extends StatelessWidget {
     .playlists => context.s.settingsBackupDatabasePlaylists,
   };
 
-  Widget _syncStauts(int? index) {
+  Widget _syncStauts(BuildContext context, int? index) {
     switch (index) {
       case 1:
         return Text(context.s.gpodderStatusSucceeded, style: TextStyle(color: Colors.green));
@@ -612,7 +612,7 @@ class DataBackup extends StatelessWidget {
   }
 
   final _gpodder = Gpodder();
-  Future<void> _logout() async {
+  Future<void> _logout(BuildContext context) async {
     await _gpodder.logout();
     // Stop sync also
     Fluttertoast.showToast(

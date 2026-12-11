@@ -583,6 +583,11 @@ class SettingsRadioSheetTile<T> extends SettingsValueSubtitleTile<T> {
 
   void _onTap(BuildContext context) async {
     final options = await getOptions(context);
+    if (!context.mounted) return;
+    final s = context.s;
+    final labels = await Future.wait([
+      for (var option in options) valueToString(s, option),
+    ]);
     if (context.mounted) {
       showGeneralSheet(
         context,
@@ -595,14 +600,10 @@ class SettingsRadioSheetTile<T> extends SettingsValueSubtitleTile<T> {
                 selector(context, context.settingState).set(value as T),
             child: Column(
               children: [
-                for (var option in options)
+                for (var i = 0; i < options.length; i++)
                   RadioListTile(
-                    title: FutureBuilder(
-                      future: valueToString(context.s, option),
-                      initialData: "",
-                      builder: (context, snapshot) => Text(snapshot.data!),
-                    ),
-                    value: option,
+                    title: Text(labels[i]),
+                    value: options[i],
                   ),
                 if (sheetBody != null) sheetBody!,
               ],

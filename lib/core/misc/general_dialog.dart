@@ -22,7 +22,7 @@ Future generalDialog(
     ),
     titlePadding: EdgeInsets.only(top: 20, bottom: 8, left: 20, right: 20),
     title: SizedBox(width: context.width - 120, child: title),
-    content: content,
+    content: content != null ? SingleChildScrollView(child: content) : null,
     contentPadding: EdgeInsets.only(bottom: 20, left: 20, right: 20),
     actions: actions,
   ),
@@ -84,21 +84,22 @@ Future showGeneralSheet(
                     color: context.colorScheme.onSurface,
                   ),
                 ),
-                Padding(
-                  padding: EdgeInsets.only(
-                    left: 50,
-                    right: 50,
-                    top: 6.0,
-                    bottom: 10,
+                if (title != null)
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: 50,
+                      right: 50,
+                      top: 6.0,
+                      bottom: 10,
+                    ),
+                    child: Text(
+                      title,
+                      style: context.textTheme.titleSmall,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.clip,
+                    ),
                   ),
-                  child: Text(
-                    title!,
-                    style: context.textTheme.titleSmall,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.clip,
-                  ),
-                ),
                 Divider(height: 1),
                 Flexible(child: SingleChildScrollView(child: child)),
                 SizedBox(height: 30),

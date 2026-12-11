@@ -61,10 +61,11 @@ class _DownloadListState extends State<DownloadList> {
               padding: EdgeInsets.symmetric(vertical: 5.0),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate((context, index) {
-                  return Selector<DownloadState, EpisodeTask>(
+                  return Selector<DownloadState, EpisodeTask?>(
                     selector: (_, dState) =>
-                        dState.ongoingEpisodeTasks[ids[index]]!,
+                        dState.ongoingEpisodeTasks[ids[index]],
                     builder: (context, task, __) {
+                      if (task == null) return const SizedBox.shrink();
                       final episode = context.episodeState[task.episodeId];
                       return ListTile(
                         onTap: () => Navigator.push(
