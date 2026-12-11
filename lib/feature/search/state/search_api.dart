@@ -4,10 +4,11 @@ import 'dart:developer' as developer;
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 
-const String _appVersion = '0.10.3';
 import '../../episode/state/episode_brief.dart';
 import '../../podcast/model/podcast_brief.dart';
 import 'search_controller.dart';
+
+const String _appVersion = '0.10.3';
 
 typedef AddPodcasts = void Function(Iterable<PodcastBrief> feedUrls);
 typedef AddEpisodes = void Function(Iterable<EpisodeBrief> episodes);
