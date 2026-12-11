@@ -237,7 +237,6 @@ class AudioState extends ChangeNotifier {
   late Duration _sleepInterval = _settingState.sleepTimerInterval.get();
 
   /// Sleep timer schedule start timer.
-  Duration _lastEmittedPosition = Duration.zero;
   late Timer _scheduleTimer = Timer(Duration.zero, () {});
 
   /// Sleep timer timer.
@@ -268,10 +267,16 @@ class AudioState extends ChangeNotifier {
   AudioServiceConfig get _config => AudioServiceConfig(
     androidResumeOnClick: true,
     androidNotificationChannelName: 'Tsacdop Podcast',
+    androidNotificationChannelDescription: 'Podcast playback controls',
     androidNotificationIcon: 'drawable/ic_notification',
+    notificationColor: _settingState.accentColor.get(),
     androidNotificationOngoing: true,
     androidStopForegroundOnPause: false,
-    preloadArtwork: false,
+    preloadArtwork: true,
+    artDownscaleWidth: 320,
+    artDownscaleHeight: 320,
+    fastForwardInterval: _settingState.fastForwardSeconds.get(),
+    rewindInterval: _settingState.rewindSeconds.get(),
   );
 
   /// Getters
@@ -1669,6 +1674,7 @@ class CustomAudioHandler extends BaseAudioHandler
 
   /// Don't update time or start another inner seek while seek is ongoing.
   bool seekOngoing = false;
+  Duration _lastEmittedPosition = Duration.zero;
 
   /// Buffer seeks for 300 ms.
   /// This prevents rapid seeks causing lag
@@ -1716,12 +1722,31 @@ class CustomAudioHandler extends BaseAudioHandler
       event,
     ) {
       final layout = settings.notificationLayout.get();
-      var remapped = layout.mapIndexed((i, c) => layout[mapper[i]]).toList();
-
-      final last = remapped.lastIndexWhere((e) => e is! NoneControl);
-      remapped = remapped.sublist(0, last + 1);
+      var remapped = layout
+          .mapIndexed((i, c) => layout[mapper[i]])
+          .where((e) => e is! NoneControl)
+          .map<TsacdopMediaControl>(
+            (e) => e is PlayPauseControl
+                ? (_player.playing ? PauseControl() : PlayControl())
+                : e,
+          )
+          .toList();
+      final hasPlayPause = remapped.any(
+        (e) => e is PlayControl || e is PauseControl,
+      );
+      if (!hasPlayPause) {
+        final insertAt = remapped.length >= 2 ? 1 : remapped.length;
+        remapped.insert(
+          insertAt,
+          _player.playing ? PauseControl() : PlayControl(),
+        );
+      }
+      final compactIndices = <int>[
+        for (int i = 0; i < remapped.length && i < 3; i++) i,
+      ];
       playbackState.add(
         playbackState.value.copyWith(
+          androidCompactActionIndices: compactIndices,
           controls: remapped,
           systemActions: {
             MediaAction.seek,

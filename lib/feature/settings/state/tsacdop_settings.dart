@@ -208,10 +208,10 @@ abstract class TsacdopSettings<T extends SharedPreferencesWithCache> {
         backend,
         key: 'notificationLayout',
         defaultValue: [
-          StopControl(),
           RewindControl(),
           SkipToNextControl(),
           FastForwardControl(),
+          StopControl(),
         ],
         updateCallback: settingsChanged,
         serialize: (value) => value.map((e) => e.serial).toList(),

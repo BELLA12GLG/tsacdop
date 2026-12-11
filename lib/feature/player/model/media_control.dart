@@ -121,7 +121,7 @@ class RewindControl extends TsacdopMediaControl {
 class PlayPauseControl extends TsacdopMediaControl {
   PlayPauseControl()
     : super(
-        androidIcon: 'drawable/ic_stat_replay_10',
+        androidIcon: 'drawable/ic_stat_play_circle_filled',
         label: S.current.play + S.current.pause,
         action: MediaAction.playPause,
         serial: "playPause",
