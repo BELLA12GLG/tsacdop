@@ -603,11 +603,14 @@ class PodcastState extends ChangeNotifier {
     Queue<Future<int?>> futures = Queue();
     for (var id in ids) {
       if (!_podcastMap[id]!.noAutoSync) {
-        if (futures.length >= 8) total += await futures.removeFirst() ?? 0;
+        if (futures.length >= 4) total += await futures.removeFirst() ?? 0;
         futures.add(syncPodcast(id));
       }
     }
-    await Future.wait(futures);
+    final remaining = await Future.wait(futures);
+    for (final c in remaining) {
+      total += c ?? 0;
+    }
     final downloader = background ? DownloadState() : _downloadState;
     await downloader.ready;
     await downloader.autoDelete();

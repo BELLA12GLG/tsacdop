@@ -237,6 +237,7 @@ class AudioState extends ChangeNotifier {
   late Duration _sleepInterval = _settingState.sleepTimerInterval.get();
 
   /// Sleep timer schedule start timer.
+  Duration _lastEmittedPosition = Duration.zero;
   late Timer _scheduleTimer = Timer(Duration.zero, () {});
 
   /// Sleep timer timer.
@@ -1748,7 +1749,9 @@ class CustomAudioHandler extends BaseAudioHandler
         ),
       );
       // _player.durationStream is transmitted only on new audio load, so doesn't work when playing already loaded episodes
-      if (event.duration != null && mediaItem.value != null) {
+      if (event.duration != null &&
+          mediaItem.value != null &&
+          mediaItem.value!.duration != event.duration) {
         customEvent.add({'duration': event.duration});
         mediaItem.add(mediaItem.value!.copyWith(duration: event.duration));
       }
@@ -1764,7 +1767,8 @@ class CustomAudioHandler extends BaseAudioHandler
         });
     // Positions in positionStream are smoothed from playbackEventStream
     _positionSubscription = _player.positionStream.listen((event) {
-      if (!seekOngoing) {
+      if (!seekOngoing && (playing || event != _lastEmittedPosition)) {
+        _lastEmittedPosition = event;
         customEvent.add({'position': event, 'index': _player.currentIndex});
         // This is necessary as _player.postition and playbackEvent.updatePosition both seem inaccurate beyond animation unsmoothness
       }

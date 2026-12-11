@@ -203,7 +203,15 @@ class JointSearch extends Search implements RemoteSearchInterface {
   }
 
   SearchApi get searchApi => apiSearch.searchApi;
-  set searchApi(SearchApi api) => apiSearch.searchApi = api;
+  set searchApi(SearchApi api) {
+    if (apiSearch.searchApi == api) return;
+    final prevQuery = apiSearch.queryText.isNotEmpty ? apiSearch.queryText : queryText;
+    apiSearch.clear();
+    apiSearch.searchApi = api;
+    if (!_searchWeb && prevQuery.isNotEmpty) {
+      apiSearch.query(prevQuery);
+    }
+  }
 
   SearchEngine get searchEngine => webSearch.searchEngine;
   set searchEngine(SearchEngine engine) => webSearch.searchEngine = engine;

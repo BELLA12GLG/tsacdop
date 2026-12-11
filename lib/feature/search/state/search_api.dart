@@ -46,6 +46,13 @@ enum SearchApi {
   Widget get icon => bespokeIcon ?? Text(name.substring(0, 1));
 }
 
+final Dio _searchDio = Dio(
+  BaseOptions(
+    connectTimeout: Duration(seconds: 15),
+    receiveTimeout: Duration(seconds: 30),
+  ),
+);
+
 Future<void> _podcastIndexQuery(
   String query,
   AddPodcasts addPodcasts,
@@ -53,32 +60,35 @@ Future<void> _podcastIndexQuery(
 ) async {
   const path = "https://api.podcastindex.org/search";
   try {
-    final dio = Dio(
-      BaseOptions(
-        connectTimeout: Duration(seconds: 15),
-        receiveTimeout: Duration(seconds: 30),
-      ),
-    );
-    final response = await dio.get(
+    final response = await _searchDio.get<String>(
       path,
       queryParameters: {"term": query},
       options: Options(
-        responseType: ResponseType.json,
+        responseType: ResponseType.plain,
         headers: {"User-Agent": "Tsacdop-Fork/$_appVersion"},
       ),
     );
-    final List results = response.data['results'] ?? [];
+    final raw = response.data;
+    if (raw == null || raw.trim().isEmpty) {
+      addPodcasts(const []);
+      return;
+    }
+    final decoded = json.decode(raw);
+    final List results = (decoded is Map<String, dynamic>)
+        ? ((decoded['results'] as List?) ?? (decoded['feeds'] as List?) ?? const [])
+        : const [];
     final podcasts = results
-        .map(
-          (result) => switch (result['feedUrl']) {
-            String rssUrl when rssUrl.isNotEmpty => PodcastBrief.api(
-              title: (result['collectionName'] as String?) ?? '',
-              rssUrl: rssUrl,
-              imageUrl: (result['artworkUrl100'] as String?) ?? '',
-            ),
-            _ => null,
-          },
-        )
+        .take(25)
+        .map((result) {
+          if (result is! Map) return null;
+          final rssUrl = (result['feedUrl'] ?? result['url']) as String?;
+          if (rssUrl == null || rssUrl.isEmpty) return null;
+          return PodcastBrief.api(
+            title: (result['collectionName'] ?? result['title']) as String? ?? '',
+            rssUrl: rssUrl,
+            imageUrl: (result['artworkUrl100'] ?? result['image']) as String? ?? '',
+          );
+        })
         .nonNulls
         .toList();
     // for (var i = 0; i < podcasts.length; i++) {
@@ -97,17 +107,12 @@ Future<void> _itunesQuery(
 ) async {
   const path = "https://itunes.apple.com/search";
   try {
-    final dio = Dio(
-      BaseOptions(
-        connectTimeout: Duration(seconds: 15),
-        receiveTimeout: Duration(seconds: 30),
-      ),
-    );
-    final response = await dio.get<String>(
+    final response = await _searchDio.get<String>(
       path,
       queryParameters: {
         "term": query,
         "media": "podcast",
+        "limit": 25,
       },
       options: Options(
         responseType: ResponseType.plain,
@@ -116,14 +121,15 @@ Future<void> _itunesQuery(
     );
     // Itunes adds 3 newlines before the json to confuse Dio.
     final responseJson = json.decode(response.data!);
-    final List results = responseJson['results'];
+    final List results = responseJson['results'] ?? const [];
     final podcasts = results
+        .take(25)
         .map(
           (result) => switch (result['feedUrl']) {
-            String rssUrl => PodcastBrief.api(
-              title: result['collectionName'] as String,
+            String rssUrl when rssUrl.isNotEmpty => PodcastBrief.api(
+              title: (result['collectionName'] as String?) ?? '',
               rssUrl: rssUrl,
-              imageUrl: result['artworkUrl100'] as String,
+              imageUrl: (result['artworkUrl100'] as String?) ?? '',
             ),
             _ => null,
           },

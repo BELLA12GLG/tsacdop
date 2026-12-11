@@ -1526,7 +1526,7 @@ class _ControlPanelState extends State<ControlPanel>
                                         CrossAxisAlignment.start,
                                     blankSpace: 30.0,
                                     velocity: 50.0,
-                                    pauseAfterRound: Duration.zero,
+                                    pauseAfterRound: const Duration(seconds: 2),
                                     startPadding: 0,
                                     accelerationDuration: Duration(
                                       milliseconds: 100,
