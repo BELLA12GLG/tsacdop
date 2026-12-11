@@ -1,24 +1,19 @@
 package dev.lojcs.tsacdop
 
-import androidx.annotation.NonNull;
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.plugins.GeneratedPluginRegistrant
 import io.flutter.plugin.common.MethodChannel
-import io.flutter.plugin.common.MethodChannel.MethodCallHandler
-import io.flutter.plugin.common.MethodChannel.Result
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.embedding.engine.dart.DartExecutor.DartCallback
+import io.flutter.plugins.GeneratedPluginRegistrant
 
-
-class MainActivity: FlutterActivity() {
-    override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
-        GeneratedPluginRegistrant.registerWith(flutterEngine);
-        MethodChannel(flutterEngine.dartExecutor, "android_app_retain").apply {
-            setMethodCallHandler { method, result ->
-                if (method.method == "sendToBackground") {
-                    moveTaskToBack(true)
-                }
+class MainActivity : FlutterActivity() {
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        GeneratedPluginRegistrant.registerWith(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "android_app_retain").setMethodCallHandler { method, result ->
+            if (method.method == "sendToBackground") {
+                moveTaskToBack(true)
+                result.success(null)
+            } else {
+                result.notImplemented()
             }
         }
     }

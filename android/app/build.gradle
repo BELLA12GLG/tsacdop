@@ -47,9 +47,10 @@ android {
         main.java.srcDirs += 'src/main/kotlin'
     }
 
-    lintOptions {
+    lint {
         disable 'InvalidPackage'
-        checkReleaseBuilds false
+        checkReleaseBuilds true
+        abortOnError false
     }
 
     defaultConfig {
