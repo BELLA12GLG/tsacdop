@@ -252,7 +252,6 @@ class AudioState extends ChangeNotifier {
   int _savedPosition = 0;
 
   bool _appInBackground = false;
-  Set<int> get activeEpisodeIds => _playlist.episodeIds.toSet();
   void setAppInBackground(bool inBackground) {
     if (_appInBackground == inBackground) return;
     _appInBackground = inBackground;
@@ -2001,7 +2000,6 @@ class CustomAudioHandler extends BaseAudioHandler
     int index, {
     EpisodeCollision ifExists = EpisodeCollision.ignore,
   }) async {
-    List<AudioSource> sources = [for (var item in items) _itemToSource(item)];
     if (_playerReady) {
       switch (ifExists) {
         case EpisodeCollision.keepExisting:
@@ -2025,6 +2023,7 @@ class CustomAudioHandler extends BaseAudioHandler
         case EpisodeCollision.ignore:
           break;
       }
+      final sources = [for (var item in items) _itemToSource(item)];
       if (index >= queue.value.length) {
         queue.value.addAll(items);
         await _playlist.addAll(sources);
@@ -2065,7 +2064,9 @@ class CustomAudioHandler extends BaseAudioHandler
   /// Position and or index combined seek.
   /// Use this instead of calling [AudioPlayer.seek] or [_innerCombinedSeek] directly.
   Future<void> combinedSeek({Duration? position, int? index}) async {
-    if (!playing || (position != _position) || (index != _player.currentIndex)) {
+    if (!playing ||
+        (position != _position) ||
+        (index != _player.currentIndex)) {
       seekTarget = SeekTarget(position: position, index: index);
       seekInputBuffer = true;
       if (!seekOngoing) {
@@ -2094,10 +2095,9 @@ class CustomAudioHandler extends BaseAudioHandler
       index = seekTarget.index;
       seekTarget = SeekTarget();
       if (position != null) _position = position;
-      await _player.seek(position, index: index).timeout(
-        const Duration(seconds: 6),
-        onTimeout: () {},
-      );
+      await _player
+          .seek(position, index: index)
+          .timeout(const Duration(seconds: 6), onTimeout: () {});
     }
     // Retry failed seek at most twice when player is ready.
     if (position != null && _player.processingState == ProcessingState.ready) {
@@ -2109,10 +2109,9 @@ class CustomAudioHandler extends BaseAudioHandler
           break;
         }
         errorMargin = errorMargin * 2;
-        await _player.seek(position, index: index).timeout(
-          const Duration(seconds: 4),
-          onTimeout: () {},
-        );
+        await _player
+            .seek(position, index: index)
+            .timeout(const Duration(seconds: 4), onTimeout: () {});
       }
     }
   }
@@ -2151,9 +2150,7 @@ class CustomAudioHandler extends BaseAudioHandler
     if (actually) {
       final epId = mediaItem.value?.extras?['episodeId'];
       if (epId != null) {
-        customEvent.add({
-          'skipped': (epId, _position, _player.duration),
-        });
+        customEvent.add({'skipped': (epId, _position, _player.duration)});
       }
       final curIdx = _player.currentIndex ?? 0;
       if (queue.value.length - curIdx <= 1) {
@@ -2223,10 +2220,9 @@ class CustomAudioHandler extends BaseAudioHandler
       shuffleOrder: DefaultShuffleOrder(),
       children: sources,
     );
-    await _player.setAudioSource(_playlist, preload: false).timeout(
-      const Duration(seconds: 10),
-      onTimeout: () => null,
-    );
+    await _player
+        .setAudioSource(_playlist, preload: false)
+        .timeout(const Duration(seconds: 10), onTimeout: () => null);
   }
 
   static AudioSource _itemToSource(MediaItem item) {

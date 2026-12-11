@@ -583,7 +583,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "batchDownload": MessageLookupByLibrary.simpleMessage("批量下载"),
     "batchPause": MessageLookupByLibrary.simpleMessage("批量暂停"),
     "batchResume": MessageLookupByLibrary.simpleMessage("批量继续"),
-    "deselectAll": MessageLookupByLibrary.simpleMessage("取消全选"),
     "downloadDirectoryEpisodes": m_dlDirEp,
     "downloadTabAvailable": MessageLookupByLibrary.simpleMessage("未下载单集"),
     "downloadTabDownloaded": MessageLookupByLibrary.simpleMessage("已下载与任务"),

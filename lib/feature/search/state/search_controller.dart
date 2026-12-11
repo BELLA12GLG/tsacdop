@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+import 'dart:developer' as developer;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -28,7 +29,7 @@ abstract class Search extends ChangeNotifier {
   Future<void> query(String query) async {
     if (queryText != query && query != "") {
       queryText = query;
-      newQuery(query);
+      await newQuery(query);
     }
   }
 
@@ -70,6 +71,7 @@ abstract class RemoteSearch extends Search implements RemoteSearchInterface {
   @override
   final List<String> podcastIds = [];
   final List<String> podcastUrls = [];
+  final Set<(int, String)> _pendingFeeds = {};
   @override
   final List<int> episodeIds = [];
 
@@ -106,28 +108,55 @@ abstract class RemoteSearch extends Search implements RemoteSearchInterface {
 
   /// Helper to add feed to the podcasts list. Returns success.
   Future<bool> addFeed(String feedUrl) async {
-    bool ret = false;
-    if (!podcastUrls.contains(feedUrl)) {
-      final generation = searchGeneration;
+    final generation = searchGeneration;
+    final pendingKey = (generation, feedUrl);
+    if (podcastUrls.contains(feedUrl) || !_pendingFeeds.add(pendingKey)) {
+      maxPodcastCount--;
+      notifyListeners();
+      return false;
+    }
+    try {
       final result = await pState.addPodcastByUrl(feedUrl);
-      if (generation == searchGeneration) {
+      if (generation != searchGeneration) {
         if (result != null) {
-          final (podcastId, episodeIds) = result;
-          podcastIds.add(podcastId);
-          podcastUrls.add(feedUrl);
-          podcastEpisodes[podcastId] = episodeIds;
-          ret = true;
-        } else {
-          maxPodcastCount--;
+          pState.removeRemotePodcast(result.$1);
+          eState.removeRemoteEpisodes(result.$2);
         }
+        return false;
+      }
+      if (result == null) {
+        maxPodcastCount--;
+        notifyListeners();
+        return false;
+      }
+      final (podcastId, episodeIds) = result;
+      podcastIds.add(podcastId);
+      podcastUrls.add(feedUrl);
+      podcastEpisodes[podcastId] = episodeIds;
+      notifyListeners();
+      return true;
+    } catch (error, stackTrace) {
+      developer.log(
+        'Failed to load search feed',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      if (generation == searchGeneration) {
+        maxPodcastCount--;
         notifyListeners();
       }
+      return false;
+    } finally {
+      _pendingFeeds.remove(pendingKey);
     }
-    return ret;
   }
 
   /// Helper to try to add a single feed to the podcasts list. Returns success
   Future<bool> tryAddFeed(String feedUrl) {
+    if (podcastUrls.contains(feedUrl) ||
+        _pendingFeeds.contains((searchGeneration, feedUrl))) {
+      return Future.value(false);
+    }
     maxPodcastCount++;
     return addFeed(feedUrl);
   }
@@ -136,8 +165,14 @@ abstract class RemoteSearch extends Search implements RemoteSearchInterface {
   Future<void> addFeeds(Iterable<String> feedUrls) async {
     final generation = searchGeneration;
     Queue<Future<void>> futures = Queue();
-    maxPodcastCount = podcastIds.length + feedUrls.length;
-    for (var feedUrl in feedUrls) {
+    final urls = feedUrls.toSet().where(
+      (url) =>
+          !podcastUrls.contains(url) &&
+          !_pendingFeeds.contains((generation, url)),
+    );
+    final uniqueUrls = urls.toList();
+    maxPodcastCount += uniqueUrls.length;
+    for (var feedUrl in uniqueUrls) {
       if (futures.length >= 4) await futures.removeFirst();
       if (generation != searchGeneration) return;
       futures.add(addFeed(feedUrl)); // Don't await
@@ -151,9 +186,10 @@ abstract class RemoteSearch extends Search implements RemoteSearchInterface {
 
   @override
   void removePodcast(String podcastId) {
+    final index = podcastIds.indexOf(podcastId);
+    if (index == -1) return;
     pState.removeRemotePodcast(podcastId);
     eState.removeRemoteEpisodes(getPodcastEpisodes(podcastId)!);
-    final index = podcastIds.indexOf(podcastId);
     podcastIds.removeAt(index);
     podcastUrls.removeAt(index);
     podcastEpisodes.remove(podcastId);
@@ -163,12 +199,13 @@ abstract class RemoteSearch extends Search implements RemoteSearchInterface {
 
   @override
   Future<void> subscribe(String podcastId) async {
-    final index = podcastIds.indexOf(podcastId);
+    final generation = searchGeneration;
     final result = await pState.subscribeRemotePodcast(
       podcastId,
       podcastEpisodes[podcastId]!,
     );
-    if (result != null) {
+    final index = podcastIds.indexOf(podcastId);
+    if (result != null && generation == searchGeneration && index != -1) {
       podcastEpisodes.remove(podcastId);
       podcastIds[index] = result.$1;
       podcastEpisodes[result.$1] = result.$2;
@@ -205,7 +242,9 @@ class JointSearch extends Search implements RemoteSearchInterface {
   SearchApi get searchApi => apiSearch.searchApi;
   set searchApi(SearchApi api) {
     if (apiSearch.searchApi == api) return;
-    final prevQuery = apiSearch.queryText.isNotEmpty ? apiSearch.queryText : queryText;
+    final prevQuery = apiSearch.queryText.isNotEmpty
+        ? apiSearch.queryText
+        : queryText;
     apiSearch.clear();
     apiSearch.searchApi = api;
     if (!_searchWeb && prevQuery.isNotEmpty) {

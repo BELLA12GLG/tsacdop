@@ -1,0 +1,35 @@
+name: Analyze and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch the Flutter version tag
+        run: |
+          FLUTTER_VERSION=$(awk '/^  flutter: [0-9]/{print $2; exit}' pubspec.yaml)
+          test -n "$FLUTTER_VERSION"
+          git -C .flutter fetch --depth=1 origin tag "$FLUTTER_VERSION"
+      - name: Install SQLite for database tests
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - name: Resolve dependencies
+        run: .flutter/bin/flutter pub get
+      - name: Analyze
+        run: .flutter/bin/flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Test
+        run: .flutter/bin/flutter test
+      - name: Build Android debug APK
+        run: .flutter/bin/flutter build apk --debug --no-pub

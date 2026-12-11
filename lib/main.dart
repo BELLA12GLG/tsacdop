@@ -91,13 +91,11 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     _unregisterMemoryHooks = MemoryScheduler.register(
       onTrim: () {
         if (!mounted) return;
-        final audio = context.read<AudioState>();
-        audio.setAppInBackground(true);
-        context.read<EpisodeState>().trimCache(
-          keepIds: audio.activeEpisodeIds,
-          maxKeep: 0,
+        // Episode and podcast maps also back open pages and search results;
+        // discarding their entries would leave those pages with invalid IDs.
+        context.read<AudioState>().setAppInBackground(
+          MemoryScheduler.inBackground,
         );
-        context.read<PodcastState>().trimRemoteCache();
       },
       onForeground: () {
         if (!mounted) return;

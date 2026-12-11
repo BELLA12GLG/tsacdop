@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
 import 'search_controller.dart';
 
 /// Abstract class for web search
@@ -17,7 +18,8 @@ abstract class WebSearch extends RemoteSearch {
         onUrlChange: (change) async {
           if (change.url != null && change.url!.isNotEmpty) {
             final uri = Uri.tryParse(change.url!);
-            if (uri != null && (uri.isScheme('http') || uri.isScheme('https'))) {
+            if (uri != null &&
+                (uri.isScheme('http') || uri.isScheme('https'))) {
               await tryAddFeed(change.url!);
             }
           }
@@ -60,21 +62,21 @@ abstract class WebSearch extends RemoteSearch {
   /// Elements to query and remove in javascript.
   List<String> get removedElements;
 
-  String sanitizeQuery(String query) => query.replaceAll(" ", "+");
+  String sanitizeQuery(String query) => Uri.encodeQueryComponent(query);
 
   Uri queryToUri(String query) {
-    if (!query.contains("rss")) query = "$query+rss+feed";
+    if (!query.toLowerCase().contains("rss")) query = "$query rss feed";
     return Uri.parse(baseSearchUrl + sanitizeQuery(query));
   }
 
   @override
   Future<void> newQuery(String query) async {
-    try {
-      _webViewController.loadRequest(Uri.parse(query));
-    } catch (e) {
-      if (e is! FormatException && e is! ArgumentError) rethrow;
-      _webViewController.loadRequest(queryToUri(query));
-    }
+    final parsed = Uri.tryParse(query);
+    final isWebUrl =
+        parsed != null &&
+        (parsed.isScheme('http') || parsed.isScheme('https')) &&
+        parsed.host.isNotEmpty;
+    await _webViewController.loadRequest(isWebUrl ? parsed : queryToUri(query));
   }
 
   @override

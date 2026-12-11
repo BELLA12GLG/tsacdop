@@ -72,25 +72,6 @@ class EpisodeState extends ChangeNotifier {
 
   EpisodeState();
 
-  void trimRemoteCache() {
-    _remoteEpisodeMap.clear();
-  }
-
-  /// Trims cached episodes to minimize RAM, preserving [keepIds].
-  void trimCache({Set<int> keepIds = const {}, int maxKeep = 60}) {
-    _remoteEpisodeMap.clear();
-    if (_episodeMap.length <= maxKeep) return;
-    final keysToRemove = _episodeMap.keys
-        .where((id) => !keepIds.contains(id))
-        .toList();
-    final removeCount = maxKeep <= 0
-        ? keysToRemove.length
-        : (keysToRemove.length - maxKeep).clamp(0, keysToRemove.length);
-    for (int i = 0; i < removeCount; i++) {
-      _episodeMap.remove(keysToRemove[i]);
-    }
-  }
-
   /// Ensures the episodes with the given ids are cached.
   /// Returns the ids not found in database.
   Future<List<int>> cacheEpisodes(List<int> episodeIds) async {
@@ -101,7 +82,7 @@ class EpisodeState extends ChangeNotifier {
       }
     }
     if (missingIds.isNotEmpty) {
-      List<int> foundIds = await getEpisodes(episodeIds: missingIds);
+      final foundIds = (await getEpisodes(episodeIds: missingIds)).toSet();
       return missingIds.where((id) => !foundIds.contains(id)).toList();
     } else {
       return [];
@@ -161,6 +142,7 @@ class EpisodeState extends ChangeNotifier {
       filterDuplicateVersions: filterDuplicateVersions,
       filterAutoDownload: filterAutoDownload,
       customFilters: customFilters,
+      customArguments: customArguements,
     );
     for (var episode in episodes) {
       _episodeMap[episode.id] = episode;
@@ -216,19 +198,28 @@ class EpisodeState extends ChangeNotifier {
     List<int> ids, {
     bool deleteFromDatabase = true,
   }) async {
+    if (ids.isEmpty) return;
+    final uniqueIds = ids.toSet();
     final dState = background ? DownloadState() : _downloadState;
     await dState.ready;
     final downloaded = await getEpisodes(
-      episodeIds: ids,
+      episodeIds: uniqueIds.toList(),
       filterDownloaded: true,
     );
-    for (var id in downloaded) {
-      await dState.removeDownload(id);
+    final downloadedIds = downloaded.toSet();
+    for (final id in uniqueIds) {
+      if (downloadedIds.contains(id) ||
+          dState.ongoingEpisodeTasks.containsKey(id)) {
+        await dState.removeDownload(id);
+      }
     }
-    for (var id in ids) {
-      if (_episodeMap.remove(id) != null) deletedIds.add(id);
+    for (final id in uniqueIds) {
+      _episodeMap.remove(id);
+      deletedIds.add(id);
     }
-    if (deleteFromDatabase) await _dbHelper.deleteLocalEpisodes(ids);
+    if (deleteFromDatabase) {
+      await _dbHelper.deleteLocalEpisodes(uniqueIds.toList());
+    }
   }
 
   List<int> addRemoteEpisodes(Iterable<EpisodeBrief> episodes) {
@@ -242,7 +233,9 @@ class EpisodeState extends ChangeNotifier {
   }
 
   void removeRemoteEpisodes(List<int> episodeIds) {
-    _remoteEpisodeMap.removeWhere((id, _) => episodeIds.contains(id));
+    for (final id in episodeIds) {
+      _remoteEpisodeMap.remove(id);
+    }
   }
 
   /// Sets the episodes as liked
@@ -338,10 +331,10 @@ class EpisodeState extends ChangeNotifier {
               e.$1,
               combinator.combine(
                 e.$2,
-                duration >=
-                    DateTime.fromMillisecondsSinceEpoch(e.$1.pubDate)
-                        .toLocal()
-                        .difference(DateTime.now()),
+                DateTime.now().difference(
+                      DateTime.fromMillisecondsSinceEpoch(e.$1.pubDate),
+                    ) >=
+                    duration,
               ),
             ),
           )
@@ -364,7 +357,6 @@ class EpisodeState extends ChangeNotifier {
       ids.every((id) => _episodeMap.keys.contains(id)),
       "setPlayed called with unknown id",
     );
-    checkUnsetNew(ids, syncing: false);
     changedIds.clear();
     for (var id in ids) {
       final history = PlayHistory(
@@ -381,6 +373,7 @@ class EpisodeState extends ChangeNotifier {
       globalChange = !globalChange;
       notifyListeners();
     }
+    await checkUnsetNew(ids, syncing: false);
   }
 
   /// Sets the episodes as not played

@@ -5,7 +5,6 @@ import 'dart:io';
 
 import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:html/parser.dart' show parse;
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
@@ -114,7 +113,7 @@ class DBHelper {
     var path = join(documentsDirectory, databaseName);
     var theDb = await openDatabase(
       path,
-      version: 10,
+      version: 11,
       onConfigure: _onConfigure,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
@@ -122,11 +121,11 @@ class DBHelper {
     return theDb;
   }
 
-  void _onConfigure(Database db) async {
+  Future<void> _onConfigure(Database db) async {
     // await db.setJournalMode('WAL');
   }
 
-  void _onCreate(Database db, int version) async {
+  Future<void> _onCreate(Database db, int version) async {
     await Logger.instance.log("Creating database.");
     await db.execute(
       """CREATE TABLE PodcastLocal(id TEXT PRIMARY KEY, title TEXT, 
@@ -198,6 +197,7 @@ class DBHelper {
     await db.execute(
       "CREATE INDEX podcast_display ON Episodes (display_version_id = id, feed_id, milliseconds ASC);",
     );
+    await _createHistoryIndex(db);
 
     await db.rawInsert("INSERT INTO Groups(id, name, color) VALUES(?, ?, ?)", [
       homeGroupId,
@@ -216,7 +216,7 @@ class DBHelper {
     );
   }
 
-  void _onUpgrade(Database db, int oldVersion, int newVersion) async {
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
     await Logger.instance.log("Updating database: $oldVersion => $newVersion");
     if (oldVersion == 7) await _v7Fix(db);
     for (int i = oldVersion; i < newVersion; i++) {
@@ -235,7 +235,15 @@ class DBHelper {
     _v8Update,
     _v9Update,
     _v10Update,
+    _v11Update,
   ];
+
+  Future<void> _createHistoryIndex(DatabaseExecutor db) => db.execute(
+    'CREATE INDEX IF NOT EXISTS play_history_enclosure_url '
+    'ON PlayHistory (enclosure_url)',
+  );
+
+  Future<void> _v11Update(Database db) => _createHistoryIndex(db);
 
   Future<void> _v2Update(Database db) async {
     await db.execute(
@@ -437,19 +445,21 @@ class DBHelper {
       for (var playlist in playlists) {
         if (playlist.containsKey('episodeList')) {
           final urlList = List<String>.from(playlist['episodeList']);
-          final result = await db.rawQuery(
-            """SELECT id, enclosure_url FROM Episodes WHERE enclosure_url IN 
-          (${(", ?" * urlList.length).substring(2)})""",
-            urlList,
-          );
-          List<(int, String)> idList = result
-              .map((e) => (e['id'] as int, e['enclosure_url'] as String))
-              .toList();
-          List<int> sortedList = List<int>.filled(idList.length, -1);
-          for (var (id, url) in idList) {
-            sortedList[urlList.indexOf(url)] = id;
+          final idsByUrl = <String, int>{};
+          if (urlList.isNotEmpty) {
+            final result = await db.rawQuery(
+              """SELECT id, enclosure_url FROM Episodes WHERE enclosure_url IN
+            (${(", ?" * urlList.length).substring(2)})""",
+              urlList,
+            );
+            for (final row in result) {
+              idsByUrl[row['enclosure_url'] as String] = row['id'] as int;
+            }
           }
-          playlist['episodeIdList'] = sortedList;
+          playlist['episodeIdList'] = [
+            for (final url in urlList)
+              if (idsByUrl[url] case final int id) id,
+          ];
         }
         result.add(Playlist.fromJson(playlist));
       }
@@ -779,6 +789,7 @@ class DBHelper {
     int? skipSecondsEnd,
     Color? primaryColor,
   }) async {
+    if (ids.isEmpty) return;
     bool go = false;
     var dbClient = await database;
     List<String> update = ["UPDATE PodcastLocal SET"];
@@ -806,7 +817,7 @@ class DBHelper {
     if (skipSecondsEnd != null) {
       go = true;
       changes.add(" skip_seconds_end = ?");
-      arguments.add(skipSecondsStart);
+      arguments.add(skipSecondsEnd);
     }
     if (primaryColor != null) {
       go = true;
@@ -900,26 +911,43 @@ class DBHelper {
 
   Future<void> addGroup(PodcastGroup podcastGroup) async {
     var dbClient = await database;
-    await dbClient.rawInsert(
-      "INSERT OR REPLACE INTO Groups(id, name, color) VALUES(?, ?, ?)",
-      [podcastGroup.id, podcastGroup.name, podcastGroup.color.toargbString()],
-    );
-    for (var podcastId in podcastGroup.podcastIds) {
-      await dbClient.rawInsert(
-        "INSERT OR REPLACE INTO Podcast_Group(podcast_id, group_id) VALUES(?, ?)",
-        [podcastGroup.id, podcastId],
+    await dbClient.transaction((txn) async {
+      await txn.rawUpdate(
+        'UPDATE Groups SET name = ?, color = ? WHERE id = ?',
+        [podcastGroup.name, podcastGroup.color.toargbString(), podcastGroup.id],
       );
-    }
+      await txn.rawInsert(
+        "INSERT OR IGNORE INTO Groups(id, name, color) VALUES(?, ?, ?)",
+        [podcastGroup.id, podcastGroup.name, podcastGroup.color.toargbString()],
+      );
+      await txn.rawDelete('DELETE FROM Podcast_Group WHERE group_id = ?', [
+        podcastGroup.id,
+      ]);
+      final batch = txn.batch();
+      for (var podcastId in podcastGroup.podcastIds) {
+        batch.rawInsert(
+          "INSERT OR IGNORE INTO Podcast_Group(podcast_id, group_id) VALUES(?, ?)",
+          [podcastId, podcastGroup.id],
+        );
+      }
+      await batch.commit(noResult: true);
+    });
   }
 
   Future<void> removeGroup(String groupId) async {
+    if (groupId == homeGroupId) return;
     var dbClient = await database;
-    await dbClient.rawDelete("DELETE FROM PodcastLocal WHERE id = ?", [
-      groupId,
-    ]);
-    await dbClient.rawDelete("DELETE FROM Podcast_Group WHERE group_id = ?", [
-      groupId,
-    ]);
+    await dbClient.transaction((txn) async {
+      await txn.rawInsert(
+        '''INSERT OR IGNORE INTO Podcast_Group(podcast_id, group_id)
+           SELECT podcast_id, ? FROM Podcast_Group WHERE group_id = ?''',
+        [homeGroupId, groupId],
+      );
+      await txn.rawDelete("DELETE FROM Podcast_Group WHERE group_id = ?", [
+        groupId,
+      ]);
+      await txn.rawDelete("DELETE FROM Groups WHERE id = ?", [groupId]);
+    });
   }
 
   Future<void> addPodcastToGroup({
@@ -1328,17 +1356,41 @@ class DBHelper {
     });
   }
 
-  Future<void> saveSyncedPodcastEpisodes(
+  /// Saves feed metadata and new episodes together, so the RSS hash is only
+  /// advanced after all episode changes have committed.
+  Future<void> saveSyncedPodcast(
+    PodcastBrief podcast,
     List<EpisodeBrief> episodes,
     TsacdopSettings settings,
   ) async {
     var dbClient = await database;
     await dbClient.transaction<void>((txn) async {
-      await _savePodcastEpisodes(
-        txn,
-        episodes,
-        update: true,
-        settings: settings,
+      if (episodes.isNotEmpty) {
+        await _savePodcastEpisodes(
+          txn,
+          episodes,
+          update: true,
+          settings: settings,
+        );
+      }
+      await txn.rawUpdate(
+        '''UPDATE PodcastLocal SET title = ?, imageUrl = ?, rssUrl = ?,
+           primaryColor = ?, author = ?, description = ?, provider = ?,
+           link = ?, funding = ?, update_count = ?, rss_hash = ? WHERE id = ?''',
+        [
+          podcast.title,
+          podcast.imageUrl,
+          podcast.rssUrl,
+          podcast.primaryColor.toargbString(),
+          podcast.author,
+          podcast.description,
+          podcast.provider,
+          podcast.webpage,
+          jsonEncode(podcast.funding),
+          podcast.syncEpisodeCount,
+          podcast.rssHash,
+          podcast.id,
+        ],
       );
     });
   }
@@ -1482,7 +1534,7 @@ class DBHelper {
     if (excludedLikeEpisodeTitles != null &&
         excludedLikeEpisodeTitles.isNotEmpty) {
       filters.add(
-        " (${(" OR E.title LIKE ?" * excludedLikeEpisodeTitles.length).substring(4)})",
+        " (${(" AND E.title NOT LIKE ?" * excludedLikeEpisodeTitles.length).substring(5)})",
       );
       arguments.addAll(excludedLikeEpisodeTitles.map((e) => "%$e%"));
     }
@@ -1822,50 +1874,60 @@ class DBHelper {
   /// Inserts a new playlist.
   Future<void> addPlaylist(Playlist playlist) async {
     var dbClient = await database;
-    await dbClient.rawInsert(
-      "INSERT OR REPLACE INTO Playlists(id, name, is_local, is_queue) VALUES(?, ?, ?, ?)",
-      [
-        playlist.id,
-        playlist.name,
-        playlist.isLocal ? 1 : 0,
-        playlist.isQueue ? 1 : 0,
-      ],
-    );
-    for (var (i, episodeId) in playlist.episodeIds.indexed) {
-      await dbClient.rawInsert(
-        "INSERT OR REPLACE INTO Playlist_Episode(playlist_id, episode_id, idx) VALUES(?, ?, ?)",
-        [playlist.id, episodeId, i],
+    await dbClient.transaction((txn) async {
+      await txn.rawInsert(
+        "INSERT OR REPLACE INTO Playlists(id, name, is_local, is_queue) VALUES(?, ?, ?, ?)",
+        [
+          playlist.id,
+          playlist.name,
+          playlist.isLocal ? 1 : 0,
+          playlist.isQueue ? 1 : 0,
+        ],
       );
-    }
+      await _insertPlaylistEpisodes(txn, playlist);
+    });
   }
 
   /// Updates a playlist.
   Future<void> updatePlaylist(Playlist playlist) async {
     var dbClient = await database;
-    await dbClient.rawUpdate(
-      "UPDATE Playlists SET name = ?, is_queue = ? WHERE id = ?",
-      [playlist.name, playlist.isQueue ? 1 : 0, playlist.id],
-    );
-    await dbClient.rawDelete(
-      "DELETE FROM Playlist_Episode WHERE playlist_id = ?",
-      [playlist.id],
-    );
+    await dbClient.transaction((txn) async {
+      await txn.rawUpdate(
+        "UPDATE Playlists SET name = ?, is_queue = ? WHERE id = ?",
+        [playlist.name, playlist.isQueue ? 1 : 0, playlist.id],
+      );
+      await txn.rawDelete(
+        "DELETE FROM Playlist_Episode WHERE playlist_id = ?",
+        [playlist.id],
+      );
+      await _insertPlaylistEpisodes(txn, playlist);
+    });
+  }
+
+  Future<void> _insertPlaylistEpisodes(
+    Transaction txn,
+    Playlist playlist,
+  ) async {
+    final batch = txn.batch();
     for (var (i, episodeId) in playlist.episodeIds.indexed) {
-      await dbClient.rawInsert(
-        "INSERT INTO Playlist_Episode(playlist_id, episode_id, idx) VALUES(?, ?, ?)",
+      batch.rawInsert(
+        "INSERT OR REPLACE INTO Playlist_Episode(playlist_id, episode_id, idx) VALUES(?, ?, ?)",
         [playlist.id, episodeId, i],
       );
     }
+    await batch.commit(noResult: true);
   }
 
   /// Deletes the playlist with given id.
   Future<void> deletePlaylist(String id) async {
     var dbClient = await database;
-    await dbClient.rawDelete("DELETE FROM Playlists WHERE id = ?", [id]);
-    await dbClient.rawDelete(
-      "DELETE FROM Playlist_Episode WHERE playlist_id = ?",
-      [id],
-    );
+    await dbClient.transaction((txn) async {
+      await txn.rawDelete("DELETE FROM Playlists WHERE id = ?", [id]);
+      await txn.rawDelete(
+        "DELETE FROM Playlist_Episode WHERE playlist_id = ?",
+        [id],
+      );
+    });
   }
 
   /// Deletes the episodes (for debugging purposes).

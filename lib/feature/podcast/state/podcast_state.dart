@@ -81,6 +81,10 @@ class PodcastState extends ChangeNotifier {
   late SettingState _settingState;
   late EpisodeState _episodeState;
   late DownloadState _downloadState;
+  DownloadState? _backgroundDownloadState;
+  DownloadState get _downloader => background
+      ? (_backgroundDownloadState ??= DownloadState())
+      : _downloadState;
   bool _background = true;
   set context(BuildContext context) {
     _settingState = context.settingState;
@@ -96,7 +100,6 @@ class PodcastState extends ChangeNotifier {
 
   /// podcast id : PodcastBrief
   final Map<String, PodcastBrief> _remotePodcastMap = {};
-  void trimRemoteCache() => _remotePodcastMap.clear();
 
   /// Set of deleted podcast ids.
   final Set<String> deletedIds = {};
@@ -190,7 +193,7 @@ class PodcastState extends ChangeNotifier {
     groupsChange = !groupsChange;
 
     final podcastEpisodeIds = await eState.getEpisodes(podcastIds: [podcastId]);
-    eState.deleteEpisodes(podcastEpisodeIds, deleteFromDatabase: false);
+    await eState.deleteEpisodes(podcastEpisodeIds, deleteFromDatabase: false);
 
     final podcast = _podcastMap[podcastId]!;
     // final dir = await getApplicationDocumentsDirectory();
@@ -210,13 +213,13 @@ class PodcastState extends ChangeNotifier {
   ) async {
     PodcastBrief? podcast;
     List<EpisodeBrief> episodes = [];
+    final dio = Dio(
+      BaseOptions(
+        connectTimeout: Duration(seconds: 20),
+        receiveTimeout: Duration(seconds: 60),
+      ),
+    );
     try {
-      final dio = Dio(
-        BaseOptions(
-          connectTimeout: Duration(seconds: 20),
-          receiveTimeout: Duration(seconds: 60),
-        ),
-      );
       final response = await dio.get<List<int>>(
         feedUrl,
         options: Options(responseType: ResponseType.bytes),
@@ -247,6 +250,8 @@ class PodcastState extends ChangeNotifier {
       }
     } catch (e) {
       developer.log(e.toString());
+    } finally {
+      dio.close();
     }
     return (podcast, episodes);
   }
@@ -393,17 +398,31 @@ class PodcastState extends ChangeNotifier {
   Future<String?> subscribePodcastByUrl(String feedUrl) async {
     final settings = background ? BackgroundSettingState() : _settingState;
     await settings.ready;
-    if (checkPodcast(feedUrl) == null) {
-      var (podcast, episodes) = await Isolater(_fetchFeed).run(feedUrl);
-      // Sometimes podcasts have multiple rss feeds.
-      if (podcast != null && checkPodcast(podcast.rssUrl) == null) {
+    final existingId = checkPodcast(feedUrl);
+    if (existingId != null) return existingId;
+    final (fetchedPodcast, fetchedEpisodes) = await Isolater(_fetchFeed)
+        .run(feedUrl);
+    if (fetchedPodcast == null) return null;
+    // Different OPML URLs can redirect to the same feed. Serialize the save
+    // against its final URL and check the database again after acquiring it.
+    return TaskScheduler.synchronized(
+      'subscribe:${fetchedPodcast.rssUrl}',
+      () async {
+        final existingId =
+            checkPodcast(fetchedPodcast.rssUrl) ??
+            await _dbHelper.checkPodcast(fetchedPodcast.rssUrl);
+        if (existingId != null) {
+          if (!podcastExists(existingId)) await _cachePodcast(existingId);
+          return existingId;
+        }
+        PodcastBrief podcast;
         try {
-          podcast = await podcast.withColorFromImage();
+          podcast = await fetchedPodcast.withColorFromImage();
         } catch (e) {
           return null;
         }
-        episodes = episodes
-            .map((e) => e.copyWith(primaryColor: podcast!.primaryColor))
+        final episodes = fetchedEpisodes
+            .map((e) => e.copyWith(primaryColor: podcast.primaryColor))
             .toList();
         if (podcast.provider.contains('fireside')) {
           var data = FiresideData(
@@ -416,7 +435,7 @@ class PodcastState extends ChangeNotifier {
             developer.log(e.toString(), name: 'Fatch fireside data error');
           }
         }
-        var (podcastLocal, episodesLocal) = await Isolater(_persistFeed)
+        final (podcastLocal, episodesLocal) = await Isolater(_persistFeed)
             .run((podcast, episodes));
         await _dbHelper.savePodcastLocal(
           podcastLocal,
@@ -428,9 +447,8 @@ class PodcastState extends ChangeNotifier {
         await _cachePodcast(podcast.id);
         await addPodcastToGroup(podcastId: podcast.id, groupId: homeGroupId);
         return podcast.id;
-      }
-    }
-    return null;
+      },
+    );
   }
 
   /// Subscribes to podcasts stored in an opml file. Safe to call from the background.
@@ -443,28 +461,41 @@ class PodcastState extends ChangeNotifier {
       final group = (entry.key, <String>[]);
       var list = entry.value.reversed;
       for (var rss in list) {
-        var rssLink = rssExp.stringMatch(rss.xmlUrl!);
+        var rssLink = rss.xmlUrl == null
+            ? null
+            : rssExp.stringMatch(rss.xmlUrl!);
         if (rssLink != null) group.$2.add(rssLink);
       }
       groups.add(group);
     }
     final rssUrls = {for (var (_, urls) in groups) ...urls}.toList();
     opmlProgress.begin(rssUrls.length, groups.length);
-    final ids = await TaskScheduler.runPool<String, String?>(rssUrls, (rssUrl) async {
-      final result = await subscribePodcastByUrl(rssUrl);
-      opmlProgress.subscribe();
-      return result;
-    });
+    final ids = await TaskScheduler.runPool<String, String?>(rssUrls, (
+      rssUrl,
+    ) async {
+      try {
+        return await subscribePodcastByUrl(rssUrl);
+      } catch (error, stackTrace) {
+        developer.log(
+          'Failed to import podcast',
+          error: error,
+          stackTrace: stackTrace,
+        );
+        return null;
+      } finally {
+        opmlProgress.subscribe();
+      }
+    }, concurrency: background ? 2 : 4);
+    final idsByUrl = {
+      for (final (index, url) in rssUrls.indexed) url: ids[index],
+    };
     opmlProgress.beginAddingGroups();
     for (var (name, urls) in groups) {
-      if (name == "Home") {
-        opmlProgress.addGroup();
-        continue;
-      }
-      final groupId = await addGroup(PodcastGroup.create(name: name));
-      final indicies = urls.map((url) => rssUrls.indexOf(url));
-      for (var i in indicies) {
-        String? podcastId = ids[i];
+      final groupId = name == "Home"
+          ? homeGroupId
+          : await addGroup(PodcastGroup.create(name: name));
+      for (final url in urls) {
+        final podcastId = idsByUrl[url];
         if (podcastId != null) {
           await addPodcastToGroup(podcastId: podcastId, groupId: groupId);
         }
@@ -480,8 +511,13 @@ class PodcastState extends ChangeNotifier {
     (PodcastBrief, Set<String>) data,
   ) async {
     var (podcast, urls) = data;
+    final dio = Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 20),
+        receiveTimeout: const Duration(seconds: 60),
+      ),
+    );
     try {
-      final dio = Dio();
       final response = await dio.get<List<int>>(
         podcast.rssUrl,
         options: Options(responseType: ResponseType.bytes),
@@ -519,7 +555,20 @@ class PodcastState extends ChangeNotifier {
             onlyNewEpisodes.length,
           );
           if (podcastNew.imageUrl != podcast.imageUrl) {
-            await downloadPodcastImage(podcast);
+            try {
+              await downloadPodcastImage(podcastNew);
+            } catch (error, stackTrace) {
+              developer.log(
+                'Failed to update podcast artwork',
+                error: error,
+                stackTrace: stackTrace,
+              );
+              // Retry the artwork on the next sync without losing new episodes.
+              podcastNew = podcastNew.copyWith(
+                imageUrl: podcast.imageUrl,
+                rssHash: podcast.rssHash,
+              );
+            }
           }
           return (podcastNew, onlyNewEpisodes);
         }
@@ -527,6 +576,8 @@ class PodcastState extends ChangeNotifier {
       return null;
     } catch (e) {
       return null;
+    } finally {
+      dio.close();
     }
   }
 
@@ -554,23 +605,22 @@ class PodcastState extends ChangeNotifier {
     ));
     if (result != null) {
       var (podcast, newEpisodes) = result;
-      try {
-        podcast = await podcast.withColorFromImage();
-      } catch (e) {
-        return null;
+      if (_podcastMap[podcastId]!.imageUrl != podcast.imageUrl) {
+        try {
+          podcast = await podcast.withColorFromImage();
+        } catch (error, stackTrace) {
+          developer.log(
+            'Failed to extract podcast artwork color',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }
       }
       newEpisodes = newEpisodes
           .map((e) => e.copyWith(primaryColor: podcast.primaryColor))
           .toList();
-      if (_podcastMap[podcastId]!.primaryColor != podcast.primaryColor) {
-        await _dbHelper.savePodcastProperties([
-          podcastId,
-        ], primaryColor: podcast.primaryColor);
-      }
+      await _dbHelper.saveSyncedPodcast(podcast, newEpisodes, settings);
       _podcastMap[podcastId] = podcast;
-      if (newEpisodes.isNotEmpty) {
-        await _dbHelper.saveSyncedPodcastEpisodes(newEpisodes, settings);
-      }
 
       if (podcast.autoDownload) {
         final savedEpisodes = await eState.getEpisodes(
@@ -589,34 +639,43 @@ class PodcastState extends ChangeNotifier {
 
   /// Syncs all podcasts.
   /// Safe to call from the background.
-  Future<int> syncAllPodcasts() =>
-      TaskScheduler.coalesce('sync_all_podcasts', () async {
-        final ids = await getPodcasts();
-        final syncIds = ids.where((id) => !_podcastMap[id]!.noAutoSync);
-        final counts = await TaskScheduler.runPool<String, int?>(
-          syncIds,
-          syncPodcast,
+  Future<int>
+  syncAllPodcasts() => TaskScheduler.coalesce('sync_all_podcasts', () async {
+    final ids = await getPodcasts();
+    final syncIds = ids.where((id) => !_podcastMap[id]!.noAutoSync);
+    final counts = await TaskScheduler.runPool<String, int?>(syncIds, (
+      id,
+    ) async {
+      try {
+        return await syncPodcast(id);
+      } catch (error, stackTrace) {
+        developer.log(
+          'Failed to sync podcast $id',
+          error: error,
+          stackTrace: stackTrace,
         );
-        final total = counts.fold<int>(0, (sum, c) => sum + (c ?? 0));
-        final downloader = background ? DownloadState() : _downloadState;
-        await downloader.ready;
-        await downloader.autoDelete();
-        if (!kReleaseMode) {
-          final dir = await getApplicationDocumentsDirectory();
-          final logFile = File(path.join(dir.path, "syncLog.txt"));
-          if (!logFile.existsSync()) logFile.createSync();
-          final prevLog = logFile.readAsStringSync();
-          final newLog =
-              "$prevLog\n${DateTime.now()} - Synced all. Background: $background, new episodes: $total";
-          logFile.writeAsStringSync(newLog);
-        }
-        return total;
-      });
+        return null;
+      }
+    }, concurrency: background ? 2 : 4);
+    final total = counts.fold<int>(0, (sum, c) => sum + (c ?? 0));
+    final downloader = _downloader;
+    await downloader.ready;
+    await downloader.autoDelete();
+    if (!kReleaseMode) {
+      final dir = await getApplicationDocumentsDirectory();
+      final logFile = File(path.join(dir.path, "syncLog.txt"));
+      await logFile.writeAsString(
+        "\n${DateTime.now()} - Synced all. Background: $background, new episodes: $total",
+        mode: FileMode.append,
+      );
+    }
+    return total;
+  });
 
   /// Starts downloading the episodes. Safe to call from the background.
   Future<void> startAutoDownload(List<EpisodeBrief> episodes) async {
     if (episodes.length < 100 && episodes.isNotEmpty) {
-      final downloader = background ? DownloadState() : _downloadState;
+      final downloader = _downloader;
       await downloader.ready;
       for (var episode in episodes) {
         await downloader.autoDownload(episode);
@@ -705,12 +764,13 @@ class PodcastState extends ChangeNotifier {
 
   /// Remove group. Its podcasts are added to home group.
   Future<void> removeGroup(String groupId) async {
+    if (groupId == homeGroupId) return;
     final group = _groupMap[groupId]!;
+    await _dbHelper.removeGroup(groupId);
     for (var podcastId in group.podcastIds) {
       _groupMap[homeGroupId]!.addToGroup(podcastId);
     }
     _groupMap.remove(groupId);
-    await _dbHelper.removeGroup(groupId);
     groupsChange = !groupsChange;
     notifyListeners();
   }

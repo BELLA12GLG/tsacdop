@@ -156,7 +156,7 @@ class _PodcastManageState extends State<PodcastManage>
                               onTap: () {
                                 _menuController.reverse();
                                 setState(() => _showSetting = false);
-                                _index == 0
+                                groupIds[_index] == homeGroupId
                                     ? Fluttertoast.showToast(
                                         msg: s.toastHomeGroupNotSupport,
                                         gravity: ToastGravity.BOTTOM,
@@ -216,7 +216,7 @@ class _PodcastManageState extends State<PodcastManage>
                               onTap: () {
                                 _menuController.reverse();
                                 setState(() => _showSetting = false);
-                                _index == 0
+                                groupIds[_index] == homeGroupId
                                     ? Fluttertoast.showToast(
                                         msg: s.toastHomeGroupNotSupport,
                                         gravity: ToastGravity.BOTTOM,

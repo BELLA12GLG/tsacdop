@@ -40,13 +40,14 @@ class TaskScheduler {
   }
 
   /// Coalesces concurrent calls with the same [key] into a single in-flight execution.
-  static Future<T> coalesce<T>(
-    String key,
-    Future<T> Function() action,
-  ) {
+  static Future<T> coalesce<T>(String key, Future<T> Function() action) {
     final existing = _inFlight[key];
     if (existing != null) return existing as Future<T>;
-    final future = action().whenComplete(() => _inFlight.remove(key));
+    // Do not return the removed Future from whenComplete: awaiting that same
+    // Future from its own completion callback would leave it pending forever.
+    final future = action().whenComplete(() {
+      _inFlight.remove(key);
+    });
     _inFlight[key] = future;
     return future;
   }
@@ -64,7 +65,10 @@ class TaskScheduler {
     final effectiveConcurrency = MemoryScheduler.inBackground
         ? math.min(2, concurrency)
         : concurrency;
-    final workerCount = math.min(math.max(1, effectiveConcurrency), list.length);
+    final workerCount = math.min(
+      math.max(1, effectiveConcurrency),
+      list.length,
+    );
 
     Future<void> worker() async {
       while (nextIndex < list.length) {

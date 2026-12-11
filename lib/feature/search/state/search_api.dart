@@ -3,6 +3,7 @@ import 'dart:developer' as developer;
 
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/service/task_scheduler.dart';
@@ -121,7 +122,8 @@ class SearchApi {
             serial: serial,
             name: name,
             endpoint: endpoint,
-            queryParam: (map['queryParam'] as String?)?.trim().isNotEmpty == true
+            queryParam:
+                (map['queryParam'] as String?)?.trim().isNotEmpty == true
                 ? (map['queryParam'] as String).trim()
                 : 'term',
             extraParams: extra,
@@ -192,7 +194,6 @@ class SearchApi {
     if (listNode is! List) return const [];
 
     return listNode
-        .take(25)
         .map((item) {
           if (item is! Map) return null;
           final rssUrl =
@@ -220,6 +221,7 @@ class SearchApi {
           );
         })
         .nonNulls
+        .take(25)
         .toList();
   }
 
@@ -264,6 +266,7 @@ class SearchApi {
           name == other.name &&
           endpoint == other.endpoint &&
           queryParam == other.queryParam &&
+          mapEquals(extraParams, other.extraParams) &&
           authType == other.authType &&
           authKey == other.authKey &&
           authSecret == other.authSecret &&
@@ -279,6 +282,9 @@ class SearchApi {
     name,
     endpoint,
     queryParam,
+    Object.hashAllUnordered(
+      extraParams.entries.map((entry) => Object.hash(entry.key, entry.value)),
+    ),
     authType,
     authKey,
     authSecret,
@@ -308,9 +314,19 @@ class ApiSearch extends RemoteSearch {
   Future<void> preparePodcastEpisodes(String podcastId) async {}
 
   @override
-  Future<void> newQuery(String query) => _searchApi.queryApi(
-    query,
-    (feeds) => addFeeds(feeds.map((e) => e.rssUrl)),
-    (episodes) => addEpisodes(episodes),
-  );
+  Future<void> newQuery(String query) async {
+    final generation = searchGeneration;
+    try {
+      final feeds = await _searchApi.fetchPodcasts(query);
+      if (generation == searchGeneration) {
+        await addFeeds(feeds.map((e) => e.rssUrl));
+      }
+    } catch (error, stackTrace) {
+      developer.log(
+        'SearchApi($searchApi) error',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 }

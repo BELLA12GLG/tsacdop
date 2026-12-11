@@ -75,13 +75,11 @@ class MemoryScheduler {
     }
   }
 
-  static void _trimImageCache({
-    required int maxImages,
-    required int maxBytes,
-  }) {
+  static void _trimImageCache({required int maxImages, required int maxBytes}) {
     final cache = PaintingBinding.instance.imageCache;
     cache.clear();
-    cache.clearLiveImages();
+    // Live images are still referenced by widgets. Removing their tracking
+    // can decode a second copy while the first is still in use.
     cache.maximumSize = maxImages;
     cache.maximumSizeBytes = maxBytes;
   }

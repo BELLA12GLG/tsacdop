@@ -180,7 +180,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "deletedPodcastDesc": MessageLookupByLibrary.simpleMessage(
       "This podcast has been deleted from the database",
     ),
-    "deselectAll": MessageLookupByLibrary.simpleMessage("Deselect All"),
     "details": MessageLookupByLibrary.simpleMessage("Details"),
     "developer": MessageLookupByLibrary.simpleMessage("Developer"),
     "developerOriginal": MessageLookupByLibrary.simpleMessage(
