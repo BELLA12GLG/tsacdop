@@ -10,6 +10,14 @@
 [![weblate langouage count][]][weblate engage]
 <!-- [![fdroid install][]][fdroid link] -->
 
+## Notice
+
+> **Personal Use Only — No Support Provided**
+>
+> This fork is maintained strictly for **personal use**. **Issues, bug reports, feature requests, and support inquiries are not accepted.**
+>
+> If you run into any problems or want to adapt the app for your own needs, please fork this repository and use AI-assisted development tools to troubleshoot, customize, and build it yourself.
+
 ## About
 
 Enjoy podcasts with Tsacdop-Fork.
@@ -26,7 +34,7 @@ Credit to upstream project [tsacdop](https://github.com/tsacdop/tsacdop), the Fl
      alt="Get it on F-Droid"
      height="80">](https://f-droid.org/packages/dev.lojcs.tsacdop/)
 
-Or download the latest APK from the [Releases Section](https://github.com/Lojcs/tsacdop/releases/latest).
+Or download the latest APK from the [Releases Section](https://github.com/BELLA12GLG/tsacdop/releases/latest).
 
 ## Features
 
@@ -81,7 +89,7 @@ Tsacdop is licensed under the [GPL v3.0](https://github.com/lojcs/tsacdop/blob/m
 1. Clone this repo.
 
 ``` 
-git clone https://github.com/lojcs/tsacdop.git --recurse-submodules
+git clone https://github.com/BELLA12GLG/tsacdop.git --recurse-submodules
 ```
 
 2. Run the app with Android Studio or Visual Studio. Or the command line.
@@ -95,9 +103,9 @@ git clone https://github.com/lojcs/tsacdop.git --recurse-submodules
 
 On VSCode / VSCodium, install the `Flutter`, `Flutter Intl` and `ARB Editor` extensions to use in development.
 
-## Contribute 
+## Support & Contributions
 
-If you have an issue or found a bug, please raise a GitHub issue. Pull requests are also welcome.
+This project is built and maintained solely for personal use. No issues, pull requests, or support requests are accepted. If you experience any issues while using this app, you are encouraged to fork the repository and use AI-assisted coding tools to modify and build your own version.
 
 [You can find a list of known issues / my todo list here](https://github.com/users/Lojcs/projects/5/views/1)
 
