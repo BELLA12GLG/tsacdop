@@ -22,866 +22,601 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(groupName, count) =>
       "${Intl.plural(count, zero: '', one: '${count} épisode de ${groupName} ajouté à la playlist.', other: '${count} épisodes de ${groupName} ajoutés à la playlist.')}";
-
   static String m1(count) =>
       "${Intl.plural(count, zero: '', one: '${count} épisode ajouté à la playlist.', other: '${count} épisodes ajoutés à la playlist.')}";
-
   static String m2(count) =>
       "${Intl.plural(count, zero: 'Aujourd\'hui', one: 'Il y a ${count} jour', other: 'Il y a ${count} jours')}";
-
   static String m3(count) =>
       "${Intl.plural(count, zero: 'Jamais', one: '${count} jour', other: '${count} jours')}";
-
   static String m4(count) =>
+      "${count} épisodes";
+  static String m5(count) =>
       "${Intl.plural(count, zero: '', one: 'Épisode', other: 'Épisodes ')}";
-
-  static String m5(type) => "";
-
-  static String m6(time) => "De ${time}";
-
-  static String m7(icon) => "";
-
-  static String m8(count) =>
+  static String m6(type) =>
+      "Filtre ${type}";
+  static String m7(time) =>
+      "De ${time}";
+  static String m8(icon) =>
+      "Appuyez sur ${icon} pour rechercher des podcasts";
+  static String m9(count) =>
       "${Intl.plural(count, zero: 'Groupe', one: 'Groupe', other: 'Groupes')}";
-
-  static String m9(host) => "Hébergé par ${host}";
-
-  static String m10(count) =>
-      "${Intl.plural(count, zero: 'A l\'instant', one: 'Il y a ${count} heure', other: 'Il y a ${count} heures')}";
-
+  static String m10(host) =>
+      "Hébergé par ${host}";
   static String m11(count) =>
+      "${Intl.plural(count, zero: 'A l\'instant', one: 'Il y a ${count} heure', other: 'Il y a ${count} heures')}";
+  static String m12(count) =>
       "${Intl.plural(count, zero: '0 heure', one: '${count} heure', other: '${count} heures')}";
-
-  static String m12(service) => "Integrate with ${service}";
-
-  static String m13(filePath) => "";
-
-  static String m14(userName) => "Logged in as ${userName}";
-
-  static String m15(count) =>
-      "${Intl.plural(count, zero: 'A l\'instant', one: 'Il y a ${count} minute', other: 'Il y a ${count} minutes')}";
-
+  static String m13(service) =>
+      "Integrate with ${service}";
+  static String m14(filePath) =>
+      "Épisode local dans ${filePath}";
+  static String m15(userName) =>
+      "Logged in as ${userName}";
   static String m16(count) =>
+      "${Intl.plural(count, zero: 'A l\'instant', one: 'Il y a ${count} minute', other: 'Il y a ${count} minutes')}";
+  static String m17(count) =>
       "${Intl.plural(count, zero: '0 min', one: '${count} min', other: '${count} mins')}";
-
-  static String m17(count) => "";
-
-  static String m18(title) => "Accès aux données ${title} ";
-
-  static String m19(title) => "Échec de l’abonnement, erreur réseau ${title} ";
-
-  static String m20(title) => "Abonnement en cours";
-
+  static String m18(count) =>
+      "${Intl.plural(count, zero: '${count} mois', one: '${count} mois', other: '${count} mois')}";
+  static String m19(title) =>
+      "Accès aux données ${title} ";
+  static String m20(title) =>
+      "Échec de l’abonnement, erreur réseau ${title} ";
   static String m21(title) =>
+      "Abonnement en cours";
+  static String m22(title) =>
       "Échec de l’abonnement, le podcast existe déjà ${title}";
-
-  static String m22(title) => "Abonnement réussi.";
-
-  static String m23(title) => "Mise à jour ${title}";
-
-  static String m24(title) => "Échec de la mise à jour ${title}";
-
-  static String m25(count) =>
+  static String m23(title) =>
+      "Abonnement réussi.";
+  static String m24(title) =>
+      "Mise à jour ${title}";
+  static String m25(title) =>
+      "Échec de la mise à jour ${title}";
+  static String m26(index) =>
+      "Bouton ${index}";
+  static String m27(count) =>
       "${Intl.plural(count, zero: '', one: 'Podcast', other: 'Podcasts')}";
-
-  static String m26(date) => "Publié le ${date}";
-
-  static String m27(date) => "Supprimé le ${date}";
-
-  static String m28(start, end) => "";
-
-  static String m29(count) =>
+  static String m28(date) =>
+      "Publié le ${date}";
+  static String m29(date) =>
+      "Supprimé le ${date}";
+  static String m30(start, end) =>
+      "Planification : ${start} - ${end}";
+  static String m31(count) =>
       "${Intl.plural(count, zero: '0 sec', one: '${count} sec', other: '${count} sec')}";
-
-  static String m30(count) =>
+  static String m32(count) =>
       "${Intl.plural(count, zero: 'A l\'instant', one: 'Il y a ${count} seconde', other: 'Il y a ${count} secondes')}";
-
-  static String m31(count) => "";
-
-  static String m32(time) => "Dernière écoute à ${time}";
-
-  static String m33(time) => "${time} Restant";
-
-  static String m34(time) => "à ${time}";
-
-  static String m35(count) =>
+  static String m33(count) =>
+      "${count} sélectionné(s)";
+  static String m34(time) =>
+      "Dernière écoute à ${time}";
+  static String m35(time) =>
+      "${time} Restant";
+  static String m36(time) =>
+      "à ${time}";
+  static String m37(count) =>
       "${Intl.plural(count, zero: 'Aucune mise à jour.', one: 'Mise à jour d\'${count} épisode.', other: 'Mise à jour de ${count} épisodes.')}";
-
-  static String m36(version) => "Version : ${version}";
-
-  static String m37(count) => "";
-
-  static String m38(count) => "";
+  static String m38(version) =>
+      "Version : ${version}";
+  static String m39(count) =>
+      "${Intl.plural(count, zero: '${count} semaines', one: '${count} semaine', other: '${count} semaines')}";
+  static String m40(count) =>
+      "${Intl.plural(count, zero: '${count} ans', one: '${count} an', other: '${count} ans')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "aboutDes": MessageLookupByLibrary.simpleMessage(""),
+    "aboutDes": MessageLookupByLibrary.simpleMessage("Tsacdop-Fork est un lecteur de podcasts élégant et personnalisable conçu avec Flutter."),
     "add": MessageLookupByLibrary.simpleMessage("Ajouter"),
     "addEpisodeGroup": m0,
     "addNewEpisodeAll": m1,
-    "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage(
-      "Ajouter de nouveaux épisodes à la playlist.",
-    ),
-    "addSomeGroups": MessageLookupByLibrary.simpleMessage(
-      "Ajouter des groupes",
-    ),
-    "after": MessageLookupByLibrary.simpleMessage(""),
+    "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage("Ajouter de nouveaux épisodes à la playlist."),
+    "addSomeGroups": MessageLookupByLibrary.simpleMessage("Ajouter des groupes"),
+    "after": MessageLookupByLibrary.simpleMessage("Après"),
     "all": MessageLookupByLibrary.simpleMessage("Tout"),
-    "apiSearch": MessageLookupByLibrary.simpleMessage(""),
+    "apiSearch": MessageLookupByLibrary.simpleMessage("Recherche API"),
     "autoDownload": MessageLookupByLibrary.simpleMessage("Automatisation"),
     "back": MessageLookupByLibrary.simpleMessage("Retour"),
-    "before": MessageLookupByLibrary.simpleMessage(""),
-    "between": MessageLookupByLibrary.simpleMessage(""),
+    "batchDelete": MessageLookupByLibrary.simpleMessage("Supprimer"),
+    "batchDownload": MessageLookupByLibrary.simpleMessage("Télécharger"),
+    "batchPause": MessageLookupByLibrary.simpleMessage("Pause"),
+    "batchResume": MessageLookupByLibrary.simpleMessage("Reprendre"),
+    "before": MessageLookupByLibrary.simpleMessage("Avant"),
+    "between": MessageLookupByLibrary.simpleMessage("Entre"),
     "boostVolume": MessageLookupByLibrary.simpleMessage("Booster le volume"),
     "buffering": MessageLookupByLibrary.simpleMessage("Buffering"),
     "cancel": MessageLookupByLibrary.simpleMessage("ANNULER"),
-    "capitalDefault": MessageLookupByLibrary.simpleMessage(""),
-    "cellularConfirm": MessageLookupByLibrary.simpleMessage(
-      "Avertissement utilisation des données mobiles",
-    ),
-    "cellularConfirmDes": MessageLookupByLibrary.simpleMessage(
-      "Êtes-vous sûr d\'autoriser l\'utilisation des données mobiles ?",
-    ),
-    "changeLayout": MessageLookupByLibrary.simpleMessage(
-      "Modifier l\'interface",
-    ),
+    "capitalDefault": MessageLookupByLibrary.simpleMessage("Par défaut"),
+    "cellularConfirm": MessageLookupByLibrary.simpleMessage("Avertissement utilisation des données mobiles"),
+    "cellularConfirmDes": MessageLookupByLibrary.simpleMessage("Êtes-vous sûr d'autoriser l'utilisation des données mobiles ?"),
+    "changeLayout": MessageLookupByLibrary.simpleMessage("Modifier l'interface"),
     "changelog": MessageLookupByLibrary.simpleMessage("Changelog"),
     "chooseA": MessageLookupByLibrary.simpleMessage("Choisir un"),
     "clear": MessageLookupByLibrary.simpleMessage("Effacer"),
-    "clearAll": MessageLookupByLibrary.simpleMessage(""),
-    "close": MessageLookupByLibrary.simpleMessage(""),
+    "clearAll": MessageLookupByLibrary.simpleMessage("Tout effacer"),
+    "close": MessageLookupByLibrary.simpleMessage("Fermer"),
     "color": MessageLookupByLibrary.simpleMessage("Couleur"),
     "confirm": MessageLookupByLibrary.simpleMessage("CONFIRMER"),
-    "confirmation": MessageLookupByLibrary.simpleMessage(""),
-    "contribute": MessageLookupByLibrary.simpleMessage(""),
-    "createNewPlaylist": MessageLookupByLibrary.simpleMessage(""),
+    "confirmation": MessageLookupByLibrary.simpleMessage("Confirmation"),
+    "contribute": MessageLookupByLibrary.simpleMessage("Contribuer"),
+    "createNewPlaylist": MessageLookupByLibrary.simpleMessage("Nouvelle liste de lecture"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Mode sombre"),
     "daysAgo": m2,
     "daysCount": m3,
-    "defaultQueueReminder": MessageLookupByLibrary.simpleMessage(""),
-    "defaultSearchEngine": MessageLookupByLibrary.simpleMessage(
-      "Default podcast search engine",
-    ),
-    "defaultSearchEngineDes": MessageLookupByLibrary.simpleMessage(
-      "Choose the default podcast search engine",
-    ),
+    "defaultQueueReminder": MessageLookupByLibrary.simpleMessage("Ceci est la file d'attente par défaut et ne peut pas être supprimée."),
+    "defaultSearchEngine": MessageLookupByLibrary.simpleMessage("Default podcast search engine"),
+    "defaultSearchEngineDes": MessageLookupByLibrary.simpleMessage("Choose the default podcast search engine"),
     "delete": MessageLookupByLibrary.simpleMessage("Effacer"),
-    "deleted": MessageLookupByLibrary.simpleMessage(""),
-    "deletedEpisodeDesc": MessageLookupByLibrary.simpleMessage(""),
-    "deletedPodcastDesc": MessageLookupByLibrary.simpleMessage(""),
-    "deselectAll": MessageLookupByLibrary.simpleMessage(""),
-    "details": MessageLookupByLibrary.simpleMessage(""),
+    "deleteLogs": MessageLookupByLibrary.simpleMessage("Supprimer les journaux"),
+    "deleted": MessageLookupByLibrary.simpleMessage("Supprimé"),
+    "deletedEpisodeDesc": MessageLookupByLibrary.simpleMessage("Cet épisode a été supprimé de la base de données"),
+    "deletedPodcastDesc": MessageLookupByLibrary.simpleMessage("Ce podcast a été supprimé de la base de données"),
+    "deselectAll": MessageLookupByLibrary.simpleMessage("Tout désélectionner"),
+    "details": MessageLookupByLibrary.simpleMessage("Détails"),
     "developer": MessageLookupByLibrary.simpleMessage("Développeur"),
-    "developerOriginal": MessageLookupByLibrary.simpleMessage(""),
-    "deviceStorage": MessageLookupByLibrary.simpleMessage(""),
-    "disabled": MessageLookupByLibrary.simpleMessage(""),
+    "developerOriginal": MessageLookupByLibrary.simpleMessage("Développeur d'origine"),
+    "deviceId": MessageLookupByLibrary.simpleMessage("ID de l'appareil"),
+    "deviceName": MessageLookupByLibrary.simpleMessage("Nom de l'appareil"),
+    "deviceStorage": MessageLookupByLibrary.simpleMessage("Stockage de l'appareil"),
+    "disabled": MessageLookupByLibrary.simpleMessage("Désactivé"),
     "dismiss": MessageLookupByLibrary.simpleMessage("Passer"),
-    "displayVersion": MessageLookupByLibrary.simpleMessage(""),
+    "displayVersion": MessageLookupByLibrary.simpleMessage("Version affichée"),
+    "donate": MessageLookupByLibrary.simpleMessage("Faire un don"),
     "done": MessageLookupByLibrary.simpleMessage("Fait"),
     "download": MessageLookupByLibrary.simpleMessage("Téléchargés"),
-    "downloadDate": MessageLookupByLibrary.simpleMessage(""),
-    "downloadRemovedToast": MessageLookupByLibrary.simpleMessage(
-      "Download removed",
-    ),
+    "downloadDate": MessageLookupByLibrary.simpleMessage("Date de téléchargement"),
+    "downloadDirectoryEpisodes": m4,
+    "downloadRemovedToast": MessageLookupByLibrary.simpleMessage("Download removed"),
     "downloadStart": MessageLookupByLibrary.simpleMessage("Downloading"),
+    "downloadTabAvailable": MessageLookupByLibrary.simpleMessage("Disponibles"),
+    "downloadTabDownloaded": MessageLookupByLibrary.simpleMessage("Téléchargés et tâches"),
     "downloaded": MessageLookupByLibrary.simpleMessage("Téléchargés"),
-    "downloading": MessageLookupByLibrary.simpleMessage(""),
-    "duration": MessageLookupByLibrary.simpleMessage(""),
-    "editGroupName": MessageLookupByLibrary.simpleMessage(
-      "Modifier le nom du groupe",
-    ),
-    "endOfEpisode": MessageLookupByLibrary.simpleMessage("Fin de l\'épisode"),
-    "episode": m4,
+    "downloading": MessageLookupByLibrary.simpleMessage("Téléchargement"),
+    "duration": MessageLookupByLibrary.simpleMessage("Durée"),
+    "editGroupName": MessageLookupByLibrary.simpleMessage("Modifier le nom du groupe"),
+    "endOfEpisode": MessageLookupByLibrary.simpleMessage("Fin de l'épisode"),
+    "episode": m5,
+    "exportSyncLogs": MessageLookupByLibrary.simpleMessage("Exporter les journaux de synchro"),
     "fastForward": MessageLookupByLibrary.simpleMessage("Fast forward"),
     "fastRewind": MessageLookupByLibrary.simpleMessage("Fast rewind"),
-    "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage(
-      "Gestion des groupes",
-    ),
-    "featureDiscoveryEditGroupDes": MessageLookupByLibrary.simpleMessage(
-      "Ici vous pouvez supprimer ou modifier le nom des groupes, seul le groupe Home ne peut être édité.",
-    ),
-    "featureDiscoveryEpisode": MessageLookupByLibrary.simpleMessage(
-      "Vue épisode",
-    ),
-    "featureDiscoveryEpisodeDes": MessageLookupByLibrary.simpleMessage(
-      "Vous pouvez effectuer un appui long pour jouer un épisode ou l\'ajouter à la playlist.",
-    ),
-    "featureDiscoveryEpisodeTitle": MessageLookupByLibrary.simpleMessage(
-      "Effectuez un appui long pour lancer un épisode",
-    ),
-    "featureDiscoveryGroup": MessageLookupByLibrary.simpleMessage(
-      "Appuyez ici pour créer un groupe",
-    ),
-    "featureDiscoveryGroupDes": MessageLookupByLibrary.simpleMessage(
-      "Pour les nouveaux podcasts le groupe par défaut est Home. Vous pouvez créer de nouveaux groupes et y déplacer vos podcasts. Un podcast peut être associé à plusieurs groupes.",
-    ),
-    "featureDiscoveryGroupPodcast": MessageLookupByLibrary.simpleMessage(
-      "Classement des podcasts",
-    ),
-    "featureDiscoveryGroupPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Appuyez ici pour accéder à plus d\'options, un appui long permet de classer les podcasts d\'un groupe.",
-    ),
-    "featureDiscoveryOMPL": MessageLookupByLibrary.simpleMessage(
-      "Appuyez ici pour importer un fichier OPML",
-    ),
-    "featureDiscoveryOMPLDes": MessageLookupByLibrary.simpleMessage(
-      "Vous pouvez importer un fichier OPML, accéder aux paramètres ou actualiser tous les podcasts.",
-    ),
-    "featureDiscoveryPlaylist": MessageLookupByLibrary.simpleMessage(
-      "Appuyez ici pour ouvrir la playlist",
-    ),
-    "featureDiscoveryPlaylistDes": MessageLookupByLibrary.simpleMessage(
-      "Ajoutez des épisodes dans la playlist. Ils seront automatiquement retirés une fois écoutés.",
-    ),
-    "featureDiscoveryPodcast": MessageLookupByLibrary.simpleMessage(
-      "Vue podcasts",
-    ),
-    "featureDiscoveryPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Appuyez sur Tout Voir pour ajouter des groupes et gérer les podcasts.",
-    ),
-    "featureDiscoveryPodcastTitle": MessageLookupByLibrary.simpleMessage(
-      "Effectuez un défilement vertical pour changer de groupe.",
-    ),
-    "featureDiscoverySearch": MessageLookupByLibrary.simpleMessage(
-      "Appuyez ici pour rechercher un podcast",
-    ),
-    "featureDiscoverySearchDes": MessageLookupByLibrary.simpleMessage(
-      "Pour trouver vos podcasts vous pouvez effectuer une recherche par titres, mots clés ou liens RSS.",
-    ),
+    "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage("Gestion des groupes"),
+    "featureDiscoveryEditGroupDes": MessageLookupByLibrary.simpleMessage("Ici vous pouvez supprimer ou modifier le nom des groupes, seul le groupe Home ne peut être édité."),
+    "featureDiscoveryEpisode": MessageLookupByLibrary.simpleMessage("Vue épisode"),
+    "featureDiscoveryEpisodeDes": MessageLookupByLibrary.simpleMessage("Vous pouvez effectuer un appui long pour jouer un épisode ou l'ajouter à la playlist."),
+    "featureDiscoveryEpisodeTitle": MessageLookupByLibrary.simpleMessage("Effectuez un appui long pour lancer un épisode"),
+    "featureDiscoveryGroup": MessageLookupByLibrary.simpleMessage("Appuyez ici pour créer un groupe"),
+    "featureDiscoveryGroupDes": MessageLookupByLibrary.simpleMessage("Pour les nouveaux podcasts le groupe par défaut est Home. Vous pouvez créer de nouveaux groupes et y déplacer vos podcasts. Un podcast peut être associé à plusieurs groupes."),
+    "featureDiscoveryGroupPodcast": MessageLookupByLibrary.simpleMessage("Classement des podcasts"),
+    "featureDiscoveryGroupPodcastDes": MessageLookupByLibrary.simpleMessage("Appuyez ici pour accéder à plus d'options, un appui long permet de classer les podcasts d'un groupe."),
+    "featureDiscoveryOMPL": MessageLookupByLibrary.simpleMessage("Appuyez ici pour importer un fichier OPML"),
+    "featureDiscoveryOMPLDes": MessageLookupByLibrary.simpleMessage("Vous pouvez importer un fichier OPML, accéder aux paramètres ou actualiser tous les podcasts."),
+    "featureDiscoveryPlaylist": MessageLookupByLibrary.simpleMessage("Appuyez ici pour ouvrir la playlist"),
+    "featureDiscoveryPlaylistDes": MessageLookupByLibrary.simpleMessage("Ajoutez des épisodes dans la playlist. Ils seront automatiquement retirés une fois écoutés."),
+    "featureDiscoveryPodcast": MessageLookupByLibrary.simpleMessage("Vue podcasts"),
+    "featureDiscoveryPodcastDes": MessageLookupByLibrary.simpleMessage("Appuyez sur Tout Voir pour ajouter des groupes et gérer les podcasts."),
+    "featureDiscoveryPodcastTitle": MessageLookupByLibrary.simpleMessage("Effectuez un défilement vertical pour changer de groupe."),
+    "featureDiscoverySearch": MessageLookupByLibrary.simpleMessage("Appuyez ici pour rechercher un podcast"),
+    "featureDiscoverySearchDes": MessageLookupByLibrary.simpleMessage("Pour trouver vos podcasts vous pouvez effectuer une recherche par titres, mots clés ou liens RSS."),
     "feedbackEmail": MessageLookupByLibrary.simpleMessage("Contact"),
     "feedbackGithub": MessageLookupByLibrary.simpleMessage("GitHub"),
     "feedbackPlay": MessageLookupByLibrary.simpleMessage("PlayStore"),
     "feedbackTelegram": MessageLookupByLibrary.simpleMessage("Telegram"),
     "filter": MessageLookupByLibrary.simpleMessage("Filtrer"),
-    "filterType": m5,
+    "filterType": m6,
     "fontStyle": MessageLookupByLibrary.simpleMessage("Font style"),
     "fonts": MessageLookupByLibrary.simpleMessage("Polices"),
-    "forward": MessageLookupByLibrary.simpleMessage(""),
-    "from": m6,
-    "getStarted": MessageLookupByLibrary.simpleMessage(""),
-    "getStartedDes": m7,
-    "globallyDisabled": MessageLookupByLibrary.simpleMessage(""),
+    "forward": MessageLookupByLibrary.simpleMessage("Avancer"),
+    "from": m7,
+    "fullSync": MessageLookupByLibrary.simpleMessage("Synchronisation complète"),
+    "fullSyncDes": MessageLookupByLibrary.simpleMessage("En cas d'erreur lors de la synchronisation"),
+    "getStarted": MessageLookupByLibrary.simpleMessage("Commencer"),
+    "getStartedDes": m8,
+    "globallyDisabled": MessageLookupByLibrary.simpleMessage("Désactivé globalement"),
     "goodNight": MessageLookupByLibrary.simpleMessage("Bonne nuit"),
-    "gpodderLoginDes": MessageLookupByLibrary.simpleMessage(
-      "Congratulations! You  have linked gpodder.net account successfully. Tsacdop will automatically sync subscriptions on your device with your gpodder.net account.",
-    ),
-    "groupExisted": MessageLookupByLibrary.simpleMessage(
-      "Ce groupe existe déjà",
-    ),
-    "groupRemoveConfirm": MessageLookupByLibrary.simpleMessage(
-      "Êtes-vous sûr de vouloir supprimer ce groupe ? Les podcasts seront déplacés vers le groupe Home.",
-    ),
-    "groups": m8,
-    "haptics": MessageLookupByLibrary.simpleMessage(""),
-    "hapticsDes": MessageLookupByLibrary.simpleMessage(""),
-    "hideListenedSetting": MessageLookupByLibrary.simpleMessage(
-      "Hide listened",
-    ),
-    "hidePodcastDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Hide podcast discovery",
-    ),
-    "hidePodcastDiscoveryDes": MessageLookupByLibrary.simpleMessage(
-      "Hide podcast discovery in search page",
-    ),
+    "gpodderLoginDes": MessageLookupByLibrary.simpleMessage("Congratulations! You  have linked gpodder.net account successfully. Tsacdop will automatically sync subscriptions on your device with your gpodder.net account."),
+    "gpodderStatusFailed": MessageLookupByLibrary.simpleMessage("Échoué"),
+    "gpodderStatusSucceeded": MessageLookupByLibrary.simpleMessage("Réussi"),
+    "gpodderStatusUnauthorized": MessageLookupByLibrary.simpleMessage("Non autorisé"),
+    "gpodderStatusUnknown": MessageLookupByLibrary.simpleMessage("Inconnu"),
+    "groupExisted": MessageLookupByLibrary.simpleMessage("Ce groupe existe déjà"),
+    "groupRemoveConfirm": MessageLookupByLibrary.simpleMessage("Êtes-vous sûr de vouloir supprimer ce groupe ? Les podcasts seront déplacés vers le groupe Home."),
+    "groups": m9,
+    "haptics": MessageLookupByLibrary.simpleMessage("Retour haptique"),
+    "hapticsDes": MessageLookupByLibrary.simpleMessage("Activer le retour haptique et ajuster son intensité. (Nécessite la prise en charge)"),
+    "hideListenedSetting": MessageLookupByLibrary.simpleMessage("Hide listened"),
+    "hidePodcastDiscovery": MessageLookupByLibrary.simpleMessage("Hide podcast discovery"),
+    "hidePodcastDiscoveryDes": MessageLookupByLibrary.simpleMessage("Hide podcast discovery in search page"),
     "homeGroupsSeeAll": MessageLookupByLibrary.simpleMessage("Tout Voir"),
     "homeMenuPlaylist": MessageLookupByLibrary.simpleMessage("Playlist"),
     "homeSubMenuSortBy": MessageLookupByLibrary.simpleMessage("Classé par"),
     "homeTabMenuFavotite": MessageLookupByLibrary.simpleMessage("Favoris"),
     "homeTabMenuRecent": MessageLookupByLibrary.simpleMessage("Récents"),
     "homeToprightMenuAbout": MessageLookupByLibrary.simpleMessage("À propos"),
-    "homeToprightMenuImportOMPL": MessageLookupByLibrary.simpleMessage(
-      "Importer un fichier OPML",
-    ),
-    "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage(
-      "Tout actualiser",
-    ),
-    "hostedOn": m9,
-    "hoursAgo": m10,
-    "hoursCount": m11,
+    "homeToprightMenuImportOMPL": MessageLookupByLibrary.simpleMessage("Importer un fichier OPML"),
+    "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage("Tout actualiser"),
+    "hostedOn": m10,
+    "hoursAgo": m11,
+    "hoursCount": m12,
     "import": MessageLookupByLibrary.simpleMessage("Importer"),
-    "importingOpml": MessageLookupByLibrary.simpleMessage(""),
-    "interaction": MessageLookupByLibrary.simpleMessage(""),
-    "intergateWith": m12,
-    "introFourthPage": MessageLookupByLibrary.simpleMessage(
-      "Un appui long sur un épisode lance les actions rapides.",
-    ),
-    "introSecondPage": MessageLookupByLibrary.simpleMessage(
-      "S\'abonner aux podcasts via la section recherche ou un fichier OPML.",
-    ),
-    "introThirdPage": MessageLookupByLibrary.simpleMessage(
-      "Vous pouvez créer des groupes de podcasts.",
-    ),
+    "importingOpml": MessageLookupByLibrary.simpleMessage("Importation du fichier OPML."),
+    "interaction": MessageLookupByLibrary.simpleMessage("Interaction"),
+    "intergateWith": m13,
+    "introFourthPage": MessageLookupByLibrary.simpleMessage("Un appui long sur un épisode lance les actions rapides."),
+    "introSecondPage": MessageLookupByLibrary.simpleMessage("S'abonner aux podcasts via la section recherche ou un fichier OPML."),
+    "introThirdPage": MessageLookupByLibrary.simpleMessage("Vous pouvez créer des groupes de podcasts."),
     "invalidName": MessageLookupByLibrary.simpleMessage("Invalid username"),
-    "keepAndroidOpen": MessageLookupByLibrary.simpleMessage(""),
-    "keepAndroidOpenDes": MessageLookupByLibrary.simpleMessage(""),
+    "keepAndroidOpen": MessageLookupByLibrary.simpleMessage("Google veut contrôler quelles applications vous pouvez installer sur votre téléphone."),
+    "keepAndroidOpenDes": MessageLookupByLibrary.simpleMessage("En savoir plus et faire entendre votre voix sur keepandroidopen.org."),
     "lastUpdate": MessageLookupByLibrary.simpleMessage("Last update"),
     "later": MessageLookupByLibrary.simpleMessage("Plus tard"),
     "lightMode": MessageLookupByLibrary.simpleMessage("Mode clair"),
     "like": MessageLookupByLibrary.simpleMessage("Like"),
     "likeDate": MessageLookupByLibrary.simpleMessage("Date du like"),
     "liked": MessageLookupByLibrary.simpleMessage("Liké"),
+    "link": MessageLookupByLibrary.simpleMessage("Lien"),
     "listen": MessageLookupByLibrary.simpleMessage("Écoutés"),
     "listened": MessageLookupByLibrary.simpleMessage("Écouté "),
-    "loadAllSelected": MessageLookupByLibrary.simpleMessage(""),
+    "loadAllSelected": MessageLookupByLibrary.simpleMessage("Tout charger"),
     "loadMore": MessageLookupByLibrary.simpleMessage("Voir plus"),
-    "loading": MessageLookupByLibrary.simpleMessage(""),
-    "localEpisodeDescription": m13,
-    "localFolder": MessageLookupByLibrary.simpleMessage(""),
-    "localFolderDescription": MessageLookupByLibrary.simpleMessage(""),
-    "localizationWeblate": MessageLookupByLibrary.simpleMessage(""),
-    "loggedInAs": m14,
+    "loading": MessageLookupByLibrary.simpleMessage("Chargement"),
+    "localEpisodeDescription": m14,
+    "localFolder": MessageLookupByLibrary.simpleMessage("Dossier local"),
+    "localFolderDescription": MessageLookupByLibrary.simpleMessage("Podcast factice regroupant les fichiers audio locaux importés."),
+    "localizationWeblate": MessageLookupByLibrary.simpleMessage("Vous pouvez contribuer à la traduction de cette application sur Weblate grâce à leur soutien aux projets open source."),
+    "loggedInAs": m15,
     "login": MessageLookupByLibrary.simpleMessage("Login"),
     "loginFailed": MessageLookupByLibrary.simpleMessage("Login failed"),
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
+    "logoutSuccessfully": MessageLookupByLibrary.simpleMessage("Déconnexion réussie"),
+    "manageSubscriptionsOnline": MessageLookupByLibrary.simpleMessage("Gérer les abonnements en ligne"),
     "mark": MessageLookupByLibrary.simpleMessage("✓"),
     "markConfirm": MessageLookupByLibrary.simpleMessage("Marquage effectué"),
-    "markConfirmContent": MessageLookupByLibrary.simpleMessage(
-      "Marquer tous les épisodes comme lus ?",
-    ),
+    "markConfirmContent": MessageLookupByLibrary.simpleMessage("Marquer tous les épisodes comme lus ?"),
     "markListened": MessageLookupByLibrary.simpleMessage("Marquage"),
-    "markNotListened": MessageLookupByLibrary.simpleMessage(
-      "Mark not listened",
-    ),
+    "markNotListened": MessageLookupByLibrary.simpleMessage("Mark not listened"),
     "menu": MessageLookupByLibrary.simpleMessage("Menu"),
-    "menuAllPodcasts": MessageLookupByLibrary.simpleMessage(
-      "Tous les podcasts",
-    ),
-    "menuMarkAllListened": MessageLookupByLibrary.simpleMessage(
-      "Marquer comme tous lu",
-    ),
+    "menuAllPodcasts": MessageLookupByLibrary.simpleMessage("Tous les podcasts"),
+    "menuMarkAllListened": MessageLookupByLibrary.simpleMessage("Marquer comme tous lu"),
     "menuViewRSS": MessageLookupByLibrary.simpleMessage("Accéder au flux RSS"),
     "menuVisitSite": MessageLookupByLibrary.simpleMessage("Accéder au site"),
-    "minsAgo": m15,
-    "minsCount": m16,
-    "mobileData": MessageLookupByLibrary.simpleMessage(""),
-    "monthsCount": m17,
-    "moreOptions": MessageLookupByLibrary.simpleMessage(""),
+    "minsAgo": m16,
+    "minsCount": m17,
+    "mobileData": MessageLookupByLibrary.simpleMessage("Données mobiles"),
+    "monthsCount": m18,
+    "moreOptions": MessageLookupByLibrary.simpleMessage("Plus d'options"),
     "network": MessageLookupByLibrary.simpleMessage("Réseau"),
-    "networkErrorDNS": MessageLookupByLibrary.simpleMessage(""),
-    "neverAutoUpdate": MessageLookupByLibrary.simpleMessage(
-      "Turn off auto update",
-    ),
-    "neverAutoUpdateDes": MessageLookupByLibrary.simpleMessage(""),
+    "networkErrorDNS": MessageLookupByLibrary.simpleMessage("Erreur réseau (problème DNS)"),
+    "neverAutoUpdate": MessageLookupByLibrary.simpleMessage("Turn off auto update"),
+    "neverAutoUpdateDes": MessageLookupByLibrary.simpleMessage("Le podcast peut toujours être synchronisé séparément."),
     "newGroup": MessageLookupByLibrary.simpleMessage("Créer un nouveau groupe"),
-    "newPlain": MessageLookupByLibrary.simpleMessage(""),
-    "newPlaylist": MessageLookupByLibrary.simpleMessage(""),
-    "newestFirst": MessageLookupByLibrary.simpleMessage(
-      "Le plus récent en premier",
-    ),
+    "newPlain": MessageLookupByLibrary.simpleMessage("Nouveau"),
+    "newPlaylist": MessageLookupByLibrary.simpleMessage("Nouvelle liste de lecture"),
+    "newestFirst": MessageLookupByLibrary.simpleMessage("Le plus récent en premier"),
     "next": MessageLookupByLibrary.simpleMessage("Suivant"),
-    "noEpisodesFound": MessageLookupByLibrary.simpleMessage(""),
-    "noPodcastGroup": MessageLookupByLibrary.simpleMessage(
-      "Ce groupe ne contient aucun podcast",
-    ),
-    "noShownote": MessageLookupByLibrary.simpleMessage(
-      "Notes de l\'épisode manquantes.",
-    ),
-    "none": MessageLookupByLibrary.simpleMessage(""),
-    "notificaitonFatch": m18,
-    "notificationAddingGroups": MessageLookupByLibrary.simpleMessage(""),
-    "notificationNetworkError": m19,
-    "notificationSubscribe": m20,
-    "notificationSubscribeExisted": m21,
-    "notificationSubscribing": MessageLookupByLibrary.simpleMessage(""),
-    "notificationSuccess": m22,
-    "notificationUpdate": m23,
-    "notificationUpdateError": m24,
-    "oldestFirst": MessageLookupByLibrary.simpleMessage(
-      "Le plus ancien en premier",
-    ),
-    "opmlFile": MessageLookupByLibrary.simpleMessage(""),
+    "noEpisodesFound": MessageLookupByLibrary.simpleMessage("Aucun épisode trouvé avec ces filtres"),
+    "noPodcastGroup": MessageLookupByLibrary.simpleMessage("Ce groupe ne contient aucun podcast"),
+    "noShownote": MessageLookupByLibrary.simpleMessage("Notes de l'épisode manquantes."),
+    "none": MessageLookupByLibrary.simpleMessage("Aucun"),
+    "notificaitonFatch": m19,
+    "notificationAddingGroups": MessageLookupByLibrary.simpleMessage("Ajout et organisation des groupes."),
+    "notificationNetworkError": m20,
+    "notificationSubscribe": m21,
+    "notificationSubscribeExisted": m22,
+    "notificationSubscribing": MessageLookupByLibrary.simpleMessage("Abonnement aux podcasts."),
+    "notificationSuccess": m23,
+    "notificationUpdate": m24,
+    "notificationUpdateError": m25,
+    "oldestFirst": MessageLookupByLibrary.simpleMessage("Le plus ancien en premier"),
+    "opmlFile": MessageLookupByLibrary.simpleMessage("Fichier OPML"),
     "passwdRequired": MessageLookupByLibrary.simpleMessage("Password required"),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "pause": MessageLookupByLibrary.simpleMessage("Pause"),
+    "pauseAll": MessageLookupByLibrary.simpleMessage("Tout mettre en pause"),
+    "pickButton": m26,
     "play": MessageLookupByLibrary.simpleMessage("Lecture"),
     "playNext": MessageLookupByLibrary.simpleMessage("Play next"),
-    "playNextDes": MessageLookupByLibrary.simpleMessage(
-      "Add episode to top of the playlist",
-    ),
+    "playNextDes": MessageLookupByLibrary.simpleMessage("Add episode to top of the playlist"),
     "playback": MessageLookupByLibrary.simpleMessage("Commandes du lecteur"),
     "player": MessageLookupByLibrary.simpleMessage("Player"),
     "playerHeightMed": MessageLookupByLibrary.simpleMessage("Moyen"),
     "playerHeightShort": MessageLookupByLibrary.simpleMessage("Petit"),
     "playerHeightTall": MessageLookupByLibrary.simpleMessage("Grand"),
     "playing": MessageLookupByLibrary.simpleMessage("En cours"),
-    "playlistExists": MessageLookupByLibrary.simpleMessage(""),
-    "playlistNameEmpty": MessageLookupByLibrary.simpleMessage(""),
-    "playlists": MessageLookupByLibrary.simpleMessage(""),
+    "playlistEmpty": MessageLookupByLibrary.simpleMessage("La liste de lecture est vide"),
+    "playlistExists": MessageLookupByLibrary.simpleMessage("La liste de lecture existe déjà"),
+    "playlistNameEmpty": MessageLookupByLibrary.simpleMessage("Le nom de la liste est vide"),
+    "playlistOptionEmpty": MessageLookupByLibrary.simpleMessage("Vide"),
+    "playlistOptionEmptyDes": MessageLookupByLibrary.simpleMessage("Ajouter des épisodes plus tard"),
+    "playlistOptionLatest10": MessageLookupByLibrary.simpleMessage("10 derniers"),
+    "playlistOptionLatest10Des": MessageLookupByLibrary.simpleMessage("Ajouter les 10 derniers épisodes"),
+    "playlistOptionLocalFolderDes": MessageLookupByLibrary.simpleMessage("Choisir un dossier local"),
+    "playlistOptionRandom10": MessageLookupByLibrary.simpleMessage("10 aléatoires"),
+    "playlistOptionRandom10Des": MessageLookupByLibrary.simpleMessage("Ajouter 10 épisodes aléatoires"),
+    "playlists": MessageLookupByLibrary.simpleMessage("Listes de lecture"),
     "plugins": MessageLookupByLibrary.simpleMessage("Plugins"),
-    "podcast": m25,
-    "podcastList": MessageLookupByLibrary.simpleMessage(""),
-    "podcastSubscribed": MessageLookupByLibrary.simpleMessage(
-      "Abonné au podcast",
-    ),
-    "popupMenuDownloadDes": MessageLookupByLibrary.simpleMessage(
-      "Télécharger l\'épisode",
-    ),
-    "popupMenuLaterDes": MessageLookupByLibrary.simpleMessage(
-      "Ajouter à la playlist",
-    ),
-    "popupMenuLikeDes": MessageLookupByLibrary.simpleMessage(
-      "Ajouter l\'épisode aux favoris",
-    ),
-    "popupMenuMarkDes": MessageLookupByLibrary.simpleMessage(
-      "Marquer l\'épisode comme lu",
-    ),
-    "popupMenuPlayDes": MessageLookupByLibrary.simpleMessage(
-      "Lancer l\'épisode",
-    ),
-    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
-      "Gestion des données",
-    ),
-    "publishDate": MessageLookupByLibrary.simpleMessage(""),
-    "published": m26,
+    "podcast": m27,
+    "podcastList": MessageLookupByLibrary.simpleMessage("Liste des podcasts"),
+    "podcastSubscribed": MessageLookupByLibrary.simpleMessage("Abonné au podcast"),
+    "popupMenuDownloadDes": MessageLookupByLibrary.simpleMessage("Télécharger l'épisode"),
+    "popupMenuLaterDes": MessageLookupByLibrary.simpleMessage("Ajouter à la playlist"),
+    "popupMenuLikeDes": MessageLookupByLibrary.simpleMessage("Ajouter l'épisode aux favoris"),
+    "popupMenuMarkDes": MessageLookupByLibrary.simpleMessage("Marquer l'épisode comme lu"),
+    "popupMenuPlayDes": MessageLookupByLibrary.simpleMessage("Lancer l'épisode"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("Gestion des données"),
+    "publishDate": MessageLookupByLibrary.simpleMessage("Date de publication"),
+    "published": m28,
     "publishedDaily": MessageLookupByLibrary.simpleMessage("Quotidien"),
     "publishedMonthly": MessageLookupByLibrary.simpleMessage("Mensuel"),
     "publishedWeekly": MessageLookupByLibrary.simpleMessage("Hebdomadaire"),
     "publishedYearly": MessageLookupByLibrary.simpleMessage("Annuel"),
-    "queue": MessageLookupByLibrary.simpleMessage(""),
-    "random": MessageLookupByLibrary.simpleMessage(""),
-    "recoverSubscribe": MessageLookupByLibrary.simpleMessage(
-      "Restaurer l\'abonnement",
-    ),
-    "refresh": MessageLookupByLibrary.simpleMessage(""),
-    "refreshArtwork": MessageLookupByLibrary.simpleMessage(
-      "Mettre à jour la vignette",
-    ),
+    "queue": MessageLookupByLibrary.simpleMessage("File d'attente"),
+    "random": MessageLookupByLibrary.simpleMessage("Aléatoire"),
+    "recoverSubscribe": MessageLookupByLibrary.simpleMessage("Restaurer l'abonnement"),
+    "refresh": MessageLookupByLibrary.simpleMessage("Actualiser"),
+    "refreshArtwork": MessageLookupByLibrary.simpleMessage("Mettre à jour la vignette"),
     "remove": MessageLookupByLibrary.simpleMessage("Supprimer"),
-    "removeConfirm": MessageLookupByLibrary.simpleMessage(
-      "Confirmer la suppression",
-    ),
-    "removeDownload": MessageLookupByLibrary.simpleMessage(""),
-    "removeNewMark": MessageLookupByLibrary.simpleMessage(""),
-    "removePodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Êtes-vous sûr de vouloir vous désabonner ?",
-    ),
-    "removedAt": m27,
-    "restartAppForEffect": MessageLookupByLibrary.simpleMessage(""),
-    "satellite": MessageLookupByLibrary.simpleMessage(""),
+    "removeConfirm": MessageLookupByLibrary.simpleMessage("Confirmer la suppression"),
+    "removeDownload": MessageLookupByLibrary.simpleMessage("Supprimer le téléchargement"),
+    "removeNewMark": MessageLookupByLibrary.simpleMessage("Retirer la marque nouveau"),
+    "removePodcastDes": MessageLookupByLibrary.simpleMessage("Êtes-vous sûr de vouloir vous désabonner ?"),
+    "removedAt": m29,
+    "restartAppForEffect": MessageLookupByLibrary.simpleMessage("Redémarrez l'application pour appliquer les changements."),
+    "resumeAll": MessageLookupByLibrary.simpleMessage("Tout reprendre"),
+    "satellite": MessageLookupByLibrary.simpleMessage("Satellite"),
     "save": MessageLookupByLibrary.simpleMessage("Sauvegarder"),
+    "saveLoggerLog": MessageLookupByLibrary.simpleMessage("Enregistrer le journal"),
     "schedule": MessageLookupByLibrary.simpleMessage("Programmation"),
-    "scheduleDisabled": MessageLookupByLibrary.simpleMessage(""),
-    "scheduleTime": m28,
+    "scheduleDisabled": MessageLookupByLibrary.simpleMessage("Planification désactivée."),
+    "scheduleTime": m30,
     "search": MessageLookupByLibrary.simpleMessage("Rechercher"),
-    "searchApi": MessageLookupByLibrary.simpleMessage(""),
-    "searchEngine": MessageLookupByLibrary.simpleMessage(""),
-    "searchEpisode": MessageLookupByLibrary.simpleMessage(
-      "Rechercher un épisode",
-    ),
-    "searchHelper": MessageLookupByLibrary.simpleMessage(
-      "Type the podcast name, keywords or enter a feed url.",
-    ),
-    "searchInstructions": MessageLookupByLibrary.simpleMessage(""),
-    "searchInvalidRss": MessageLookupByLibrary.simpleMessage(
-      "Lien RSS invalide",
-    ),
-    "searchPodcast": MessageLookupByLibrary.simpleMessage(
-      "Chercher un podcast",
-    ),
-    "searchWeb": MessageLookupByLibrary.simpleMessage(""),
-    "secCount": m29,
-    "secondsAgo": m30,
-    "selectMode": MessageLookupByLibrary.simpleMessage(""),
-    "selected": m31,
-    "settingStorage": MessageLookupByLibrary.simpleMessage(
-      "Espace de stockage",
-    ),
+    "searchApi": MessageLookupByLibrary.simpleMessage("API de recherche"),
+    "searchEngine": MessageLookupByLibrary.simpleMessage("Moteur de recherche"),
+    "searchEpisode": MessageLookupByLibrary.simpleMessage("Rechercher un épisode"),
+    "searchHelper": MessageLookupByLibrary.simpleMessage("Type the podcast name, keywords or enter a feed url."),
+    "searchInstructions": MessageLookupByLibrary.simpleMessage("Saisissez une URL RSS ou recherchez un podcast pour vous abonner."),
+    "searchInvalidRss": MessageLookupByLibrary.simpleMessage("Lien RSS invalide"),
+    "searchPodcast": MessageLookupByLibrary.simpleMessage("Chercher un podcast"),
+    "searchWeb": MessageLookupByLibrary.simpleMessage("Recherche web"),
+    "secCount": m31,
+    "secondsAgo": m32,
+    "selectAll": MessageLookupByLibrary.simpleMessage("Tout sélectionner"),
+    "selectMode": MessageLookupByLibrary.simpleMessage("Mode sélection"),
+    "selected": m33,
+    "settingStorage": MessageLookupByLibrary.simpleMessage("Espace de stockage"),
     "settings": MessageLookupByLibrary.simpleMessage("Paramètres"),
-    "settingsAccentColor": MessageLookupByLibrary.simpleMessage(
-      "Couleur principale",
-    ),
-    "settingsAppIntro": MessageLookupByLibrary.simpleMessage(
-      "Revoir l\'introduction",
-    ),
+    "settingsAccentColor": MessageLookupByLibrary.simpleMessage("Couleur principale"),
+    "settingsAppIntro": MessageLookupByLibrary.simpleMessage("Revoir l'introduction"),
     "settingsAppearance": MessageLookupByLibrary.simpleMessage("Apparence"),
-    "settingsAppearanceDes": MessageLookupByLibrary.simpleMessage(
-      "Couleurs et thèmes",
-    ),
+    "settingsAppearanceDes": MessageLookupByLibrary.simpleMessage("Couleurs et thèmes"),
     "settingsAudioCache": MessageLookupByLibrary.simpleMessage("Cache audio"),
-    "settingsAudioCacheDes": MessageLookupByLibrary.simpleMessage(
-      "Taille maximum du cache audio",
-    ),
-    "settingsAutoDelete": MessageLookupByLibrary.simpleMessage(
-      "Suppression des fichiers ",
-    ),
-    "settingsAutoDeleteAfterPlayed": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteAfterTime": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteAfterTimeDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteDes": MessageLookupByLibrary.simpleMessage(
-      "30 jours par défaut",
-    ),
-    "settingsAutoDeleteOldestIfTotalAbove":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteOldestIfTotalAboveDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownload": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadNewPodcast": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadNewPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsAutoDownloadOnForbidden": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadOnForbiddenDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsAutoPlayDes": MessageLookupByLibrary.simpleMessage(
-      "Lancer automatiquement l\'épisode suivant",
-    ),
-    "settingsAutoSync": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoSyncDes": MessageLookupByLibrary.simpleMessage(""),
+    "settingsAudioCacheDes": MessageLookupByLibrary.simpleMessage("Taille maximum du cache audio"),
+    "settingsAutoDelete": MessageLookupByLibrary.simpleMessage("Suppression des fichiers "),
+    "settingsAutoDeleteAfterPlayed": MessageLookupByLibrary.simpleMessage("Supprimer les téléchargements lus"),
+    "settingsAutoDeleteAfterTime": MessageLookupByLibrary.simpleMessage("Supprimer les anciens téléchargements"),
+    "settingsAutoDeleteAfterTimeDes": MessageLookupByLibrary.simpleMessage("Supprimer les téléchargements plus anciens que..."),
+    "settingsAutoDeleteDes": MessageLookupByLibrary.simpleMessage("30 jours par défaut"),
+    "settingsAutoDeleteOldestIfTotalAbove": MessageLookupByLibrary.simpleMessage("Limiter l'espace de téléchargement"),
+    "settingsAutoDeleteOldestIfTotalAboveDes": MessageLookupByLibrary.simpleMessage("Si la taille totale dépasse cette limite, les plus anciens téléchargements seront supprimés."),
+    "settingsAutoDownload": MessageLookupByLibrary.simpleMessage("Téléchargement auto global"),
+    "settingsAutoDownloadDes": MessageLookupByLibrary.simpleMessage("Télécharger les nouveaux épisodes après synchronisation si le podcast l'active."),
+    "settingsAutoDownloadNewPodcast": MessageLookupByLibrary.simpleMessage("Téléchargement auto par défaut"),
+    "settingsAutoDownloadNewPodcastDes": MessageLookupByLibrary.simpleMessage("Valeur de téléchargement auto pour les nouveaux abonnements."),
+    "settingsAutoDownloadOnForbidden": MessageLookupByLibrary.simpleMessage("Téléchargement auto sur connexions interdites"),
+    "settingsAutoDownloadOnForbiddenDes": MessageLookupByLibrary.simpleMessage("Si désactivé, les téléchargements auto sur connexions interdites seront immédiatement mis en pause."),
+    "settingsAutoPlayDes": MessageLookupByLibrary.simpleMessage("Lancer automatiquement l'épisode suivant"),
+    "settingsAutoSync": MessageLookupByLibrary.simpleMessage("Synchronisation auto"),
+    "settingsAutoSyncDes": MessageLookupByLibrary.simpleMessage("Actualiser périodiquement tous les podcasts en arrière-plan."),
     "settingsBackup": MessageLookupByLibrary.simpleMessage("Backup"),
-    "settingsBackupCategories": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupCategoriesDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupCategoriesImportDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupConfirmationDatabaseOverwrite":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupConfirmationDatabaseReset":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupConfirmationSettingsOverwrite":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupConfirmationSettingsReset":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabaseBackupFile": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupDatabaseBackupFileDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupDatabaseCategoriesDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupDatabaseHistory": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabasePlaylists": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabasePodcasts": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDes": MessageLookupByLibrary.simpleMessage(
-      "Sauvegarde des données de l\'application",
-    ),
-    "settingsBackupFile": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupLegacyFile": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupLegacyFileDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupPassword": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupPasswordDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBoostVolume": MessageLookupByLibrary.simpleMessage(
-      "Booster le volume",
-    ),
-    "settingsBoostVolumeDes": MessageLookupByLibrary.simpleMessage(
-      "Définir la puissance du volume",
-    ),
-    "settingsColors": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDefaultFilterAndroidAuto": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsDefaultFilterAndroidAutoDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsDefaultFilters": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDefaultGrid": MessageLookupByLibrary.simpleMessage(
-      "Vue par défaut",
-    ),
-    "settingsDefaultGridDownload": MessageLookupByLibrary.simpleMessage(
-      "Onglet Téléchargés",
-    ),
-    "settingsDefaultGridFavorite": MessageLookupByLibrary.simpleMessage(
-      "Onglet Favoris",
-    ),
-    "settingsDefaultGridPodcast": MessageLookupByLibrary.simpleMessage(
-      "Onglet podcasts",
-    ),
-    "settingsDefaultGridRecent": MessageLookupByLibrary.simpleMessage(
-      "Onglet Récents",
-    ),
-    "settingsDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Revoir le tutoriel",
-    ),
-    "settingsDiscoveryDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDownloadAskOnForbidden": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDownloadAskOnForbiddenDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsDownloadPosition": MessageLookupByLibrary.simpleMessage(
-      "Download position",
-    ),
-    "settingsDownloads": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDownloadsDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsEpisodeManagement": MessageLookupByLibrary.simpleMessage(""),
-    "settingsExportDes": MessageLookupByLibrary.simpleMessage(
-      "Exporter et importer les paramètres de l\'application.",
-    ),
-    "settingsFastForwardSec": MessageLookupByLibrary.simpleMessage(
-      "Avance rapide",
-    ),
-    "settingsFastForwardSecDes": MessageLookupByLibrary.simpleMessage(
-      "Saut avant",
-    ),
+    "settingsBackupCategories": MessageLookupByLibrary.simpleMessage("Catégories"),
+    "settingsBackupCategoriesDes": MessageLookupByLibrary.simpleMessage("Catégories de paramètres à exporter, importer ou réinitialiser."),
+    "settingsBackupCategoriesImportDes": MessageLookupByLibrary.simpleMessage("Catégories de paramètres à importer."),
+    "settingsBackupConfirmationDatabaseOverwrite": MessageLookupByLibrary.simpleMessage("Voulez-vous vraiment effacer les catégories sélectionnées de la base de données et les remplacer par la sauvegarde ?"),
+    "settingsBackupConfirmationDatabaseReset": MessageLookupByLibrary.simpleMessage("Voulez-vous vraiment réinitialiser les catégories sélectionnées de la base de données ?"),
+    "settingsBackupConfirmationSettingsOverwrite": MessageLookupByLibrary.simpleMessage("Voulez-vous vraiment écraser les paramètres actuels des catégories sélectionnées ?"),
+    "settingsBackupConfirmationSettingsReset": MessageLookupByLibrary.simpleMessage("Voulez-vous vraiment réinitialiser les paramètres des catégories sélectionnées ?"),
+    "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage("Base de données"),
+    "settingsBackupDatabaseBackupFile": MessageLookupByLibrary.simpleMessage("Fichier de base de données"),
+    "settingsBackupDatabaseBackupFileDes": MessageLookupByLibrary.simpleMessage("Exporter, importer et réinitialiser les données de l'application."),
+    "settingsBackupDatabaseCategoriesDes": MessageLookupByLibrary.simpleMessage("Catégories de base de données à exporter, importer ou réinitialiser."),
+    "settingsBackupDatabaseHistory": MessageLookupByLibrary.simpleMessage("Historique de lecture et d'abonnements"),
+    "settingsBackupDatabasePlaylists": MessageLookupByLibrary.simpleMessage("Listes de lecture"),
+    "settingsBackupDatabasePodcasts": MessageLookupByLibrary.simpleMessage("Podcasts, épisodes et groupes"),
+    "settingsBackupDes": MessageLookupByLibrary.simpleMessage("Sauvegarde des données de l'application"),
+    "settingsBackupFile": MessageLookupByLibrary.simpleMessage("Fichier de sauvegarde des paramètres"),
+    "settingsBackupLegacyFile": MessageLookupByLibrary.simpleMessage("Ancien fichier de sauvegarde"),
+    "settingsBackupLegacyFileDes": MessageLookupByLibrary.simpleMessage("Importer des sauvegardes créées avant la v0.10."),
+    "settingsBackupOPMLCategoriesDes": MessageLookupByLibrary.simpleMessage("Catégories du fichier OPML à exporter."),
+    "settingsBackupOPMLCategoriesGroupedPodcasts": MessageLookupByLibrary.simpleMessage("Podcasts groupés"),
+    "settingsBackupOPMLCategoriesGroupedPodcastsDes": MessageLookupByLibrary.simpleMessage("Les groupes ne sont pas pris en charge par la plupart des lecteurs et peuvent dupliquer les podcasts."),
+    "settingsBackupOPMLCategoriesPlainPodcasts": MessageLookupByLibrary.simpleMessage("Podcasts"),
+    "settingsBackupOPMLCategoriesPlainPodcastsDes": MessageLookupByLibrary.simpleMessage("Liste simple de podcasts pour les lecteurs sans gestion des groupes."),
+    "settingsBackupPassword": MessageLookupByLibrary.simpleMessage("Mot de passe de sauvegarde"),
+    "settingsBackupPasswordDes": MessageLookupByLibrary.simpleMessage("Mot de passe facultatif pour chiffrer à l'export ou déchiffrer à l'import."),
+    "settingsBoostVolume": MessageLookupByLibrary.simpleMessage("Booster le volume"),
+    "settingsBoostVolumeDes": MessageLookupByLibrary.simpleMessage("Définir la puissance du volume"),
+    "settingsColors": MessageLookupByLibrary.simpleMessage("Couleurs"),
+    "settingsDefaultFilterAndroidAuto": MessageLookupByLibrary.simpleMessage("Filtres Android Auto"),
+    "settingsDefaultFilterAndroidAutoDes": MessageLookupByLibrary.simpleMessage("Filtres appliqués à la bibliothèque Android Auto. Seuls les 108 premiers éléments sont affichés."),
+    "settingsDefaultFilters": MessageLookupByLibrary.simpleMessage("Filtres par défaut"),
+    "settingsDefaultGrid": MessageLookupByLibrary.simpleMessage("Vue par défaut"),
+    "settingsDefaultGridDownload": MessageLookupByLibrary.simpleMessage("Onglet Téléchargés"),
+    "settingsDefaultGridFavorite": MessageLookupByLibrary.simpleMessage("Onglet Favoris"),
+    "settingsDefaultGridPodcast": MessageLookupByLibrary.simpleMessage("Onglet podcasts"),
+    "settingsDefaultGridRecent": MessageLookupByLibrary.simpleMessage("Onglet Récents"),
+    "settingsDiscovery": MessageLookupByLibrary.simpleMessage("Revoir le tutoriel"),
+    "settingsDiscoveryDes": MessageLookupByLibrary.simpleMessage("Voulez-vous vraiment réactiver « Découvrir les fonctionnalités » ?"),
+    "settingsDownloadAskOnForbidden": MessageLookupByLibrary.simpleMessage("Demander sur connexion interdite"),
+    "settingsDownloadAskOnForbiddenDes": MessageLookupByLibrary.simpleMessage("Sans confirmation, le téléchargement ne démarrera pas."),
+    "settingsDownloadPosition": MessageLookupByLibrary.simpleMessage("Download position"),
+    "settingsDownloadPositionDes": MessageLookupByLibrary.simpleMessage("Dossier pour enregistrer les nouveaux téléchargements :"),
+    "settingsDownloads": MessageLookupByLibrary.simpleMessage("Téléchargements"),
+    "settingsDownloadsDes": MessageLookupByLibrary.simpleMessage("Téléchargement auto, suppression auto et connexions interdites"),
+    "settingsEpisodeManagement": MessageLookupByLibrary.simpleMessage("Gestion des épisodes"),
+    "settingsExportDes": MessageLookupByLibrary.simpleMessage("Exporter et importer les paramètres de l'application."),
+    "settingsFastForwardSec": MessageLookupByLibrary.simpleMessage("Avance rapide"),
+    "settingsFastForwardSecDes": MessageLookupByLibrary.simpleMessage("Saut avant"),
     "settingsFeedback": MessageLookupByLibrary.simpleMessage("Feedback"),
-    "settingsFeedbackDes": MessageLookupByLibrary.simpleMessage(
-      "Report de bug et demande d\'ajout de fonction",
-    ),
-    "settingsForbiddenDownloadConnections":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsForbiddenDownloadConnectionsDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsFullStop": MessageLookupByLibrary.simpleMessage(""),
-    "settingsFullStopDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsGeneral": MessageLookupByLibrary.simpleMessage(""),
+    "settingsFeedbackDes": MessageLookupByLibrary.simpleMessage("Report de bug et demande d'ajout de fonction"),
+    "settingsForbiddenDownloadConnections": MessageLookupByLibrary.simpleMessage("Connexions interdites"),
+    "settingsForbiddenDownloadConnectionsDes": MessageLookupByLibrary.simpleMessage("Les téléchargements seront interdits sur les connexions sélectionnées."),
+    "settingsFullStop": MessageLookupByLibrary.simpleMessage("Arrêt complet"),
+    "settingsFullStopDes": MessageLookupByLibrary.simpleMessage("Fermer l'application lors de l'arrêt."),
+    "settingsGeneral": MessageLookupByLibrary.simpleMessage("Général"),
     "settingsHistory": MessageLookupByLibrary.simpleMessage("Historique"),
-    "settingsHistoryDes": MessageLookupByLibrary.simpleMessage(
-      "Gestion des données",
-    ),
-    "settingsHomeTabAdd": MessageLookupByLibrary.simpleMessage(""),
-    "settingsHomeTabName": MessageLookupByLibrary.simpleMessage(""),
-    "settingsHomeTabNew": MessageLookupByLibrary.simpleMessage(""),
-    "settingsHomeTabs": MessageLookupByLibrary.simpleMessage(""),
+    "settingsHistoryDes": MessageLookupByLibrary.simpleMessage("Gestion des données"),
+    "settingsHomeTabAdd": MessageLookupByLibrary.simpleMessage("Ajouter un onglet"),
+    "settingsHomeTabName": MessageLookupByLibrary.simpleMessage("Nom de l'onglet"),
+    "settingsHomeTabNew": MessageLookupByLibrary.simpleMessage("Nouvel onglet"),
+    "settingsHomeTabs": MessageLookupByLibrary.simpleMessage("Onglets d'accueil"),
     "settingsInfo": MessageLookupByLibrary.simpleMessage("Informations"),
-    "settingsInterface": MessageLookupByLibrary.simpleMessage(
-      "Interface utilisateur",
-    ),
-    "settingsInterfaceDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsLanguage": MessageLookupByLibrary.simpleMessage(""),
-    "settingsLegacy": MessageLookupByLibrary.simpleMessage(""),
+    "settingsInterface": MessageLookupByLibrary.simpleMessage("Interface utilisateur"),
+    "settingsInterfaceDes": MessageLookupByLibrary.simpleMessage("Interface par défaut"),
+    "settingsLanguage": MessageLookupByLibrary.simpleMessage("Langue"),
+    "settingsLegacy": MessageLookupByLibrary.simpleMessage("Paramètres (Ancien)"),
     "settingsLibraries": MessageLookupByLibrary.simpleMessage("Librairies"),
-    "settingsLibrariesDes": MessageLookupByLibrary.simpleMessage(
-      "Librairies opensource utilisées",
-    ),
-    "settingsLookAndFeel": MessageLookupByLibrary.simpleMessage(""),
-    "settingsLookAndFeelDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsManageDownload": MessageLookupByLibrary.simpleMessage(
-      "Gérer les téléchargements",
-    ),
-    "settingsManageDownloadDes": MessageLookupByLibrary.simpleMessage(
-      "Gestion des fichiers audio téléchargés",
-    ),
-    "settingsManufacturerNotificationLayout":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsMarkListenedSkip": MessageLookupByLibrary.simpleMessage(
-      "Mark as listened when skipped",
-    ),
-    "settingsMarkListenedSkipDes": MessageLookupByLibrary.simpleMessage(
-      "Auto mark episode as listened when it was skipped to next",
-    ),
-    "settingsMediaControls": MessageLookupByLibrary.simpleMessage(""),
-    "settingsMediaControlsDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsMenuAutoPlay": MessageLookupByLibrary.simpleMessage(
-      "Lecture automatique",
-    ),
-    "settingsNetworkCellular": MessageLookupByLibrary.simpleMessage(
-      "Utilisation du réseau mobile",
-    ),
-    "settingsNetworkCellularDes": MessageLookupByLibrary.simpleMessage(
-      "Demander une confirmation avant de lancer un téléchargement",
-    ),
-    "settingsNewEpisodes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMark": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkAge": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkAgeDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkDuplicate": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesMarkDuplicateDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesMarkNewPodcast": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesMarkNewPodcastDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkUnseen": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkUnseenDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmark": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkAge": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkAgeDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkInteracted": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmarkInteractedDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkPlayed": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkPlayedDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmarkWaitSync": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmarkWaitSyncDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsPauseDownloadOnForbiddenConnected":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsPauseDownloadOnForbiddenConnectedDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsPlayback": MessageLookupByLibrary.simpleMessage(""),
-    "settingsPlaybackDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsPlayerState": MessageLookupByLibrary.simpleMessage(""),
-    "settingsPopupMenu": MessageLookupByLibrary.simpleMessage(
-      "Menu popup des épisodes",
-    ),
-    "settingsPopupMenuDes": MessageLookupByLibrary.simpleMessage(
-      "Configuration du menu popup",
-    ),
+    "settingsLibrariesDes": MessageLookupByLibrary.simpleMessage("Librairies opensource utilisées"),
+    "settingsLookAndFeel": MessageLookupByLibrary.simpleMessage("Apparence"),
+    "settingsLookAndFeelDes": MessageLookupByLibrary.simpleMessage("Couleurs, polices et retour haptique"),
+    "settingsManageDownload": MessageLookupByLibrary.simpleMessage("Gérer les téléchargements"),
+    "settingsManageDownloadDes": MessageLookupByLibrary.simpleMessage("Gestion des fichiers audio téléchargés"),
+    "settingsManufacturerNotificationLayout": MessageLookupByLibrary.simpleMessage("Disposition de notification du fabricant"),
+    "settingsMarkListenedSkip": MessageLookupByLibrary.simpleMessage("Mark as listened when skipped"),
+    "settingsMarkListenedSkipDes": MessageLookupByLibrary.simpleMessage("Auto mark episode as listened when it was skipped to next"),
+    "settingsMediaControls": MessageLookupByLibrary.simpleMessage("Contrôles multimédia dans la notification"),
+    "settingsMediaControlsDes": MessageLookupByLibrary.simpleMessage("La position des boutons peut varier selon la version d'Android."),
+    "settingsMenuAutoPlay": MessageLookupByLibrary.simpleMessage("Lecture automatique"),
+    "settingsNetworkCellular": MessageLookupByLibrary.simpleMessage("Utilisation du réseau mobile"),
+    "settingsNetworkCellularDes": MessageLookupByLibrary.simpleMessage("Demander une confirmation avant de lancer un téléchargement"),
+    "settingsNewEpisodes": MessageLookupByLibrary.simpleMessage("Nouveaux épisodes"),
+    "settingsNewEpisodesDes": MessageLookupByLibrary.simpleMessage("Critères des nouveaux épisodes."),
+    "settingsNewEpisodesMark": MessageLookupByLibrary.simpleMessage("Marquer les nouveaux épisodes"),
+    "settingsNewEpisodesMarkAge": MessageLookupByLibrary.simpleMessage("Âge maximal"),
+    "settingsNewEpisodesMarkAgeDes": MessageLookupByLibrary.simpleMessage("Date de publication plus récente que..."),
+    "settingsNewEpisodesMarkDes": MessageLookupByLibrary.simpleMessage("Critères pour marquer les épisodes comme nouveaux après synchronisation."),
+    "settingsNewEpisodesMarkDuplicate": MessageLookupByLibrary.simpleMessage("Doublon"),
+    "settingsNewEpisodesMarkDuplicateDes": MessageLookupByLibrary.simpleMessage("Les versions en double peuvent être marquées comme nouvelles."),
+    "settingsNewEpisodesMarkNewPodcast": MessageLookupByLibrary.simpleMessage("Nouveau podcast"),
+    "settingsNewEpisodesMarkNewPodcastDes": MessageLookupByLibrary.simpleMessage("Les épisodes peuvent être marqués comme nouveaux lors du premier abonnement."),
+    "settingsNewEpisodesMarkUnseen": MessageLookupByLibrary.simpleMessage("Non vu"),
+    "settingsNewEpisodesMarkUnseenDes": MessageLookupByLibrary.simpleMessage("L'épisode n'était pas dans la base de données avant la synchronisation."),
+    "settingsNewEpisodesUnmark": MessageLookupByLibrary.simpleMessage("Retirer la marque nouveau"),
+    "settingsNewEpisodesUnmarkAge": MessageLookupByLibrary.simpleMessage("Âge minimal"),
+    "settingsNewEpisodesUnmarkAgeDes": MessageLookupByLibrary.simpleMessage("Date de publication plus ancienne que..."),
+    "settingsNewEpisodesUnmarkDes": MessageLookupByLibrary.simpleMessage("Critères pour retirer automatiquement la marque nouveau."),
+    "settingsNewEpisodesUnmarkInteracted": MessageLookupByLibrary.simpleMessage("Consulté"),
+    "settingsNewEpisodesUnmarkInteractedDes": MessageLookupByLibrary.simpleMessage("Les détails de l'épisode ont été ouverts ou l'épisode sélectionné."),
+    "settingsNewEpisodesUnmarkPlayed": MessageLookupByLibrary.simpleMessage("Lu"),
+    "settingsNewEpisodesUnmarkPlayedDes": MessageLookupByLibrary.simpleMessage("L'épisode a été lu."),
+    "settingsNewEpisodesUnmarkWaitSync": MessageLookupByLibrary.simpleMessage("Attendre la prochaine synchro"),
+    "settingsNewEpisodesUnmarkWaitSyncDes": MessageLookupByLibrary.simpleMessage("Retirer les marques nouveau uniquement lors de la synchronisation."),
+    "settingsPauseDownloadOnForbiddenConnected": MessageLookupByLibrary.simpleMessage("Mettre en pause et reprendre selon la connexion"),
+    "settingsPauseDownloadOnForbiddenConnectedDes": MessageLookupByLibrary.simpleMessage("Tous les téléchargements sont mis en pause sur connexion interdite et repris ensuite."),
+    "settingsPlayback": MessageLookupByLibrary.simpleMessage("Lecture"),
+    "settingsPlaybackDes": MessageLookupByLibrary.simpleMessage("Comportement de lecture"),
+    "settingsPlayerState": MessageLookupByLibrary.simpleMessage("État du lecteur audio"),
+    "settingsPopupMenu": MessageLookupByLibrary.simpleMessage("Menu popup des épisodes"),
+    "settingsPopupMenuDes": MessageLookupByLibrary.simpleMessage("Configuration du menu popup"),
     "settingsPrefrence": MessageLookupByLibrary.simpleMessage("Préférences"),
-    "settingsRequirements": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRequirementsAll": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRequirementsAny": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRequirementsDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsReset": MessageLookupByLibrary.simpleMessage(""),
+    "settingsRequirements": MessageLookupByLibrary.simpleMessage("Conditions"),
+    "settingsRequirementsAll": MessageLookupByLibrary.simpleMessage("Toutes"),
+    "settingsRequirementsAny": MessageLookupByLibrary.simpleMessage("Au moins une"),
+    "settingsRequirementsDes": MessageLookupByLibrary.simpleMessage("En plus de ce qui précède, exiger toutes ou l'une des conditions suivantes."),
+    "settingsReset": MessageLookupByLibrary.simpleMessage("Réinitialiser"),
     "settingsRewindSec": MessageLookupByLibrary.simpleMessage("Retour rapide"),
-    "settingsRewindSecDes": MessageLookupByLibrary.simpleMessage(
-      "Saut arrière",
-    ),
-    "settingsSTAuto": MessageLookupByLibrary.simpleMessage(
-      "Activation automatique de la minuterie",
-    ),
-    "settingsSTAutoDes": MessageLookupByLibrary.simpleMessage(
-      "Démarrer la minuterie à l\'horaire programmé",
-    ),
-    "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage(
-      "Durée par défaut",
-    ),
-    "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage(
-      "Configuration de la minuterie",
-    ),
-    "settingsSTMode": MessageLookupByLibrary.simpleMessage(
-      "Mode minuterie automatique",
-    ),
-    "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSTWaitEpisodeEndDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSearchApi": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSearchEngine": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSearchMode": MessageLookupByLibrary.simpleMessage(""),
+    "settingsRewindSecDes": MessageLookupByLibrary.simpleMessage("Saut arrière"),
+    "settingsSTAuto": MessageLookupByLibrary.simpleMessage("Activation automatique de la minuterie"),
+    "settingsSTAutoDes": MessageLookupByLibrary.simpleMessage("Démarrer la minuterie à l'horaire programmé"),
+    "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage("Durée par défaut"),
+    "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage("Configuration de la minuterie"),
+    "settingsSTKillApp": MessageLookupByLibrary.simpleMessage("Fermer l'app à la fin du minuteur"),
+    "settingsSTKillAppDes": MessageLookupByLibrary.simpleMessage("Enregistrer la progression et fermer le processus après la mise en pause du minuteur pour économiser la batterie."),
+    "settingsSTMode": MessageLookupByLibrary.simpleMessage("Mode minuterie automatique"),
+    "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage("Lire jusqu'à la fin"),
+    "settingsSTWaitEpisodeEndDes": MessageLookupByLibrary.simpleMessage("Attendre la fin de l'épisode en cours avant d'arrêter la lecture à l'expiration du minuteur."),
+    "settingsSearchApi": MessageLookupByLibrary.simpleMessage("API de recherche par défaut"),
+    "settingsSearchEngine": MessageLookupByLibrary.simpleMessage("Moteur de recherche par défaut"),
+    "settingsSearchMode": MessageLookupByLibrary.simpleMessage("Rechercher sur le web par défaut"),
     "settingsSpeeds": MessageLookupByLibrary.simpleMessage("Speeds"),
-    "settingsSpeedsDes": MessageLookupByLibrary.simpleMessage(
-      "Customize the speeds avaliable",
-    ),
+    "settingsSpeedsDes": MessageLookupByLibrary.simpleMessage("Customize the speeds avaliable"),
     "settingsSyncing": MessageLookupByLibrary.simpleMessage("Synchronisation"),
-    "settingsSyncingDes": MessageLookupByLibrary.simpleMessage(
-      "Actualisation des podcasts en arrière-plan",
-    ),
-    "settingsSyncingInterval": MessageLookupByLibrary.simpleMessage(""),
-    "settingsTapToOpenPopupMenu": MessageLookupByLibrary.simpleMessage(
-      "Ouverture du menu",
-    ),
-    "settingsTapToOpenPopupMenuDes": MessageLookupByLibrary.simpleMessage(
-      "Effectuer un appui long pour ouvrir la page de l\'épisode",
-    ),
+    "settingsSyncingDes": MessageLookupByLibrary.simpleMessage("Actualisation des podcasts en arrière-plan"),
+    "settingsSyncingInterval": MessageLookupByLibrary.simpleMessage("Intervalle de synchronisation"),
+    "settingsTapToOpenPopupMenu": MessageLookupByLibrary.simpleMessage("Ouverture du menu"),
+    "settingsTapToOpenPopupMenuDes": MessageLookupByLibrary.simpleMessage("Effectuer un appui long pour ouvrir la page de l'épisode"),
     "settingsTheme": MessageLookupByLibrary.simpleMessage("Thème"),
-    "settingsTrueBlack": MessageLookupByLibrary.simpleMessage(""),
-    "settingsTrueBlackDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsUseSystemAccentColor": MessageLookupByLibrary.simpleMessage(""),
+    "settingsTrueBlack": MessageLookupByLibrary.simpleMessage("Noir pur"),
+    "settingsTrueBlackDes": MessageLookupByLibrary.simpleMessage("Surfaces noires en thème sombre"),
+    "settingsUseSystemAccentColor": MessageLookupByLibrary.simpleMessage("Utiliser la couleur d'accentuation système"),
     "share": MessageLookupByLibrary.simpleMessage("Partager"),
     "showNotesFonts": MessageLookupByLibrary.simpleMessage("Show notes font"),
     "size": MessageLookupByLibrary.simpleMessage("Taille"),
-    "skipSecondsAtEnd": MessageLookupByLibrary.simpleMessage(
-      "Skip seconds at end",
-    ),
-    "skipSecondsAtStart": MessageLookupByLibrary.simpleMessage(
-      "Passer les premières secondes du début",
-    ),
+    "skipSecondsAtEnd": MessageLookupByLibrary.simpleMessage("Skip seconds at end"),
+    "skipSecondsAtStart": MessageLookupByLibrary.simpleMessage("Passer les premières secondes du début"),
     "skipSilence": MessageLookupByLibrary.simpleMessage("Skip silence"),
     "skipToNext": MessageLookupByLibrary.simpleMessage("Skip to next"),
-    "skipToPrevious": MessageLookupByLibrary.simpleMessage(""),
+    "skipToPrevious": MessageLookupByLibrary.simpleMessage("Épisode précédent"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Minuterie"),
-    "sleepTimerCancel": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerExpireAt": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerStart": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerWait": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerWaitFor": MessageLookupByLibrary.simpleMessage(""),
-    "sortBy": MessageLookupByLibrary.simpleMessage(""),
-    "sortOrder": MessageLookupByLibrary.simpleMessage(""),
+    "sleepTimerCancel": MessageLookupByLibrary.simpleMessage("Annuler le minuteur"),
+    "sleepTimerExpireAt": MessageLookupByLibrary.simpleMessage("Expire à"),
+    "sleepTimerStart": MessageLookupByLibrary.simpleMessage("Démarrer le minuteur"),
+    "sleepTimerWait": MessageLookupByLibrary.simpleMessage("En attente de la fin de l'épisode"),
+    "sleepTimerWaitFor": MessageLookupByLibrary.simpleMessage("Attendre (minutes)"),
+    "sortBy": MessageLookupByLibrary.simpleMessage("Trier par"),
+    "sortOrder": MessageLookupByLibrary.simpleMessage("Ordre de tri"),
     "status": MessageLookupByLibrary.simpleMessage("Status"),
-    "statusAuthError": MessageLookupByLibrary.simpleMessage(
-      "Authentication error",
-    ),
+    "statusAuthError": MessageLookupByLibrary.simpleMessage("Authentication error"),
     "statusFail": MessageLookupByLibrary.simpleMessage("Failed"),
     "statusSuccess": MessageLookupByLibrary.simpleMessage("Successful"),
     "stop": MessageLookupByLibrary.simpleMessage("Stop"),
-    "subscribe": MessageLookupByLibrary.simpleMessage("S\'abonner"),
-    "subscribeExportDes": MessageLookupByLibrary.simpleMessage(
-      "Exporter le fichier OPML de tous les podcasts.",
-    ),
-    "subscribed": MessageLookupByLibrary.simpleMessage(""),
-    "suggestName": MessageLookupByLibrary.simpleMessage(""),
-    "sync": MessageLookupByLibrary.simpleMessage(""),
-    "syncFinished": MessageLookupByLibrary.simpleMessage(""),
+    "subscribe": MessageLookupByLibrary.simpleMessage("S'abonner"),
+    "subscribeExportDes": MessageLookupByLibrary.simpleMessage("Exporter le fichier OPML de tous les podcasts."),
+    "subscribed": MessageLookupByLibrary.simpleMessage("Abonné"),
+    "suggestName": MessageLookupByLibrary.simpleMessage("Suggérez un nouveau nom pour Tsacdop-Fork !"),
+    "sync": MessageLookupByLibrary.simpleMessage("Synchroniser"),
+    "syncFinished": MessageLookupByLibrary.simpleMessage("Synchronisation terminée"),
     "syncNow": MessageLookupByLibrary.simpleMessage("Sync now"),
-    "syncStarted": MessageLookupByLibrary.simpleMessage(""),
+    "syncStarted": MessageLookupByLibrary.simpleMessage("Synchronisation démarrée"),
     "systemDefault": MessageLookupByLibrary.simpleMessage("Système par défaut"),
-    "timeLastPlayed": m32,
-    "timeLeft": m33,
-    "to": m34,
-    "toastAddPlaylist": MessageLookupByLibrary.simpleMessage(
-      "Ajouter l\'épisode à la playlist.",
-    ),
-    "toastBackupRestoreFailure": MessageLookupByLibrary.simpleMessage(""),
-    "toastBackupRestoreSuccess": MessageLookupByLibrary.simpleMessage(""),
-    "toastDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Tutoriel réinitialisé, veuillez redémarrer l\'application.",
-    ),
-    "toastFileError": MessageLookupByLibrary.simpleMessage(
-      "Erreur du fichier, échec de l\'abonnement.",
-    ),
-    "toastFileNotValid": MessageLookupByLibrary.simpleMessage(
-      "Fichier invalide.",
-    ),
-    "toastHomeGroupNotSupport": MessageLookupByLibrary.simpleMessage(
-      "Le groupe Home n\'est pas pris en charge",
-    ),
-    "toastImportSettingsSuccess": MessageLookupByLibrary.simpleMessage(
-      "Importation des paramètres effectuée",
-    ),
-    "toastOneGroup": MessageLookupByLibrary.simpleMessage(
-      "Sélectionnez au moins un groupe",
-    ),
-    "toastPodcastRecovering": MessageLookupByLibrary.simpleMessage(
-      "Récupération en cours, patientez un instant.",
-    ),
-    "toastReadFile": MessageLookupByLibrary.simpleMessage(
-      "Lecture du fichier réussie",
-    ),
-    "toastRecoverFailed": MessageLookupByLibrary.simpleMessage(
-      "Échec de la récupération du podcast",
-    ),
-    "toastRemovePlaylist": MessageLookupByLibrary.simpleMessage(
-      "L\'épisode a été supprimé de la playlist.",
-    ),
-    "toastResetSuccessful": MessageLookupByLibrary.simpleMessage(""),
-    "toastRestart": MessageLookupByLibrary.simpleMessage(""),
-    "toastSettingSaved": MessageLookupByLibrary.simpleMessage(
-      "Paramètres sauvegardés",
-    ),
+    "timeLastPlayed": m34,
+    "timeLeft": m35,
+    "to": m36,
+    "toastAddPlaylist": MessageLookupByLibrary.simpleMessage("Ajouter l'épisode à la playlist."),
+    "toastBackupRestoreFailure": MessageLookupByLibrary.simpleMessage("Échec de la restauration !"),
+    "toastBackupRestoreSuccess": MessageLookupByLibrary.simpleMessage("Sauvegarde restaurée avec succès !"),
+    "toastDiscovery": MessageLookupByLibrary.simpleMessage("Tutoriel réinitialisé, veuillez redémarrer l'application."),
+    "toastFileError": MessageLookupByLibrary.simpleMessage("Erreur du fichier, échec de l'abonnement."),
+    "toastFileNotValid": MessageLookupByLibrary.simpleMessage("Fichier invalide."),
+    "toastHomeGroupNotSupport": MessageLookupByLibrary.simpleMessage("Le groupe Home n'est pas pris en charge"),
+    "toastImportSettingsSuccess": MessageLookupByLibrary.simpleMessage("Importation des paramètres effectuée"),
+    "toastOneGroup": MessageLookupByLibrary.simpleMessage("Sélectionnez au moins un groupe"),
+    "toastPodcastRecovering": MessageLookupByLibrary.simpleMessage("Récupération en cours, patientez un instant."),
+    "toastReadFile": MessageLookupByLibrary.simpleMessage("Lecture du fichier réussie"),
+    "toastRecoverFailed": MessageLookupByLibrary.simpleMessage("Échec de la récupération du podcast"),
+    "toastRemovePlaylist": MessageLookupByLibrary.simpleMessage("L'épisode a été supprimé de la playlist."),
+    "toastResetSuccessful": MessageLookupByLibrary.simpleMessage("Réinitialisation réussie !"),
+    "toastRestart": MessageLookupByLibrary.simpleMessage("Veuillez redémarrer l'application immédiatement."),
+    "toastSettingSaved": MessageLookupByLibrary.simpleMessage("Paramètres sauvegardés"),
     "toastTimeEqualEnd": MessageLookupByLibrary.simpleMessage("Heure de fin"),
-    "toastTimeEqualStart": MessageLookupByLibrary.simpleMessage(
-      "Heure de démarrage",
-    ),
-    "translate": MessageLookupByLibrary.simpleMessage(""),
+    "toastTimeEqualStart": MessageLookupByLibrary.simpleMessage("Heure de démarrage"),
+    "total": MessageLookupByLibrary.simpleMessage("Total "),
+    "translate": MessageLookupByLibrary.simpleMessage("Traduire"),
     "translators": MessageLookupByLibrary.simpleMessage("Traducteurs"),
     "understood": MessageLookupByLibrary.simpleMessage("Compris"),
     "undo": MessageLookupByLibrary.simpleMessage("ANNULER"),
     "unlike": MessageLookupByLibrary.simpleMessage("Unlike"),
-    "unliked": MessageLookupByLibrary.simpleMessage(
-      "L\'épisode a été supprimé des favoris.",
-    ),
-    "unsupported": MessageLookupByLibrary.simpleMessage(""),
+    "unliked": MessageLookupByLibrary.simpleMessage("L'épisode a été supprimé des favoris."),
+    "unsupported": MessageLookupByLibrary.simpleMessage("Non pris en charge"),
     "updateDate": MessageLookupByLibrary.simpleMessage("Date de mise à jour"),
-    "updateEpisodesCount": m35,
-    "updateFailed": MessageLookupByLibrary.simpleMessage(
-      "Échec de la mise à jour, erreur réseau",
-    ),
+    "updateEpisodesCount": m37,
+    "updateFailed": MessageLookupByLibrary.simpleMessage("Échec de la mise à jour, erreur réseau"),
     "username": MessageLookupByLibrary.simpleMessage("Username"),
-    "usernameRequired": MessageLookupByLibrary.simpleMessage(
-      "Username required",
-    ),
-    "version": m36,
-    "vpn": MessageLookupByLibrary.simpleMessage(""),
-    "weeksCount": m37,
-    "welcome": MessageLookupByLibrary.simpleMessage(""),
-    "wifi": MessageLookupByLibrary.simpleMessage(""),
-    "yearsCount": m38,
+    "usernameRequired": MessageLookupByLibrary.simpleMessage("Username required"),
+    "version": m38,
+    "visit": MessageLookupByLibrary.simpleMessage("Visiter"),
+    "visitGpodder": MessageLookupByLibrary.simpleMessage("Visiter gpodder.net"),
+    "vpn": MessageLookupByLibrary.simpleMessage("VPN"),
+    "weeksCount": m39,
+    "welcome": MessageLookupByLibrary.simpleMessage("Bienvenue dans Tsacdop !"),
+    "wifi": MessageLookupByLibrary.simpleMessage("Wi-Fi"),
+    "yearsCount": m40,
   };
 }

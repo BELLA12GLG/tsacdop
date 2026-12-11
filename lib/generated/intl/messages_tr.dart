@@ -22,130 +22,112 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(groupName, count) =>
       "${Intl.plural(count, zero: '', one: '${groupName} deki ${count} bölüm çalma listesine eklendi', other: '${groupName} deki ${count} bölüm çalma listesine eklendi')}";
-
   static String m1(count) =>
       "${Intl.plural(count, zero: '', one: '${count} bölüm çalma listesine eklendi', other: '${count} bölüm çalma listesine eklendi')}";
-
   static String m2(count) =>
       "${Intl.plural(count, zero: 'Bugün', one: '${count} gün önce', other: '${count} gün önce')}";
-
   static String m3(count) =>
       "${Intl.plural(count, zero: '${count} gün', one: '${count} gün', other: '${count} gün')}";
-
   static String m4(count) =>
+      "${count} bölüm";
+  static String m5(count) =>
       "${Intl.plural(count, zero: '', one: 'Bölüm', other: 'Bölümler')}";
-
-  static String m5(type) => "${type} Filtresi";
-
-  static String m6(time) => "${time} \'dan";
-
-  static String m7(icon) => "Podcast aramak için ${icon}\'a dokun";
-
-  static String m8(count) =>
+  static String m6(type) =>
+      "${type} Filtresi";
+  static String m7(time) =>
+      "${time} 'dan";
+  static String m8(icon) =>
+      "Podcast aramak için ${icon}'a dokun";
+  static String m9(count) =>
       "${Intl.plural(count, zero: 'Grup', one: 'Grup', other: 'Gruplar')}";
-
-  static String m9(host) => "${host} da depolanır";
-
-  static String m10(count) =>
-      "${Intl.plural(count, zero: 'Geçen saat', one: '${count} saat önce', other: '${count} saat önce')}";
-
+  static String m10(host) =>
+      "${host} da depolanır";
   static String m11(count) =>
+      "${Intl.plural(count, zero: 'Geçen saat', one: '${count} saat önce', other: '${count} saat önce')}";
+  static String m12(count) =>
       "${Intl.plural(count, zero: '0 saat', one: '${count} saat', other: '${count} saat')}";
-
-  static String m12(service) => "${service} ile bağlantı kur";
-
-  static String m13(filePath) => "${filePath} adresindeki yerel bölüm";
-
-  static String m14(userName) => "${userName} olarak giriş yapıldı";
-
-  static String m15(count) =>
-      "${Intl.plural(count, zero: 'Şimdi', one: '${count} dakika önce', other: '${count} dakika önce')}";
-
+  static String m13(service) =>
+      "${service} ile bağlantı kur";
+  static String m14(filePath) =>
+      "${filePath} adresindeki yerel bölüm";
+  static String m15(userName) =>
+      "${userName} olarak giriş yapıldı";
   static String m16(count) =>
-      "${Intl.plural(count, zero: '0 dk', one: '${count} dk', other: '${count} dk')}";
-
+      "${Intl.plural(count, zero: 'Şimdi', one: '${count} dakika önce', other: '${count} dakika önce')}";
   static String m17(count) =>
+      "${Intl.plural(count, zero: '0 dk', one: '${count} dk', other: '${count} dk')}";
+  static String m18(count) =>
       "${Intl.plural(count, zero: '${count} ay', one: '${count} ay', other: '${count} ay')}";
-
-  static String m18(title) => "Bilgiler toplanıyor ${title}";
-
   static String m19(title) =>
+      "Bilgiler toplanıyor ${title}";
+  static String m20(title) =>
       "Abonelik başarısız oldu, bağlantı hatası ${title}";
-
-  static String m20(title) => "Abone ol ${title}";
-
   static String m21(title) =>
+      "Abone ol ${title}";
+  static String m22(title) =>
       "Abonelik başarısız oldu, podcast zaten mevcut ${title}";
-
-  static String m22(title) => "${title}\'a başarıyla abone olundu";
-
-  static String m23(title) => "Güncelleme ${title}";
-
-  static String m24(title) => "Güncelleme hatası ${title}";
-
-  static String m25(count) =>
+  static String m23(title) =>
+      "${title}'a başarıyla abone olundu";
+  static String m24(title) =>
+      "Güncelleme ${title}";
+  static String m25(title) =>
+      "Güncelleme hatası ${title}";
+  static String m26(index) =>
+      "Düğme seç ${index}";
+  static String m27(count) =>
       "${Intl.plural(count, zero: '', one: 'Podcast', other: 'Podcast\'ler')}";
-
-  static String m26(date) => "${date} tarihinde yayınlandı";
-
-  static String m27(date) => "${date} tarihinde kaldırıldı";
-
-  static String m28(start, end) => "Program: ${start} - ${end}";
-
-  static String m29(count) =>
+  static String m28(date) =>
+      "${date} tarihinde yayınlandı";
+  static String m29(date) =>
+      "${date} tarihinde kaldırıldı";
+  static String m30(start, end) =>
+      "Program: ${start} - ${end}";
+  static String m31(count) =>
       "${Intl.plural(count, zero: '0 sn', one: '${count} sn', other: '${count} sn')}";
-
-  static String m30(count) =>
+  static String m32(count) =>
       "${Intl.plural(count, zero: 'Şimdi', one: '${count} saniye önce', other: '${count} saniye önce')}";
-
-  static String m31(count) => "${count} seçilen";
-
-  static String m32(time) => "En son ${time}";
-
-  static String m33(time) => "${time} Kaldı";
-
-  static String m34(time) => "${time} \'a";
-
-  static String m35(count) =>
-      "${Intl.plural(count, zero: 'Güncelleme yok', one: '${count} bölüm güncellendi', other: '${count} bölüm güncellendi')}";
-
-  static String m36(version) => "Version: ${version}";
-
+  static String m33(count) =>
+      "${count} seçilen";
+  static String m34(time) =>
+      "En son ${time}";
+  static String m35(time) =>
+      "${time} Kaldı";
+  static String m36(time) =>
+      "${time} 'a";
   static String m37(count) =>
+      "${Intl.plural(count, zero: 'Güncelleme yok', one: '${count} bölüm güncellendi', other: '${count} bölüm güncellendi')}";
+  static String m38(version) =>
+      "Version: ${version}";
+  static String m39(count) =>
       "${Intl.plural(count, zero: '${count} hafta', one: '${count} hafta', other: '${count} hafta')}";
-
-  static String m38(count) =>
+  static String m40(count) =>
       "${Intl.plural(count, zero: '${count} yıl', one: '${count} yıl', other: '${count} yıl')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "aboutDes": MessageLookupByLibrary.simpleMessage(
-      "Tsacdop-Fork, Flutter ile inşa edilmiş zarif ve özelleştirilebilir bir podcast oynatıcıdır.",
-    ),
+    "aboutDes": MessageLookupByLibrary.simpleMessage("Tsacdop-Fork, Flutter ile inşa edilmiş zarif ve özelleştirilebilir bir podcast oynatıcıdır."),
     "add": MessageLookupByLibrary.simpleMessage("Ekle"),
     "addEpisodeGroup": m0,
     "addNewEpisodeAll": m1,
-    "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage(
-      "Çalma listesine yeni bölüm ekle",
-    ),
+    "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage("Çalma listesine yeni bölüm ekle"),
     "addSomeGroups": MessageLookupByLibrary.simpleMessage("Grup ekle"),
     "after": MessageLookupByLibrary.simpleMessage("Sonrası"),
     "all": MessageLookupByLibrary.simpleMessage("Hepsi"),
     "apiSearch": MessageLookupByLibrary.simpleMessage("Api Araması"),
     "autoDownload": MessageLookupByLibrary.simpleMessage("Otomatik indirme"),
     "back": MessageLookupByLibrary.simpleMessage("Geri"),
+    "batchDelete": MessageLookupByLibrary.simpleMessage("Sil"),
+    "batchDownload": MessageLookupByLibrary.simpleMessage("İndir"),
+    "batchPause": MessageLookupByLibrary.simpleMessage("Duraklat"),
+    "batchResume": MessageLookupByLibrary.simpleMessage("Devam Et"),
     "before": MessageLookupByLibrary.simpleMessage("Öncesi"),
     "between": MessageLookupByLibrary.simpleMessage("Arası"),
     "boostVolume": MessageLookupByLibrary.simpleMessage("Sesi yükselt"),
     "buffering": MessageLookupByLibrary.simpleMessage("Arabelleğe alınıyor"),
     "cancel": MessageLookupByLibrary.simpleMessage("İPTAL"),
     "capitalDefault": MessageLookupByLibrary.simpleMessage("Varsayılan"),
-    "cellularConfirm": MessageLookupByLibrary.simpleMessage(
-      "Hücresel veri uyarısı",
-    ),
-    "cellularConfirmDes": MessageLookupByLibrary.simpleMessage(
-      "İndirmek için hücresel veri kullanmak istediğinden emin misin?",
-    ),
+    "cellularConfirm": MessageLookupByLibrary.simpleMessage("Hücresel veri uyarısı"),
+    "cellularConfirmDes": MessageLookupByLibrary.simpleMessage("İndirmek için hücresel veri kullanmak istediğinden emin misin?"),
     "changeLayout": MessageLookupByLibrary.simpleMessage("Görünümü değiştir"),
     "changelog": MessageLookupByLibrary.simpleMessage("Değişenler"),
     "chooseA": MessageLookupByLibrary.simpleMessage("Seç"),
@@ -156,840 +138,428 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm": MessageLookupByLibrary.simpleMessage("ONAY"),
     "confirmation": MessageLookupByLibrary.simpleMessage("Onay"),
     "contribute": MessageLookupByLibrary.simpleMessage("Katkıda bulun"),
-    "createNewPlaylist": MessageLookupByLibrary.simpleMessage(
-      "Yeni çalma listesi",
-    ),
+    "createNewPlaylist": MessageLookupByLibrary.simpleMessage("Yeni çalma listesi"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Karanlık mod"),
     "daysAgo": m2,
     "daysCount": m3,
-    "defaultQueueReminder": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan sıralama kaldırılamaz.",
-    ),
-    "defaultSearchEngine": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan podcast arama motoru",
-    ),
-    "defaultSearchEngineDes": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan podcast arama motorunu seçin",
-    ),
+    "defaultQueueReminder": MessageLookupByLibrary.simpleMessage("Varsayılan sıralama kaldırılamaz."),
+    "defaultSearchEngine": MessageLookupByLibrary.simpleMessage("Varsayılan podcast arama motoru"),
+    "defaultSearchEngineDes": MessageLookupByLibrary.simpleMessage("Varsayılan podcast arama motorunu seçin"),
     "delete": MessageLookupByLibrary.simpleMessage("Sil"),
+    "deleteLogs": MessageLookupByLibrary.simpleMessage("Günlükleri sil"),
     "deleted": MessageLookupByLibrary.simpleMessage("Silindi"),
-    "deletedEpisodeDesc": MessageLookupByLibrary.simpleMessage(
-      "Bu bölüm veritabanından silindi",
-    ),
-    "deletedPodcastDesc": MessageLookupByLibrary.simpleMessage(
-      "Bu podcast veritabanından silinmiştir",
-    ),
+    "deletedEpisodeDesc": MessageLookupByLibrary.simpleMessage("Bu bölüm veritabanından silindi"),
+    "deletedPodcastDesc": MessageLookupByLibrary.simpleMessage("Bu podcast veritabanından silinmiştir"),
     "deselectAll": MessageLookupByLibrary.simpleMessage("Tüm Seçimi Kaldır"),
     "details": MessageLookupByLibrary.simpleMessage("Detaylar"),
     "developer": MessageLookupByLibrary.simpleMessage("Geliştirici"),
-    "developerOriginal": MessageLookupByLibrary.simpleMessage(
-      "Orijinal geliştirici",
-    ),
+    "developerOriginal": MessageLookupByLibrary.simpleMessage("Orijinal geliştirici"),
+    "deviceId": MessageLookupByLibrary.simpleMessage("Cihaz kimliği"),
+    "deviceName": MessageLookupByLibrary.simpleMessage("Cihaz adı"),
     "deviceStorage": MessageLookupByLibrary.simpleMessage("Cihaz Hafızası"),
     "disabled": MessageLookupByLibrary.simpleMessage("Devre dışı"),
     "dismiss": MessageLookupByLibrary.simpleMessage("Kaybol"),
     "displayVersion": MessageLookupByLibrary.simpleMessage("Gösterilen Sürüm"),
+    "donate": MessageLookupByLibrary.simpleMessage("Bağış Yap"),
     "done": MessageLookupByLibrary.simpleMessage("Bitti"),
     "download": MessageLookupByLibrary.simpleMessage("İndirilen"),
     "downloadDate": MessageLookupByLibrary.simpleMessage("İndirme Tarihi"),
-    "downloadRemovedToast": MessageLookupByLibrary.simpleMessage(
-      "İndirme kaldırıldı",
-    ),
+    "downloadDirectoryEpisodes": m4,
+    "downloadRemovedToast": MessageLookupByLibrary.simpleMessage("İndirme kaldırıldı"),
     "downloadStart": MessageLookupByLibrary.simpleMessage("İndiriliyor"),
+    "downloadTabAvailable": MessageLookupByLibrary.simpleMessage("İndirilebilir"),
+    "downloadTabDownloaded": MessageLookupByLibrary.simpleMessage("İndirilenler ve Görevler"),
     "downloaded": MessageLookupByLibrary.simpleMessage("İndirilenler"),
     "downloading": MessageLookupByLibrary.simpleMessage("İndiriliyor"),
     "duration": MessageLookupByLibrary.simpleMessage("Süre"),
-    "editGroupName": MessageLookupByLibrary.simpleMessage(
-      "Grubun adını değiştir",
-    ),
+    "editGroupName": MessageLookupByLibrary.simpleMessage("Grubun adını değiştir"),
     "endOfEpisode": MessageLookupByLibrary.simpleMessage("Sonuna kadar oynat"),
-    "episode": m4,
+    "episode": m5,
+    "exportSyncLogs": MessageLookupByLibrary.simpleMessage("Senkronizasyon günlüklerini dışa aktar"),
     "fastForward": MessageLookupByLibrary.simpleMessage("İleri sar"),
     "fastRewind": MessageLookupByLibrary.simpleMessage("Geri sar"),
-    "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage(
-      "Grubu düzenlemek için tıkla",
-    ),
-    "featureDiscoveryEditGroupDes": MessageLookupByLibrary.simpleMessage(
-      "Buradan grup ismini değiştirebilir ya da silebilirsin, ancak \'Home\' grubu değiştirilemez",
-    ),
-    "featureDiscoveryEpisode": MessageLookupByLibrary.simpleMessage(
-      "Bölüm görünümü",
-    ),
-    "featureDiscoveryEpisodeDes": MessageLookupByLibrary.simpleMessage(
-      "Bölümü oynatmak veya çalma listesine eklemek için uzun dokun.",
-    ),
-    "featureDiscoveryEpisodeTitle": MessageLookupByLibrary.simpleMessage(
-      "Bölümü hemen oynatmak için uzun bas",
-    ),
-    "featureDiscoveryGroup": MessageLookupByLibrary.simpleMessage(
-      "Grup eklemek için dokun",
-    ),
-    "featureDiscoveryGroupDes": MessageLookupByLibrary.simpleMessage(
-      "Yeni podcastler varsayılan olarak \"Home\" grubuna eklenir. Yeni gruplar oluşturabilir, podcastleri başka gruplara taşıyabilir veya birden fazla gruba ekleyebilirsin.",
-    ),
-    "featureDiscoveryGroupPodcast": MessageLookupByLibrary.simpleMessage(
-      "Podcastleri sıralamak için uzun bas",
-    ),
-    "featureDiscoveryGroupPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Daha fazla seçenek için tıklayabilirsin ya da uzunca basarak grupdaki podcastleri sıralayabilirsin.",
-    ),
-    "featureDiscoveryOMPL": MessageLookupByLibrary.simpleMessage(
-      "OPML dosyasını içe aktarmak için dokun",
-    ),
-    "featureDiscoveryOMPLDes": MessageLookupByLibrary.simpleMessage(
-      "Buradan OPML dosyalarını içe aktarabilir, ayarları açabilir ya da tüm podcastleri aynı anda yenileyebilirsin.",
-    ),
-    "featureDiscoveryPlaylist": MessageLookupByLibrary.simpleMessage(
-      "Çalma listesini açmak için dokun",
-    ),
-    "featureDiscoveryPlaylistDes": MessageLookupByLibrary.simpleMessage(
-      "Çalma listelerine bölüm ekleyebilirsin. Bölümler oynatıldığında çalma listelerinden otomatik olarak silinir.",
-    ),
-    "featureDiscoveryPodcast": MessageLookupByLibrary.simpleMessage(
-      "Podcast görünümü",
-    ),
-    "featureDiscoveryPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Grup eklemek veya düzenlemek için Hepsini Gör\'e dokun.",
-    ),
-    "featureDiscoveryPodcastTitle": MessageLookupByLibrary.simpleMessage(
-      "Grup değiştirmek için dikey kaydır",
-    ),
-    "featureDiscoverySearch": MessageLookupByLibrary.simpleMessage(
-      "Podcast aramak için buraya dokun",
-    ),
-    "featureDiscoverySearchDes": MessageLookupByLibrary.simpleMessage(
-      "Podcast adı, RSS linki, veya bir kaç harf girerek yeni podcast arayabilirsin.",
-    ),
+    "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage("Grubu düzenlemek için tıkla"),
+    "featureDiscoveryEditGroupDes": MessageLookupByLibrary.simpleMessage("Buradan grup ismini değiştirebilir ya da silebilirsin, ancak 'Home' grubu değiştirilemez"),
+    "featureDiscoveryEpisode": MessageLookupByLibrary.simpleMessage("Bölüm görünümü"),
+    "featureDiscoveryEpisodeDes": MessageLookupByLibrary.simpleMessage("Bölümü oynatmak veya çalma listesine eklemek için uzun dokun."),
+    "featureDiscoveryEpisodeTitle": MessageLookupByLibrary.simpleMessage("Bölümü hemen oynatmak için uzun bas"),
+    "featureDiscoveryGroup": MessageLookupByLibrary.simpleMessage("Grup eklemek için dokun"),
+    "featureDiscoveryGroupDes": MessageLookupByLibrary.simpleMessage("Yeni podcastler varsayılan olarak \"Home\" grubuna eklenir. Yeni gruplar oluşturabilir, podcastleri başka gruplara taşıyabilir veya birden fazla gruba ekleyebilirsin."),
+    "featureDiscoveryGroupPodcast": MessageLookupByLibrary.simpleMessage("Podcastleri sıralamak için uzun bas"),
+    "featureDiscoveryGroupPodcastDes": MessageLookupByLibrary.simpleMessage("Daha fazla seçenek için tıklayabilirsin ya da uzunca basarak grupdaki podcastleri sıralayabilirsin."),
+    "featureDiscoveryOMPL": MessageLookupByLibrary.simpleMessage("OPML dosyasını içe aktarmak için dokun"),
+    "featureDiscoveryOMPLDes": MessageLookupByLibrary.simpleMessage("Buradan OPML dosyalarını içe aktarabilir, ayarları açabilir ya da tüm podcastleri aynı anda yenileyebilirsin."),
+    "featureDiscoveryPlaylist": MessageLookupByLibrary.simpleMessage("Çalma listesini açmak için dokun"),
+    "featureDiscoveryPlaylistDes": MessageLookupByLibrary.simpleMessage("Çalma listelerine bölüm ekleyebilirsin. Bölümler oynatıldığında çalma listelerinden otomatik olarak silinir."),
+    "featureDiscoveryPodcast": MessageLookupByLibrary.simpleMessage("Podcast görünümü"),
+    "featureDiscoveryPodcastDes": MessageLookupByLibrary.simpleMessage("Grup eklemek veya düzenlemek için Hepsini Gör'e dokun."),
+    "featureDiscoveryPodcastTitle": MessageLookupByLibrary.simpleMessage("Grup değiştirmek için dikey kaydır"),
+    "featureDiscoverySearch": MessageLookupByLibrary.simpleMessage("Podcast aramak için buraya dokun"),
+    "featureDiscoverySearchDes": MessageLookupByLibrary.simpleMessage("Podcast adı, RSS linki, veya bir kaç harf girerek yeni podcast arayabilirsin."),
     "feedbackEmail": MessageLookupByLibrary.simpleMessage("İletişim"),
     "feedbackGithub": MessageLookupByLibrary.simpleMessage("Sorun bildir"),
-    "feedbackPlay": MessageLookupByLibrary.simpleMessage("Play Store\'da oyla"),
+    "feedbackPlay": MessageLookupByLibrary.simpleMessage("Play Store'da oyla"),
     "feedbackTelegram": MessageLookupByLibrary.simpleMessage("Gruba katıl"),
     "filter": MessageLookupByLibrary.simpleMessage("Filtrele"),
-    "filterType": m5,
+    "filterType": m6,
     "fontStyle": MessageLookupByLibrary.simpleMessage("Yazı tipi stili"),
     "fonts": MessageLookupByLibrary.simpleMessage("Yazı tipleri"),
     "forward": MessageLookupByLibrary.simpleMessage("İleri"),
-    "from": m6,
+    "from": m7,
+    "fullSync": MessageLookupByLibrary.simpleMessage("Tam senkronizasyon"),
+    "fullSyncDes": MessageLookupByLibrary.simpleMessage("Senkronizasyon sırasında hata oluşursa"),
     "getStarted": MessageLookupByLibrary.simpleMessage("Başlamak için"),
-    "getStartedDes": m7,
-    "globallyDisabled": MessageLookupByLibrary.simpleMessage(
-      "Küresel olarak devre dışı",
-    ),
+    "getStartedDes": m8,
+    "globallyDisabled": MessageLookupByLibrary.simpleMessage("Küresel olarak devre dışı"),
     "goodNight": MessageLookupByLibrary.simpleMessage("İyi Geceler"),
-    "gpodderLoginDes": MessageLookupByLibrary.simpleMessage(
-      "Tebrikler! Gpodder.net hesabınızla bağlantı kuruldu.Tsacdop aboneliklerinizi gpodder.net  hesabınızla otomatik olarak eşitleyecek.",
-    ),
+    "gpodderLoginDes": MessageLookupByLibrary.simpleMessage("Tebrikler! Gpodder.net hesabınızla bağlantı kuruldu.Tsacdop aboneliklerinizi gpodder.net  hesabınızla otomatik olarak eşitleyecek."),
+    "gpodderStatusFailed": MessageLookupByLibrary.simpleMessage("Başarısız"),
+    "gpodderStatusSucceeded": MessageLookupByLibrary.simpleMessage("Başarılı"),
+    "gpodderStatusUnauthorized": MessageLookupByLibrary.simpleMessage("Yetkisiz"),
+    "gpodderStatusUnknown": MessageLookupByLibrary.simpleMessage("Bilinmiyor"),
     "groupExisted": MessageLookupByLibrary.simpleMessage("Grup zaten mevcut"),
-    "groupRemoveConfirm": MessageLookupByLibrary.simpleMessage(
-      "Bu grubu silmek istediğine emin misin? Podcastler \'Home\' grubuna aktarılacaktır.",
-    ),
-    "groups": m8,
+    "groupRemoveConfirm": MessageLookupByLibrary.simpleMessage("Bu grubu silmek istediğine emin misin? Podcastler 'Home' grubuna aktarılacaktır."),
+    "groups": m9,
     "haptics": MessageLookupByLibrary.simpleMessage("Dokunsal Geribildirim"),
-    "hapticsDes": MessageLookupByLibrary.simpleMessage(
-      "Dokunsal geri bildirimi aç ve yoğunluğunu ayarla. (Cihaz desteği gerektirir)",
-    ),
-    "hideListenedSetting": MessageLookupByLibrary.simpleMessage(
-      "Oynatılanları gizle",
-    ),
-    "hidePodcastDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Podcast önerilerini gizle",
-    ),
-    "hidePodcastDiscoveryDes": MessageLookupByLibrary.simpleMessage(
-      "Podcast önerilerini arama sayfasında gösterme",
-    ),
+    "hapticsDes": MessageLookupByLibrary.simpleMessage("Dokunsal geri bildirimi aç ve yoğunluğunu ayarla. (Cihaz desteği gerektirir)"),
+    "hideListenedSetting": MessageLookupByLibrary.simpleMessage("Oynatılanları gizle"),
+    "hidePodcastDiscovery": MessageLookupByLibrary.simpleMessage("Podcast önerilerini gizle"),
+    "hidePodcastDiscoveryDes": MessageLookupByLibrary.simpleMessage("Podcast önerilerini arama sayfasında gösterme"),
     "homeGroupsSeeAll": MessageLookupByLibrary.simpleMessage("Hepsini Gör"),
     "homeMenuPlaylist": MessageLookupByLibrary.simpleMessage("Çalma listesi"),
     "homeSubMenuSortBy": MessageLookupByLibrary.simpleMessage("Sıralama"),
     "homeTabMenuFavotite": MessageLookupByLibrary.simpleMessage("Favori"),
     "homeTabMenuRecent": MessageLookupByLibrary.simpleMessage("Son yayınlar"),
     "homeToprightMenuAbout": MessageLookupByLibrary.simpleMessage("Hakkında"),
-    "homeToprightMenuImportOMPL": MessageLookupByLibrary.simpleMessage(
-      "OPML içe aktar",
-    ),
-    "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage(
-      "Hepsini yenile",
-    ),
-    "hostedOn": m9,
-    "hoursAgo": m10,
-    "hoursCount": m11,
+    "homeToprightMenuImportOMPL": MessageLookupByLibrary.simpleMessage("OPML içe aktar"),
+    "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage("Hepsini yenile"),
+    "hostedOn": m10,
+    "hoursAgo": m11,
+    "hoursCount": m12,
     "import": MessageLookupByLibrary.simpleMessage("İçe aktar"),
-    "importingOpml": MessageLookupByLibrary.simpleMessage(
-      "OPML dosyası içeri alınıyor.",
-    ),
+    "importingOpml": MessageLookupByLibrary.simpleMessage("OPML dosyası içeri alınıyor."),
     "interaction": MessageLookupByLibrary.simpleMessage("Etkileşim"),
-    "intergateWith": m12,
-    "introFourthPage": MessageLookupByLibrary.simpleMessage(
-      "Bölüm resmine uzun basarak hızlı menüyü açabilirsin.",
-    ),
-    "introSecondPage": MessageLookupByLibrary.simpleMessage(
-      "Arama yaparak ya da OPML dosyasını içe aktararak podcaste abone olabilirsin.",
-    ),
-    "introThirdPage": MessageLookupByLibrary.simpleMessage(
-      "Podcastler için yeni bir grup oluşturabilirsin.",
-    ),
-    "invalidName": MessageLookupByLibrary.simpleMessage(
-      "Geçersiz kullanıcı adı",
-    ),
-    "keepAndroidOpen": MessageLookupByLibrary.simpleMessage(
-      "Google, telefonunuza hangi uygulamaları yükleyebileceğinizi kontrol etmek istiyor.",
-    ),
-    "keepAndroidOpenDes": MessageLookupByLibrary.simpleMessage(
-      "keepandroidopen.org\'da daha fazla bilgi edinin ve sesinizi duyurun.",
-    ),
+    "intergateWith": m13,
+    "introFourthPage": MessageLookupByLibrary.simpleMessage("Bölüm resmine uzun basarak hızlı menüyü açabilirsin."),
+    "introSecondPage": MessageLookupByLibrary.simpleMessage("Arama yaparak ya da OPML dosyasını içe aktararak podcaste abone olabilirsin."),
+    "introThirdPage": MessageLookupByLibrary.simpleMessage("Podcastler için yeni bir grup oluşturabilirsin."),
+    "invalidName": MessageLookupByLibrary.simpleMessage("Geçersiz kullanıcı adı"),
+    "keepAndroidOpen": MessageLookupByLibrary.simpleMessage("Google, telefonunuza hangi uygulamaları yükleyebileceğinizi kontrol etmek istiyor."),
+    "keepAndroidOpenDes": MessageLookupByLibrary.simpleMessage("keepandroidopen.org'da daha fazla bilgi edinin ve sesinizi duyurun."),
     "lastUpdate": MessageLookupByLibrary.simpleMessage("Son güncelleme"),
     "later": MessageLookupByLibrary.simpleMessage("Sonra"),
     "lightMode": MessageLookupByLibrary.simpleMessage("Aydınlık mod"),
     "like": MessageLookupByLibrary.simpleMessage("Beğen"),
     "likeDate": MessageLookupByLibrary.simpleMessage("Beğenilme tarihi"),
     "liked": MessageLookupByLibrary.simpleMessage("Beğenilen"),
+    "link": MessageLookupByLibrary.simpleMessage("Bağlantı"),
     "listen": MessageLookupByLibrary.simpleMessage("Dinle"),
     "listened": MessageLookupByLibrary.simpleMessage("Oynatılan"),
-    "loadAllSelected": MessageLookupByLibrary.simpleMessage(
-      "Tüm Seçilenleri Yükle",
-    ),
+    "loadAllSelected": MessageLookupByLibrary.simpleMessage("Tüm Seçilenleri Yükle"),
     "loadMore": MessageLookupByLibrary.simpleMessage("Daha fazla göster"),
     "loading": MessageLookupByLibrary.simpleMessage("Yükleniyor"),
-    "localEpisodeDescription": m13,
+    "localEpisodeDescription": m14,
     "localFolder": MessageLookupByLibrary.simpleMessage("Yerel Klasör"),
-    "localFolderDescription": MessageLookupByLibrary.simpleMessage(
-      "İçeri alınmış yerel ses dosyalarını toplayan kukla podcast.",
-    ),
-    "localizationWeblate": MessageLookupByLibrary.simpleMessage(
-      "Bu uygulamanın çervrilmesine açık kaynaklı uygulamalara sundukları destek sayesinde Hosted Weblate\'te katkıda bulunabilirsiniz.",
-    ),
-    "loggedInAs": m14,
+    "localFolderDescription": MessageLookupByLibrary.simpleMessage("İçeri alınmış yerel ses dosyalarını toplayan kukla podcast."),
+    "localizationWeblate": MessageLookupByLibrary.simpleMessage("Bu uygulamanın çervrilmesine açık kaynaklı uygulamalara sundukları destek sayesinde Hosted Weblate'te katkıda bulunabilirsiniz."),
+    "loggedInAs": m15,
     "login": MessageLookupByLibrary.simpleMessage("Giriş"),
     "loginFailed": MessageLookupByLibrary.simpleMessage("Giriş başarısız"),
     "logout": MessageLookupByLibrary.simpleMessage("Çıkış yap"),
+    "logoutSuccessfully": MessageLookupByLibrary.simpleMessage("Başarıyla çıkış yapıldı"),
+    "manageSubscriptionsOnline": MessageLookupByLibrary.simpleMessage("Abonelikleri çevrimiçi yönet"),
     "mark": MessageLookupByLibrary.simpleMessage("İşaretle"),
     "markConfirm": MessageLookupByLibrary.simpleMessage("Seçimi onayla"),
-    "markConfirmContent": MessageLookupByLibrary.simpleMessage(
-      "Tüm bölümler oynatıldı olarak işaretlensin mi?",
-    ),
-    "markListened": MessageLookupByLibrary.simpleMessage(
-      "Oynatıldı olarak işaretle",
-    ),
-    "markNotListened": MessageLookupByLibrary.simpleMessage(
-      "Oynatılmadı olarak işaretle",
-    ),
+    "markConfirmContent": MessageLookupByLibrary.simpleMessage("Tüm bölümler oynatıldı olarak işaretlensin mi?"),
+    "markListened": MessageLookupByLibrary.simpleMessage("Oynatıldı olarak işaretle"),
+    "markNotListened": MessageLookupByLibrary.simpleMessage("Oynatılmadı olarak işaretle"),
     "menu": MessageLookupByLibrary.simpleMessage("Menü"),
     "menuAllPodcasts": MessageLookupByLibrary.simpleMessage("Tüm podcastler"),
-    "menuMarkAllListened": MessageLookupByLibrary.simpleMessage(
-      "Hepsini oynatıldı olarak işaretle",
-    ),
-    "menuViewRSS": MessageLookupByLibrary.simpleMessage(
-      "RSS akışını ziyaret et",
-    ),
+    "menuMarkAllListened": MessageLookupByLibrary.simpleMessage("Hepsini oynatıldı olarak işaretle"),
+    "menuViewRSS": MessageLookupByLibrary.simpleMessage("RSS akışını ziyaret et"),
     "menuVisitSite": MessageLookupByLibrary.simpleMessage("Siteyi ziyaret et"),
-    "minsAgo": m15,
-    "minsCount": m16,
+    "minsAgo": m16,
+    "minsCount": m17,
     "mobileData": MessageLookupByLibrary.simpleMessage("Mobil Veri"),
-    "monthsCount": m17,
+    "monthsCount": m18,
     "moreOptions": MessageLookupByLibrary.simpleMessage("Daha Çok Seçenek"),
     "network": MessageLookupByLibrary.simpleMessage("Bağlantı"),
-    "networkErrorDNS": MessageLookupByLibrary.simpleMessage(
-      "Ağ hatası (DNS sorunu)",
-    ),
-    "neverAutoUpdate": MessageLookupByLibrary.simpleMessage(
-      "Küresel senkronizasyona dahil etme",
-    ),
-    "neverAutoUpdateDes": MessageLookupByLibrary.simpleMessage(
-      "Podcast kendi başına yine de senkronize edilebilir.",
-    ),
+    "networkErrorDNS": MessageLookupByLibrary.simpleMessage("Ağ hatası (DNS sorunu)"),
+    "neverAutoUpdate": MessageLookupByLibrary.simpleMessage("Küresel senkronizasyona dahil etme"),
+    "neverAutoUpdateDes": MessageLookupByLibrary.simpleMessage("Podcast kendi başına yine de senkronize edilebilir."),
     "newGroup": MessageLookupByLibrary.simpleMessage("Yeni grup oluştur"),
     "newPlain": MessageLookupByLibrary.simpleMessage("Yeni"),
     "newPlaylist": MessageLookupByLibrary.simpleMessage("Yeni Çalma Listesi"),
     "newestFirst": MessageLookupByLibrary.simpleMessage("Önce yeniler"),
     "next": MessageLookupByLibrary.simpleMessage("Sonraki"),
-    "noEpisodesFound": MessageLookupByLibrary.simpleMessage(
-      "Seçili filtrelerle bölüm bulunamadı",
-    ),
-    "noPodcastGroup": MessageLookupByLibrary.simpleMessage(
-      "Bu grupta hiç podcast yok",
-    ),
-    "noShownote": MessageLookupByLibrary.simpleMessage(
-      "Bu bölüm için her hangi bir not mevcut değil.",
-    ),
+    "noEpisodesFound": MessageLookupByLibrary.simpleMessage("Seçili filtrelerle bölüm bulunamadı"),
+    "noPodcastGroup": MessageLookupByLibrary.simpleMessage("Bu grupta hiç podcast yok"),
+    "noShownote": MessageLookupByLibrary.simpleMessage("Bu bölüm için her hangi bir not mevcut değil."),
     "none": MessageLookupByLibrary.simpleMessage("Hiçbiri"),
-    "notificaitonFatch": m18,
-    "notificationAddingGroups": MessageLookupByLibrary.simpleMessage(
-      "Gruplar ekleniyor ve düzenleniyor.",
-    ),
-    "notificationNetworkError": m19,
-    "notificationSubscribe": m20,
-    "notificationSubscribeExisted": m21,
-    "notificationSubscribing": MessageLookupByLibrary.simpleMessage(
-      "Podcastlere abone olunuyor.",
-    ),
-    "notificationSuccess": m22,
-    "notificationUpdate": m23,
-    "notificationUpdateError": m24,
+    "notificaitonFatch": m19,
+    "notificationAddingGroups": MessageLookupByLibrary.simpleMessage("Gruplar ekleniyor ve düzenleniyor."),
+    "notificationNetworkError": m20,
+    "notificationSubscribe": m21,
+    "notificationSubscribeExisted": m22,
+    "notificationSubscribing": MessageLookupByLibrary.simpleMessage("Podcastlere abone olunuyor."),
+    "notificationSuccess": m23,
+    "notificationUpdate": m24,
+    "notificationUpdateError": m25,
     "oldestFirst": MessageLookupByLibrary.simpleMessage("Önce eskiler"),
     "opmlFile": MessageLookupByLibrary.simpleMessage("OPML dosyası"),
     "passwdRequired": MessageLookupByLibrary.simpleMessage("Parola gerekli"),
     "password": MessageLookupByLibrary.simpleMessage("Şifre"),
     "pause": MessageLookupByLibrary.simpleMessage("Duraklat"),
+    "pauseAll": MessageLookupByLibrary.simpleMessage("Tümünü duraklat"),
+    "pickButton": m26,
     "play": MessageLookupByLibrary.simpleMessage("Oynat"),
     "playNext": MessageLookupByLibrary.simpleMessage("Sonrakini çal"),
-    "playNextDes": MessageLookupByLibrary.simpleMessage(
-      "Çalma listesinin başına ekle",
-    ),
+    "playNextDes": MessageLookupByLibrary.simpleMessage("Çalma listesinin başına ekle"),
     "playback": MessageLookupByLibrary.simpleMessage("Playback kontrol"),
     "player": MessageLookupByLibrary.simpleMessage("Oynatıcı"),
     "playerHeightMed": MessageLookupByLibrary.simpleMessage("Orta"),
     "playerHeightShort": MessageLookupByLibrary.simpleMessage("Kısa"),
     "playerHeightTall": MessageLookupByLibrary.simpleMessage("Uzun"),
     "playing": MessageLookupByLibrary.simpleMessage("Oynatılıyor"),
-    "playlistExists": MessageLookupByLibrary.simpleMessage(
-      "Çalma listesi zaten var",
-    ),
-    "playlistNameEmpty": MessageLookupByLibrary.simpleMessage(
-      "İsimsiz çalma listesi",
-    ),
+    "playlistEmpty": MessageLookupByLibrary.simpleMessage("Çalma listesi boş"),
+    "playlistExists": MessageLookupByLibrary.simpleMessage("Çalma listesi zaten var"),
+    "playlistNameEmpty": MessageLookupByLibrary.simpleMessage("İsimsiz çalma listesi"),
+    "playlistOptionEmpty": MessageLookupByLibrary.simpleMessage("Boş"),
+    "playlistOptionEmptyDes": MessageLookupByLibrary.simpleMessage("Bölümleri daha sonra ekle"),
+    "playlistOptionLatest10": MessageLookupByLibrary.simpleMessage("Son 10"),
+    "playlistOptionLatest10Des": MessageLookupByLibrary.simpleMessage("Çalma listesine en son güncellenen 10 bölümü ekle"),
+    "playlistOptionLocalFolderDes": MessageLookupByLibrary.simpleMessage("Yerel bir klasör seç"),
+    "playlistOptionRandom10": MessageLookupByLibrary.simpleMessage("Rastgele 10"),
+    "playlistOptionRandom10Des": MessageLookupByLibrary.simpleMessage("Çalma listesine rastgele 10 bölüm ekle"),
     "playlists": MessageLookupByLibrary.simpleMessage("Çalma listeleri"),
     "plugins": MessageLookupByLibrary.simpleMessage("Eklentiler"),
-    "podcast": m25,
+    "podcast": m27,
     "podcastList": MessageLookupByLibrary.simpleMessage("Podcast Listesi"),
-    "podcastSubscribed": MessageLookupByLibrary.simpleMessage(
-      "Podcaste abone olundu",
-    ),
-    "popupMenuDownloadDes": MessageLookupByLibrary.simpleMessage(
-      "Bölümü indir",
-    ),
-    "popupMenuLaterDes": MessageLookupByLibrary.simpleMessage(
-      "Bölümü çalma listesine ekle",
-    ),
-    "popupMenuLikeDes": MessageLookupByLibrary.simpleMessage(
-      "Bölümü favorilere ekle",
-    ),
-    "popupMenuMarkDes": MessageLookupByLibrary.simpleMessage(
-      "Böümü oynatıdı olarak işaretle",
-    ),
+    "podcastSubscribed": MessageLookupByLibrary.simpleMessage("Podcaste abone olundu"),
+    "popupMenuDownloadDes": MessageLookupByLibrary.simpleMessage("Bölümü indir"),
+    "popupMenuLaterDes": MessageLookupByLibrary.simpleMessage("Bölümü çalma listesine ekle"),
+    "popupMenuLikeDes": MessageLookupByLibrary.simpleMessage("Bölümü favorilere ekle"),
+    "popupMenuMarkDes": MessageLookupByLibrary.simpleMessage("Böümü oynatıdı olarak işaretle"),
     "popupMenuPlayDes": MessageLookupByLibrary.simpleMessage("Bölümü çal"),
-    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
-      "Gizlilik sözleşmesi",
-    ),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("Gizlilik sözleşmesi"),
     "publishDate": MessageLookupByLibrary.simpleMessage("Yayın Tarihi"),
-    "published": m26,
+    "published": m28,
     "publishedDaily": MessageLookupByLibrary.simpleMessage("Günlük"),
     "publishedMonthly": MessageLookupByLibrary.simpleMessage("Aylık"),
     "publishedWeekly": MessageLookupByLibrary.simpleMessage("Haftalık"),
     "publishedYearly": MessageLookupByLibrary.simpleMessage("Yıllık"),
     "queue": MessageLookupByLibrary.simpleMessage("Kuyruk"),
     "random": MessageLookupByLibrary.simpleMessage("Rastgele"),
-    "recoverSubscribe": MessageLookupByLibrary.simpleMessage(
-      "Aboneliği kurtar",
-    ),
+    "recoverSubscribe": MessageLookupByLibrary.simpleMessage("Aboneliği kurtar"),
     "refresh": MessageLookupByLibrary.simpleMessage("Yenile"),
-    "refreshArtwork": MessageLookupByLibrary.simpleMessage(
-      "Albüm kapağını güncelle",
-    ),
+    "refreshArtwork": MessageLookupByLibrary.simpleMessage("Albüm kapağını güncelle"),
     "remove": MessageLookupByLibrary.simpleMessage("Kaldır"),
     "removeConfirm": MessageLookupByLibrary.simpleMessage("İptal teyidi"),
     "removeDownload": MessageLookupByLibrary.simpleMessage("İndirmeyi Sil"),
-    "removeNewMark": MessageLookupByLibrary.simpleMessage(
-      "Yeni işaretini kaldır",
-    ),
-    "removePodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Aboneliği sonlandırmak istediğine emin misin?",
-    ),
-    "removedAt": m27,
-    "restartAppForEffect": MessageLookupByLibrary.simpleMessage(
-      "Değişiklerin etki göstermesi için uygulamayı yeniden başlatın.",
-    ),
+    "removeNewMark": MessageLookupByLibrary.simpleMessage("Yeni işaretini kaldır"),
+    "removePodcastDes": MessageLookupByLibrary.simpleMessage("Aboneliği sonlandırmak istediğine emin misin?"),
+    "removedAt": m29,
+    "restartAppForEffect": MessageLookupByLibrary.simpleMessage("Değişiklerin etki göstermesi için uygulamayı yeniden başlatın."),
+    "resumeAll": MessageLookupByLibrary.simpleMessage("Tümünü devam ettir"),
     "satellite": MessageLookupByLibrary.simpleMessage("Uydu"),
     "save": MessageLookupByLibrary.simpleMessage("Kaydet"),
+    "saveLoggerLog": MessageLookupByLibrary.simpleMessage("Günlük kaydını kaydet"),
     "schedule": MessageLookupByLibrary.simpleMessage("Program"),
-    "scheduleDisabled": MessageLookupByLibrary.simpleMessage(
-      "Program devre dışı.",
-    ),
-    "scheduleTime": m28,
+    "scheduleDisabled": MessageLookupByLibrary.simpleMessage("Program devre dışı."),
+    "scheduleTime": m30,
     "search": MessageLookupByLibrary.simpleMessage("Ara"),
-    "searchApi": MessageLookupByLibrary.simpleMessage("Arama Api\'si"),
+    "searchApi": MessageLookupByLibrary.simpleMessage("Arama Api'si"),
     "searchEngine": MessageLookupByLibrary.simpleMessage("Arama Motoru"),
     "searchEpisode": MessageLookupByLibrary.simpleMessage("Bölüm ara"),
-    "searchHelper": MessageLookupByLibrary.simpleMessage(
-      "Bir podcast ismi, bir link ya da bir kaç kelime girin.",
-    ),
-    "searchInstructions": MessageLookupByLibrary.simpleMessage(
-      "Bir podcast\'e abone olmak için rss akışı url\'sini girin veya adı ile arama yapıp rss akışını açın.",
-    ),
-    "searchInvalidRss": MessageLookupByLibrary.simpleMessage(
-      "Geçersiz RSS linki",
-    ),
+    "searchHelper": MessageLookupByLibrary.simpleMessage("Bir podcast ismi, bir link ya da bir kaç kelime girin."),
+    "searchInstructions": MessageLookupByLibrary.simpleMessage("Bir podcast'e abone olmak için rss akışı url'sini girin veya adı ile arama yapıp rss akışını açın."),
+    "searchInvalidRss": MessageLookupByLibrary.simpleMessage("Geçersiz RSS linki"),
     "searchPodcast": MessageLookupByLibrary.simpleMessage("Podcast ara"),
     "searchWeb": MessageLookupByLibrary.simpleMessage("Web Araması"),
-    "secCount": m29,
-    "secondsAgo": m30,
+    "secCount": m31,
+    "secondsAgo": m32,
+    "selectAll": MessageLookupByLibrary.simpleMessage("Tümünü seç"),
     "selectMode": MessageLookupByLibrary.simpleMessage("Seçim Modu"),
-    "selected": m31,
+    "selected": m33,
     "settingStorage": MessageLookupByLibrary.simpleMessage("Depolama"),
     "settings": MessageLookupByLibrary.simpleMessage("Ayarlar"),
-    "settingsAccentColor": MessageLookupByLibrary.simpleMessage(
-      "Aksan köken rengi",
-    ),
-    "settingsAppIntro": MessageLookupByLibrary.simpleMessage(
-      "Uygulama başlangıcı",
-    ),
+    "settingsAccentColor": MessageLookupByLibrary.simpleMessage("Aksan köken rengi"),
+    "settingsAppIntro": MessageLookupByLibrary.simpleMessage("Uygulama başlangıcı"),
     "settingsAppearance": MessageLookupByLibrary.simpleMessage("Görünüm"),
-    "settingsAppearanceDes": MessageLookupByLibrary.simpleMessage(
-      "Renkler ve temalar",
-    ),
+    "settingsAppearanceDes": MessageLookupByLibrary.simpleMessage("Renkler ve temalar"),
     "settingsAudioCache": MessageLookupByLibrary.simpleMessage("Audio cache"),
-    "settingsAudioCacheDes": MessageLookupByLibrary.simpleMessage(
-      "Maksimum audio cache boyutu",
-    ),
+    "settingsAudioCacheDes": MessageLookupByLibrary.simpleMessage("Maksimum audio cache boyutu"),
     "settingsAutoDelete": MessageLookupByLibrary.simpleMessage("Otomatik sil"),
-    "settingsAutoDeleteAfterPlayed": MessageLookupByLibrary.simpleMessage(
-      "Oynatılmış indirilenleri sil",
-    ),
-    "settingsAutoDeleteAfterTime": MessageLookupByLibrary.simpleMessage(
-      "Eskiden indirilenleri sil",
-    ),
-    "settingsAutoDeleteAfterTimeDes": MessageLookupByLibrary.simpleMessage(
-      "En az şu kadar eski olanları sil...",
-    ),
-    "settingsAutoDeleteDes": MessageLookupByLibrary.simpleMessage(
-      "Silme işlemleri uygulama açılışı veya senkronizasyon sırasında yapılır.",
-    ),
-    "settingsAutoDeleteOldestIfTotalAbove":
-        MessageLookupByLibrary.simpleMessage(
-          "İndirilenler depolamasını sınırla",
-        ),
-    "settingsAutoDeleteOldestIfTotalAboveDes": MessageLookupByLibrary.simpleMessage(
-      "İndirilen ses dosyalarının toplam büyüklüğü bunu aşıyorsa, en eski indirilenler silinecektir.",
-    ),
-    "settingsAutoDownload": MessageLookupByLibrary.simpleMessage(
-      "Küresel otomatik indirme",
-    ),
-    "settingsAutoDownloadDes": MessageLookupByLibrary.simpleMessage(
-      "Eğer podcast\'in otomatik indirmesi açıksa senkronizasyondan sonra yeni işaretli bölümlerini indir.",
-    ),
-    "settingsAutoDownloadNewPodcast": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan otomatik indirme",
-    ),
-    "settingsAutoDownloadNewPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Yeni abone olunan podcast\'lar için varsayılan otomatik indirme ayarı.",
-    ),
-    "settingsAutoDownloadOnForbidden": MessageLookupByLibrary.simpleMessage(
-      "Yasak bağlantılar üzerinden otomatik indir",
-    ),
-    "settingsAutoDownloadOnForbiddenDes": MessageLookupByLibrary.simpleMessage(
-      "Bu ayar kapalı ise, bağlantı yasak iken başlayan otomatik indirmeler anında duraklatılacaktır.",
-    ),
-    "settingsAutoPlayDes": MessageLookupByLibrary.simpleMessage(
-      "Şimdiki bölüm bitince sonraki bölümü otomatik oynat.",
-    ),
-    "settingsAutoSync": MessageLookupByLibrary.simpleMessage(
-      "Otomatik senkronizasyon",
-    ),
-    "settingsAutoSyncDes": MessageLookupByLibrary.simpleMessage(
-      "Son yayınlanan bölümleri edinmek için düzenli olarak tüm podcast\'leri arka planda yenile.",
-    ),
+    "settingsAutoDeleteAfterPlayed": MessageLookupByLibrary.simpleMessage("Oynatılmış indirilenleri sil"),
+    "settingsAutoDeleteAfterTime": MessageLookupByLibrary.simpleMessage("Eskiden indirilenleri sil"),
+    "settingsAutoDeleteAfterTimeDes": MessageLookupByLibrary.simpleMessage("En az şu kadar eski olanları sil..."),
+    "settingsAutoDeleteDes": MessageLookupByLibrary.simpleMessage("Silme işlemleri uygulama açılışı veya senkronizasyon sırasında yapılır."),
+    "settingsAutoDeleteOldestIfTotalAbove": MessageLookupByLibrary.simpleMessage("İndirilenler depolamasını sınırla"),
+    "settingsAutoDeleteOldestIfTotalAboveDes": MessageLookupByLibrary.simpleMessage("İndirilen ses dosyalarının toplam büyüklüğü bunu aşıyorsa, en eski indirilenler silinecektir."),
+    "settingsAutoDownload": MessageLookupByLibrary.simpleMessage("Küresel otomatik indirme"),
+    "settingsAutoDownloadDes": MessageLookupByLibrary.simpleMessage("Eğer podcast'in otomatik indirmesi açıksa senkronizasyondan sonra yeni işaretli bölümlerini indir."),
+    "settingsAutoDownloadNewPodcast": MessageLookupByLibrary.simpleMessage("Varsayılan otomatik indirme"),
+    "settingsAutoDownloadNewPodcastDes": MessageLookupByLibrary.simpleMessage("Yeni abone olunan podcast'lar için varsayılan otomatik indirme ayarı."),
+    "settingsAutoDownloadOnForbidden": MessageLookupByLibrary.simpleMessage("Yasak bağlantılar üzerinden otomatik indir"),
+    "settingsAutoDownloadOnForbiddenDes": MessageLookupByLibrary.simpleMessage("Bu ayar kapalı ise, bağlantı yasak iken başlayan otomatik indirmeler anında duraklatılacaktır."),
+    "settingsAutoPlayDes": MessageLookupByLibrary.simpleMessage("Şimdiki bölüm bitince sonraki bölümü otomatik oynat."),
+    "settingsAutoSync": MessageLookupByLibrary.simpleMessage("Otomatik senkronizasyon"),
+    "settingsAutoSyncDes": MessageLookupByLibrary.simpleMessage("Son yayınlanan bölümleri edinmek için düzenli olarak tüm podcast'leri arka planda yenile."),
     "settingsBackup": MessageLookupByLibrary.simpleMessage("Yedekleme"),
-    "settingsBackupCategories": MessageLookupByLibrary.simpleMessage(
-      "Kategoriler",
-    ),
-    "settingsBackupCategoriesDes": MessageLookupByLibrary.simpleMessage(
-      "Dışa aktarılacak, içe aktarılacak veya sıfırlanacak ayar kategorileri.",
-    ),
-    "settingsBackupCategoriesImportDes": MessageLookupByLibrary.simpleMessage(
-      "İçe aktarılacak ayar kategorileri.",
-    ),
-    "settingsBackupConfirmationDatabaseOverwrite":
-        MessageLookupByLibrary.simpleMessage(
-          "Seçili veritabanı kategorilerini silmek ve yedekleme ile değiştirmek istediğinizden emin misiniz?",
-        ),
-    "settingsBackupConfirmationDatabaseReset": MessageLookupByLibrary.simpleMessage(
-      "Seçili veritabanı kategorilerini sıfırlamak istediğinizden emin misiniz?",
-    ),
-    "settingsBackupConfirmationSettingsOverwrite":
-        MessageLookupByLibrary.simpleMessage(
-          "Seçili kategorilerdeki mevcut ayarların üzerine yazmak istediğinizden emin misiniz?",
-        ),
-    "settingsBackupConfirmationSettingsReset": MessageLookupByLibrary.simpleMessage(
-      "Seçili kategorilerdeki ayarları varsayılanlara sıfırlamak istediğinizden emin misiniz?",
-    ),
-    "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage(
-      "Veritabanı",
-    ),
-    "settingsBackupDatabaseBackupFile": MessageLookupByLibrary.simpleMessage(
-      "Veritabanı dosyası",
-    ),
-    "settingsBackupDatabaseBackupFileDes": MessageLookupByLibrary.simpleMessage(
-      "Uygulama verilerini dışa aktar, içe aktar veya sıfırla.",
-    ),
-    "settingsBackupDatabaseCategoriesDes": MessageLookupByLibrary.simpleMessage(
-      "Dışa aktarılacak, içe aktarılacak veya sıfırlanacak veritabanı kategorileri.",
-    ),
-    "settingsBackupDatabaseHistory": MessageLookupByLibrary.simpleMessage(
-      "Oynatma ve abonelik geçmişi",
-    ),
-    "settingsBackupDatabasePlaylists": MessageLookupByLibrary.simpleMessage(
-      "Çalma listeleri",
-    ),
-    "settingsBackupDatabasePodcasts": MessageLookupByLibrary.simpleMessage(
-      "Podcastler, bölümler ve gruplar",
-    ),
-    "settingsBackupDes": MessageLookupByLibrary.simpleMessage(
-      "Yedekle, geri yükle veya sıfırla",
-    ),
-    "settingsBackupFile": MessageLookupByLibrary.simpleMessage(
-      "Ayar Yedekleme Dosyası",
-    ),
-    "settingsBackupLegacyFile": MessageLookupByLibrary.simpleMessage(
-      "Eski Ayar Yedekleme Dosyası",
-    ),
-    "settingsBackupLegacyFileDes": MessageLookupByLibrary.simpleMessage(
-      "v0.10\'dan önce yapılmış yedekleri içe aktar.",
-    ),
-    "settingsBackupOPMLCategoriesDes": MessageLookupByLibrary.simpleMessage(
-      "Dışa aktarılacak OPML dosyası kategorileri.",
-    ),
-    "settingsBackupOPMLCategoriesGroupedPodcasts":
-        MessageLookupByLibrary.simpleMessage("Gruplanmış Podcastler"),
-    "settingsBackupOPMLCategoriesGroupedPodcastsDes":
-        MessageLookupByLibrary.simpleMessage(
-          "Gruplar çoğu oynatıcı tarafından desteklenmez ve içe aktarım sırasında podcastlerin birden fazla kez görünmesine sebep olabilir.",
-        ),
-    "settingsBackupOPMLCategoriesPlainPodcasts":
-        MessageLookupByLibrary.simpleMessage("Podcastler"),
-    "settingsBackupOPMLCategoriesPlainPodcastsDes":
-        MessageLookupByLibrary.simpleMessage(
-          "Grupların içine bakmayan oynatıcılar için basit podcast listesi.",
-        ),
-    "settingsBackupPassword": MessageLookupByLibrary.simpleMessage(
-      "Yedekleme Parolası",
-    ),
-    "settingsBackupPasswordDes": MessageLookupByLibrary.simpleMessage(
-      "İsteğe bağlı olarak, yedeklemenin dışa aktarılırken şifrelenmesi veya içe aktarılırken şifresinin açılması için parola.",
-    ),
-    "settingsBoostVolume": MessageLookupByLibrary.simpleMessage(
-      "Ses yükseltme miktarı",
-    ),
-    "settingsBoostVolumeDes": MessageLookupByLibrary.simpleMessage(
-      "Ses yükseltme açıkken yükseltilecek desibel sayısı.",
-    ),
+    "settingsBackupCategories": MessageLookupByLibrary.simpleMessage("Kategoriler"),
+    "settingsBackupCategoriesDes": MessageLookupByLibrary.simpleMessage("Dışa aktarılacak, içe aktarılacak veya sıfırlanacak ayar kategorileri."),
+    "settingsBackupCategoriesImportDes": MessageLookupByLibrary.simpleMessage("İçe aktarılacak ayar kategorileri."),
+    "settingsBackupConfirmationDatabaseOverwrite": MessageLookupByLibrary.simpleMessage("Seçili veritabanı kategorilerini silmek ve yedekleme ile değiştirmek istediğinizden emin misiniz?"),
+    "settingsBackupConfirmationDatabaseReset": MessageLookupByLibrary.simpleMessage("Seçili veritabanı kategorilerini sıfırlamak istediğinizden emin misiniz?"),
+    "settingsBackupConfirmationSettingsOverwrite": MessageLookupByLibrary.simpleMessage("Seçili kategorilerdeki mevcut ayarların üzerine yazmak istediğinizden emin misiniz?"),
+    "settingsBackupConfirmationSettingsReset": MessageLookupByLibrary.simpleMessage("Seçili kategorilerdeki ayarları varsayılanlara sıfırlamak istediğinizden emin misiniz?"),
+    "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage("Veritabanı"),
+    "settingsBackupDatabaseBackupFile": MessageLookupByLibrary.simpleMessage("Veritabanı dosyası"),
+    "settingsBackupDatabaseBackupFileDes": MessageLookupByLibrary.simpleMessage("Uygulama verilerini dışa aktar, içe aktar veya sıfırla."),
+    "settingsBackupDatabaseCategoriesDes": MessageLookupByLibrary.simpleMessage("Dışa aktarılacak, içe aktarılacak veya sıfırlanacak veritabanı kategorileri."),
+    "settingsBackupDatabaseHistory": MessageLookupByLibrary.simpleMessage("Oynatma ve abonelik geçmişi"),
+    "settingsBackupDatabasePlaylists": MessageLookupByLibrary.simpleMessage("Çalma listeleri"),
+    "settingsBackupDatabasePodcasts": MessageLookupByLibrary.simpleMessage("Podcastler, bölümler ve gruplar"),
+    "settingsBackupDes": MessageLookupByLibrary.simpleMessage("Yedekle, geri yükle veya sıfırla"),
+    "settingsBackupFile": MessageLookupByLibrary.simpleMessage("Ayar Yedekleme Dosyası"),
+    "settingsBackupLegacyFile": MessageLookupByLibrary.simpleMessage("Eski Ayar Yedekleme Dosyası"),
+    "settingsBackupLegacyFileDes": MessageLookupByLibrary.simpleMessage("v0.10'dan önce yapılmış yedekleri içe aktar."),
+    "settingsBackupOPMLCategoriesDes": MessageLookupByLibrary.simpleMessage("Dışa aktarılacak OPML dosyası kategorileri."),
+    "settingsBackupOPMLCategoriesGroupedPodcasts": MessageLookupByLibrary.simpleMessage("Gruplanmış Podcastler"),
+    "settingsBackupOPMLCategoriesGroupedPodcastsDes": MessageLookupByLibrary.simpleMessage("Gruplar çoğu oynatıcı tarafından desteklenmez ve içe aktarım sırasında podcastlerin birden fazla kez görünmesine sebep olabilir."),
+    "settingsBackupOPMLCategoriesPlainPodcasts": MessageLookupByLibrary.simpleMessage("Podcastler"),
+    "settingsBackupOPMLCategoriesPlainPodcastsDes": MessageLookupByLibrary.simpleMessage("Grupların içine bakmayan oynatıcılar için basit podcast listesi."),
+    "settingsBackupPassword": MessageLookupByLibrary.simpleMessage("Yedekleme Parolası"),
+    "settingsBackupPasswordDes": MessageLookupByLibrary.simpleMessage("İsteğe bağlı olarak, yedeklemenin dışa aktarılırken şifrelenmesi veya içe aktarılırken şifresinin açılması için parola."),
+    "settingsBoostVolume": MessageLookupByLibrary.simpleMessage("Ses yükseltme miktarı"),
+    "settingsBoostVolumeDes": MessageLookupByLibrary.simpleMessage("Ses yükseltme açıkken yükseltilecek desibel sayısı."),
     "settingsColors": MessageLookupByLibrary.simpleMessage("Renkler"),
-    "settingsDefaultFilterAndroidAuto": MessageLookupByLibrary.simpleMessage(
-      "Android Auto Filtreleri",
-    ),
-    "settingsDefaultFilterAndroidAutoDes": MessageLookupByLibrary.simpleMessage(
-      "Android Auto\'da görünen kütüphaneye uygulanacak filtreler. Sadece ilk 108 madde gösterilecektir.",
-    ),
-    "settingsDefaultFilters": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan Filtreler",
-    ),
-    "settingsDefaultGrid": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan ızgara görünümü",
-    ),
-    "settingsDefaultGridDownload": MessageLookupByLibrary.simpleMessage(
-      "İndirilenler sekmesi",
-    ),
-    "settingsDefaultGridFavorite": MessageLookupByLibrary.simpleMessage(
-      "Favoriler sekmesi",
-    ),
-    "settingsDefaultGridPodcast": MessageLookupByLibrary.simpleMessage(
-      "Podcastler",
-    ),
-    "settingsDefaultGridRecent": MessageLookupByLibrary.simpleMessage(
-      "Son yayınlar sekmesi",
-    ),
-    "settingsDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Keşfet özelliğini yeniden aktifleştir",
-    ),
-    "settingsDiscoveryDes": MessageLookupByLibrary.simpleMessage(
-      "\"Keşif Özellikleri\"ni yeniden açmak istediğinizden emin misiniz?",
-    ),
-    "settingsDownloadAskOnForbidden": MessageLookupByLibrary.simpleMessage(
-      "Yasaklı bir bağlantıda indirme başlatırken sor",
-    ),
-    "settingsDownloadAskOnForbiddenDes": MessageLookupByLibrary.simpleMessage(
-      "Onaylanmazsa, indirme başlamayacaktır.",
-    ),
-    "settingsDownloadPosition": MessageLookupByLibrary.simpleMessage(
-      "İndirme konumu",
-    ),
-    "settingsDownloadPositionDes": MessageLookupByLibrary.simpleMessage(
-      "Yeni indirmelerin kaydedileceği klasör:",
-    ),
+    "settingsDefaultFilterAndroidAuto": MessageLookupByLibrary.simpleMessage("Android Auto Filtreleri"),
+    "settingsDefaultFilterAndroidAutoDes": MessageLookupByLibrary.simpleMessage("Android Auto'da görünen kütüphaneye uygulanacak filtreler. Sadece ilk 108 madde gösterilecektir."),
+    "settingsDefaultFilters": MessageLookupByLibrary.simpleMessage("Varsayılan Filtreler"),
+    "settingsDefaultGrid": MessageLookupByLibrary.simpleMessage("Varsayılan ızgara görünümü"),
+    "settingsDefaultGridDownload": MessageLookupByLibrary.simpleMessage("İndirilenler sekmesi"),
+    "settingsDefaultGridFavorite": MessageLookupByLibrary.simpleMessage("Favoriler sekmesi"),
+    "settingsDefaultGridPodcast": MessageLookupByLibrary.simpleMessage("Podcastler"),
+    "settingsDefaultGridRecent": MessageLookupByLibrary.simpleMessage("Son yayınlar sekmesi"),
+    "settingsDiscovery": MessageLookupByLibrary.simpleMessage("Keşfet özelliğini yeniden aktifleştir"),
+    "settingsDiscoveryDes": MessageLookupByLibrary.simpleMessage("\"Keşif Özellikleri\"ni yeniden açmak istediğinizden emin misiniz?"),
+    "settingsDownloadAskOnForbidden": MessageLookupByLibrary.simpleMessage("Yasaklı bir bağlantıda indirme başlatırken sor"),
+    "settingsDownloadAskOnForbiddenDes": MessageLookupByLibrary.simpleMessage("Onaylanmazsa, indirme başlamayacaktır."),
+    "settingsDownloadPosition": MessageLookupByLibrary.simpleMessage("İndirme konumu"),
+    "settingsDownloadPositionDes": MessageLookupByLibrary.simpleMessage("Yeni indirmelerin kaydedileceği klasör:"),
     "settingsDownloads": MessageLookupByLibrary.simpleMessage("İndirmeler"),
-    "settingsDownloadsDes": MessageLookupByLibrary.simpleMessage(
-      "Otomatik indirme, otomatik silme ve yasak bağlantılar",
-    ),
-    "settingsEpisodeManagement": MessageLookupByLibrary.simpleMessage(
-      "Bölüm Yönetimi",
-    ),
-    "settingsExportDes": MessageLookupByLibrary.simpleMessage(
-      "Uygulama ayarlarıını dışa aktar, içe aktar veya sıfırla.",
-    ),
-    "settingsFastForwardSec": MessageLookupByLibrary.simpleMessage(
-      "İleri sarma saniyesi",
-    ),
-    "settingsFastForwardSecDes": MessageLookupByLibrary.simpleMessage(
-      "Oynatıcıda ileri sarma saniyesini belirle",
-    ),
+    "settingsDownloadsDes": MessageLookupByLibrary.simpleMessage("Otomatik indirme, otomatik silme ve yasak bağlantılar"),
+    "settingsEpisodeManagement": MessageLookupByLibrary.simpleMessage("Bölüm Yönetimi"),
+    "settingsExportDes": MessageLookupByLibrary.simpleMessage("Uygulama ayarlarıını dışa aktar, içe aktar veya sıfırla."),
+    "settingsFastForwardSec": MessageLookupByLibrary.simpleMessage("İleri sarma saniyesi"),
+    "settingsFastForwardSecDes": MessageLookupByLibrary.simpleMessage("Oynatıcıda ileri sarma saniyesini belirle"),
     "settingsFeedback": MessageLookupByLibrary.simpleMessage("Geribildirim"),
-    "settingsFeedbackDes": MessageLookupByLibrary.simpleMessage(
-      "Hata bildirimi ve istekler",
-    ),
-    "settingsForbiddenDownloadConnections":
-        MessageLookupByLibrary.simpleMessage("Yasaklı indirme bağlantıları"),
-    "settingsForbiddenDownloadConnectionsDes": MessageLookupByLibrary.simpleMessage(
-      "İndirmeler seçili bağlanılarda yukarıdaki kurallara göre yasaklanacaktır.",
-    ),
+    "settingsFeedbackDes": MessageLookupByLibrary.simpleMessage("Hata bildirimi ve istekler"),
+    "settingsForbiddenDownloadConnections": MessageLookupByLibrary.simpleMessage("Yasaklı indirme bağlantıları"),
+    "settingsForbiddenDownloadConnectionsDes": MessageLookupByLibrary.simpleMessage("İndirmeler seçili bağlanılarda yukarıdaki kurallara göre yasaklanacaktır."),
     "settingsFullStop": MessageLookupByLibrary.simpleMessage("Tamamen dur"),
-    "settingsFullStopDes": MessageLookupByLibrary.simpleMessage(
-      "Dur\'a basıldığında uygulamayı öldür.",
-    ),
+    "settingsFullStopDes": MessageLookupByLibrary.simpleMessage("Dur'a basıldığında uygulamayı öldür."),
     "settingsGeneral": MessageLookupByLibrary.simpleMessage("Genel"),
     "settingsHistory": MessageLookupByLibrary.simpleMessage("Geçmiş"),
-    "settingsHistoryDes": MessageLookupByLibrary.simpleMessage(
-      "Oynatma bilgileri",
-    ),
-    "settingsHomeTabAdd": MessageLookupByLibrary.simpleMessage(
-      "Yeni sekme ekle",
-    ),
+    "settingsHistoryDes": MessageLookupByLibrary.simpleMessage("Oynatma bilgileri"),
+    "settingsHomeTabAdd": MessageLookupByLibrary.simpleMessage("Yeni sekme ekle"),
     "settingsHomeTabName": MessageLookupByLibrary.simpleMessage("Sekme adı"),
     "settingsHomeTabNew": MessageLookupByLibrary.simpleMessage("Yeni sekme"),
     "settingsHomeTabs": MessageLookupByLibrary.simpleMessage("Ev sekmeleri"),
     "settingsInfo": MessageLookupByLibrary.simpleMessage("Bilgi"),
     "settingsInterface": MessageLookupByLibrary.simpleMessage("Ara yüz"),
-    "settingsInterfaceDes": MessageLookupByLibrary.simpleMessage(
-      "Arayüz varsayılanları",
-    ),
+    "settingsInterfaceDes": MessageLookupByLibrary.simpleMessage("Arayüz varsayılanları"),
     "settingsLanguage": MessageLookupByLibrary.simpleMessage("Dil"),
     "settingsLegacy": MessageLookupByLibrary.simpleMessage("Ayarlar (Eski)"),
     "settingsLibraries": MessageLookupByLibrary.simpleMessage("Kütüphaneler"),
-    "settingsLibrariesDes": MessageLookupByLibrary.simpleMessage(
-      "Bu uygulamada kullanılann açık kaynak kütüphaneleri",
-    ),
-    "settingsLookAndFeel": MessageLookupByLibrary.simpleMessage(
-      "Görünüş ve His",
-    ),
-    "settingsLookAndFeelDes": MessageLookupByLibrary.simpleMessage(
-      "Renkler, yazı tipleri ve titreşimler",
-    ),
-    "settingsManageDownload": MessageLookupByLibrary.simpleMessage(
-      "İndirilenleri yönet",
-    ),
-    "settingsManageDownloadDes": MessageLookupByLibrary.simpleMessage(
-      "İndirilen ses dosyalarını yönet",
-    ),
-    "settingsManufacturerNotificationLayout":
-        MessageLookupByLibrary.simpleMessage("Üretici bildirim stili"),
-    "settingsMarkListenedSkip": MessageLookupByLibrary.simpleMessage(
-      "Atladığında oynatıldı olarak işaretle",
-    ),
-    "settingsMarkListenedSkipDes": MessageLookupByLibrary.simpleMessage(
-      "Sonrakine atlandığında şuanki bölümü oynatıldı olarak işaretle.",
-    ),
-    "settingsMediaControls": MessageLookupByLibrary.simpleMessage(
-      "Bildirim paneli medya kontrolleri",
-    ),
-    "settingsMediaControlsDes": MessageLookupByLibrary.simpleMessage(
-      "Düğme konumları Android dağıtımları, sürümleri ve düğme seçimleri arasında farklılık gösterebilir.",
-    ),
-    "settingsMenuAutoPlay": MessageLookupByLibrary.simpleMessage(
-      "Sonrakini otomatik oynat",
-    ),
-    "settingsNetworkCellular": MessageLookupByLibrary.simpleMessage(
-      "Hücresel veri kullanmadan önce sor",
-    ),
-    "settingsNetworkCellularDes": MessageLookupByLibrary.simpleMessage(
-      "Hücresel veri ile bölüm indirmek için sor",
-    ),
-    "settingsNewEpisodes": MessageLookupByLibrary.simpleMessage(
-      "Yeni Bölümler",
-    ),
-    "settingsNewEpisodesDes": MessageLookupByLibrary.simpleMessage(
-      "Yeni bölüm krierleri.",
-    ),
-    "settingsNewEpisodesMark": MessageLookupByLibrary.simpleMessage(
-      "Yeni bölümleri işaretle",
-    ),
-    "settingsNewEpisodesMarkAge": MessageLookupByLibrary.simpleMessage(
-      "Maksimum Yaş",
-    ),
-    "settingsNewEpisodesMarkAgeDes": MessageLookupByLibrary.simpleMessage(
-      "Yayın tarihi şundan daha yeni...",
-    ),
-    "settingsNewEpisodesMarkDes": MessageLookupByLibrary.simpleMessage(
-      "Senkronizasyondan sonra bölümleri yeni olarak işaretleme kriterleri.",
-    ),
-    "settingsNewEpisodesMarkDuplicate": MessageLookupByLibrary.simpleMessage(
-      "Kopya",
-    ),
-    "settingsNewEpisodesMarkDuplicateDes": MessageLookupByLibrary.simpleMessage(
-      "Bölümlerin kopya versiyonları yeni olarak işaretlenebilir.",
-    ),
-    "settingsNewEpisodesMarkNewPodcast": MessageLookupByLibrary.simpleMessage(
-      "Yeni Podcast",
-    ),
-    "settingsNewEpisodesMarkNewPodcastDes":
-        MessageLookupByLibrary.simpleMessage(
-          "Bölümler podcast\'a abone olunurken yeni olarak işaretlenebilir.",
-        ),
-    "settingsNewEpisodesMarkUnseen": MessageLookupByLibrary.simpleMessage(
-      "Görülmemiş",
-    ),
-    "settingsNewEpisodesMarkUnseenDes": MessageLookupByLibrary.simpleMessage(
-      "Bölüm senkronizasyondan önce vertabanında yoktu.",
-    ),
-    "settingsNewEpisodesUnmark": MessageLookupByLibrary.simpleMessage(
-      "Yeni bölümlerin işaretini kaldır",
-    ),
-    "settingsNewEpisodesUnmarkAge": MessageLookupByLibrary.simpleMessage(
-      "Minimum Yaş",
-    ),
-    "settingsNewEpisodesUnmarkAgeDes": MessageLookupByLibrary.simpleMessage(
-      "Yayın tarihi şundan daha eski...",
-    ),
-    "settingsNewEpisodesUnmarkDes": MessageLookupByLibrary.simpleMessage(
-      "Bölümlerden yeni işaretini otomatik olarak kaldırma kriterleri.",
-    ),
-    "settingsNewEpisodesUnmarkInteracted": MessageLookupByLibrary.simpleMessage(
-      "Etkileşilmiş",
-    ),
-    "settingsNewEpisodesUnmarkInteractedDes":
-        MessageLookupByLibrary.simpleMessage(
-          "Bölümün detyları açılmış veya bölüm seçilmiş.",
-        ),
-    "settingsNewEpisodesUnmarkPlayed": MessageLookupByLibrary.simpleMessage(
-      "Oynatılmış",
-    ),
-    "settingsNewEpisodesUnmarkPlayedDes": MessageLookupByLibrary.simpleMessage(
-      "Bölüm oynatılmış.",
-    ),
-    "settingsNewEpisodesUnmarkWaitSync": MessageLookupByLibrary.simpleMessage(
-      "Sonraki senkronizasyonu bekle",
-    ),
-    "settingsNewEpisodesUnmarkWaitSyncDes":
-        MessageLookupByLibrary.simpleMessage(
-          "Yeni işaretini yalnız senkronizasyon sırasında kaldır.",
-        ),
-    "settingsPauseDownloadOnForbiddenConnected":
-        MessageLookupByLibrary.simpleMessage(
-          "İndirmeleri bağlantıya göre duraklat ve devam ettir",
-        ),
-    "settingsPauseDownloadOnForbiddenConnectedDes":
-        MessageLookupByLibrary.simpleMessage(
-          "Yasaklı bir bağlantıya bağlanılırsa tüm indirmeler duraklatılacaktır. Yasaklı bağlantı sona erince tüm indirmeler devam ettirilecektir.",
-        ),
+    "settingsLibrariesDes": MessageLookupByLibrary.simpleMessage("Bu uygulamada kullanılann açık kaynak kütüphaneleri"),
+    "settingsLookAndFeel": MessageLookupByLibrary.simpleMessage("Görünüş ve His"),
+    "settingsLookAndFeelDes": MessageLookupByLibrary.simpleMessage("Renkler, yazı tipleri ve titreşimler"),
+    "settingsManageDownload": MessageLookupByLibrary.simpleMessage("İndirilenleri yönet"),
+    "settingsManageDownloadDes": MessageLookupByLibrary.simpleMessage("İndirilen ses dosyalarını yönet"),
+    "settingsManufacturerNotificationLayout": MessageLookupByLibrary.simpleMessage("Üretici bildirim stili"),
+    "settingsMarkListenedSkip": MessageLookupByLibrary.simpleMessage("Atladığında oynatıldı olarak işaretle"),
+    "settingsMarkListenedSkipDes": MessageLookupByLibrary.simpleMessage("Sonrakine atlandığında şuanki bölümü oynatıldı olarak işaretle."),
+    "settingsMediaControls": MessageLookupByLibrary.simpleMessage("Bildirim paneli medya kontrolleri"),
+    "settingsMediaControlsDes": MessageLookupByLibrary.simpleMessage("Düğme konumları Android dağıtımları, sürümleri ve düğme seçimleri arasında farklılık gösterebilir."),
+    "settingsMenuAutoPlay": MessageLookupByLibrary.simpleMessage("Sonrakini otomatik oynat"),
+    "settingsNetworkCellular": MessageLookupByLibrary.simpleMessage("Hücresel veri kullanmadan önce sor"),
+    "settingsNetworkCellularDes": MessageLookupByLibrary.simpleMessage("Hücresel veri ile bölüm indirmek için sor"),
+    "settingsNewEpisodes": MessageLookupByLibrary.simpleMessage("Yeni Bölümler"),
+    "settingsNewEpisodesDes": MessageLookupByLibrary.simpleMessage("Yeni bölüm krierleri."),
+    "settingsNewEpisodesMark": MessageLookupByLibrary.simpleMessage("Yeni bölümleri işaretle"),
+    "settingsNewEpisodesMarkAge": MessageLookupByLibrary.simpleMessage("Maksimum Yaş"),
+    "settingsNewEpisodesMarkAgeDes": MessageLookupByLibrary.simpleMessage("Yayın tarihi şundan daha yeni..."),
+    "settingsNewEpisodesMarkDes": MessageLookupByLibrary.simpleMessage("Senkronizasyondan sonra bölümleri yeni olarak işaretleme kriterleri."),
+    "settingsNewEpisodesMarkDuplicate": MessageLookupByLibrary.simpleMessage("Kopya"),
+    "settingsNewEpisodesMarkDuplicateDes": MessageLookupByLibrary.simpleMessage("Bölümlerin kopya versiyonları yeni olarak işaretlenebilir."),
+    "settingsNewEpisodesMarkNewPodcast": MessageLookupByLibrary.simpleMessage("Yeni Podcast"),
+    "settingsNewEpisodesMarkNewPodcastDes": MessageLookupByLibrary.simpleMessage("Bölümler podcast'a abone olunurken yeni olarak işaretlenebilir."),
+    "settingsNewEpisodesMarkUnseen": MessageLookupByLibrary.simpleMessage("Görülmemiş"),
+    "settingsNewEpisodesMarkUnseenDes": MessageLookupByLibrary.simpleMessage("Bölüm senkronizasyondan önce vertabanında yoktu."),
+    "settingsNewEpisodesUnmark": MessageLookupByLibrary.simpleMessage("Yeni bölümlerin işaretini kaldır"),
+    "settingsNewEpisodesUnmarkAge": MessageLookupByLibrary.simpleMessage("Minimum Yaş"),
+    "settingsNewEpisodesUnmarkAgeDes": MessageLookupByLibrary.simpleMessage("Yayın tarihi şundan daha eski..."),
+    "settingsNewEpisodesUnmarkDes": MessageLookupByLibrary.simpleMessage("Bölümlerden yeni işaretini otomatik olarak kaldırma kriterleri."),
+    "settingsNewEpisodesUnmarkInteracted": MessageLookupByLibrary.simpleMessage("Etkileşilmiş"),
+    "settingsNewEpisodesUnmarkInteractedDes": MessageLookupByLibrary.simpleMessage("Bölümün detyları açılmış veya bölüm seçilmiş."),
+    "settingsNewEpisodesUnmarkPlayed": MessageLookupByLibrary.simpleMessage("Oynatılmış"),
+    "settingsNewEpisodesUnmarkPlayedDes": MessageLookupByLibrary.simpleMessage("Bölüm oynatılmış."),
+    "settingsNewEpisodesUnmarkWaitSync": MessageLookupByLibrary.simpleMessage("Sonraki senkronizasyonu bekle"),
+    "settingsNewEpisodesUnmarkWaitSyncDes": MessageLookupByLibrary.simpleMessage("Yeni işaretini yalnız senkronizasyon sırasında kaldır."),
+    "settingsPauseDownloadOnForbiddenConnected": MessageLookupByLibrary.simpleMessage("İndirmeleri bağlantıya göre duraklat ve devam ettir"),
+    "settingsPauseDownloadOnForbiddenConnectedDes": MessageLookupByLibrary.simpleMessage("Yasaklı bir bağlantıya bağlanılırsa tüm indirmeler duraklatılacaktır. Yasaklı bağlantı sona erince tüm indirmeler devam ettirilecektir."),
     "settingsPlayback": MessageLookupByLibrary.simpleMessage("Oynatma"),
-    "settingsPlaybackDes": MessageLookupByLibrary.simpleMessage(
-      "Oynatma davranışı",
-    ),
-    "settingsPlayerState": MessageLookupByLibrary.simpleMessage(
-      "Ses Oynatıcı Durumu",
-    ),
-    "settingsPopupMenu": MessageLookupByLibrary.simpleMessage(
-      "Bölümlerin açılır pencere menüsü",
-    ),
-    "settingsPopupMenuDes": MessageLookupByLibrary.simpleMessage(
-      "Bölümlerin açılır pencere menüsünü değiştir",
-    ),
+    "settingsPlaybackDes": MessageLookupByLibrary.simpleMessage("Oynatma davranışı"),
+    "settingsPlayerState": MessageLookupByLibrary.simpleMessage("Ses Oynatıcı Durumu"),
+    "settingsPopupMenu": MessageLookupByLibrary.simpleMessage("Bölümlerin açılır pencere menüsü"),
+    "settingsPopupMenuDes": MessageLookupByLibrary.simpleMessage("Bölümlerin açılır pencere menüsünü değiştir"),
     "settingsPrefrence": MessageLookupByLibrary.simpleMessage("Tercihler"),
-    "settingsRequirements": MessageLookupByLibrary.simpleMessage(
-      "Gereklilikler",
-    ),
+    "settingsRequirements": MessageLookupByLibrary.simpleMessage("Gereklilikler"),
     "settingsRequirementsAll": MessageLookupByLibrary.simpleMessage("Hepsi"),
-    "settingsRequirementsAny": MessageLookupByLibrary.simpleMessage(
-      "Herhangi Biri",
-    ),
-    "settingsRequirementsDes": MessageLookupByLibrary.simpleMessage(
-      "Yukarıdakilere ek, aşağıdakilerin hepsini veya herhangi birini gerektir.",
-    ),
+    "settingsRequirementsAny": MessageLookupByLibrary.simpleMessage("Herhangi Biri"),
+    "settingsRequirementsDes": MessageLookupByLibrary.simpleMessage("Yukarıdakilere ek, aşağıdakilerin hepsini veya herhangi birini gerektir."),
     "settingsReset": MessageLookupByLibrary.simpleMessage("Sıfırla"),
-    "settingsRewindSec": MessageLookupByLibrary.simpleMessage(
-      "Geri sarma saniyesi",
-    ),
-    "settingsRewindSecDes": MessageLookupByLibrary.simpleMessage(
-      "Oynatıcıda geri sarma saniyesini belirle",
-    ),
-    "settingsSTAuto": MessageLookupByLibrary.simpleMessage(
-      "Otomatik uyku zamanlayıcısı",
-    ),
-    "settingsSTAutoDes": MessageLookupByLibrary.simpleMessage(
-      "Uyku zamanlayıcısını programlanan zamanda otomatik başlat.",
-    ),
-    "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan zaman",
-    ),
-    "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage(
-      "Uyku zamanlayıcısının varsayılan bekleme süresi.",
-    ),
-    "settingsSTMode": MessageLookupByLibrary.simpleMessage(
-      "Uyku zamanlayıcısı modu",
-    ),
-    "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage(
-      "Sonuna kadar oynat",
-    ),
-    "settingsSTWaitEpisodeEndDes": MessageLookupByLibrary.simpleMessage(
-      "Uyku zamanlayıcısı bitince oynatmayı durdurmak için oynayan bölümün sonunu bekle.",
-    ),
-    "settingsSearchApi": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan arama api\'si",
-    ),
-    "settingsSearchEngine": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan ağ arama motoru",
-    ),
-    "settingsSearchMode": MessageLookupByLibrary.simpleMessage(
-      "Varsayılan olarak ağı ara",
-    ),
+    "settingsRewindSec": MessageLookupByLibrary.simpleMessage("Geri sarma saniyesi"),
+    "settingsRewindSecDes": MessageLookupByLibrary.simpleMessage("Oynatıcıda geri sarma saniyesini belirle"),
+    "settingsSTAuto": MessageLookupByLibrary.simpleMessage("Otomatik uyku zamanlayıcısı"),
+    "settingsSTAutoDes": MessageLookupByLibrary.simpleMessage("Uyku zamanlayıcısını programlanan zamanda otomatik başlat."),
+    "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage("Varsayılan zaman"),
+    "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage("Uyku zamanlayıcısının varsayılan bekleme süresi."),
+    "settingsSTKillApp": MessageLookupByLibrary.simpleMessage("Süre dolduğunda uygulamayı kapat"),
+    "settingsSTKillAppDes": MessageLookupByLibrary.simpleMessage("Pil tasarrufu için uyku zamanlayıcısı oynatmayı duraklattıktan sonra ilerlemeyi kaydedip uygulama sürecini kapat."),
+    "settingsSTMode": MessageLookupByLibrary.simpleMessage("Uyku zamanlayıcısı modu"),
+    "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage("Sonuna kadar oynat"),
+    "settingsSTWaitEpisodeEndDes": MessageLookupByLibrary.simpleMessage("Uyku zamanlayıcısı bitince oynatmayı durdurmak için oynayan bölümün sonunu bekle."),
+    "settingsSearchApi": MessageLookupByLibrary.simpleMessage("Varsayılan arama api'si"),
+    "settingsSearchEngine": MessageLookupByLibrary.simpleMessage("Varsayılan ağ arama motoru"),
+    "settingsSearchMode": MessageLookupByLibrary.simpleMessage("Varsayılan olarak ağı ara"),
     "settingsSpeeds": MessageLookupByLibrary.simpleMessage("Hız"),
-    "settingsSpeedsDes": MessageLookupByLibrary.simpleMessage(
-      "Mevcut hızı ayarla",
-    ),
+    "settingsSpeedsDes": MessageLookupByLibrary.simpleMessage("Mevcut hızı ayarla"),
     "settingsSyncing": MessageLookupByLibrary.simpleMessage("Senkronizasyon"),
-    "settingsSyncingDes": MessageLookupByLibrary.simpleMessage(
-      "Podcastleri arka planla güncelle",
-    ),
-    "settingsSyncingInterval": MessageLookupByLibrary.simpleMessage(
-      "Senkronizasyon aralığı",
-    ),
-    "settingsTapToOpenPopupMenu": MessageLookupByLibrary.simpleMessage(
-      "Menüyü açmak için tıkla",
-    ),
-    "settingsTapToOpenPopupMenuDes": MessageLookupByLibrary.simpleMessage(
-      "Bölüm sayfasını açmak için uzun basmalısın",
-    ),
+    "settingsSyncingDes": MessageLookupByLibrary.simpleMessage("Podcastleri arka planla güncelle"),
+    "settingsSyncingInterval": MessageLookupByLibrary.simpleMessage("Senkronizasyon aralığı"),
+    "settingsTapToOpenPopupMenu": MessageLookupByLibrary.simpleMessage("Menüyü açmak için tıkla"),
+    "settingsTapToOpenPopupMenuDes": MessageLookupByLibrary.simpleMessage("Bölüm sayfasını açmak için uzun basmalısın"),
     "settingsTheme": MessageLookupByLibrary.simpleMessage("Tema"),
     "settingsTrueBlack": MessageLookupByLibrary.simpleMessage("Gerçek Siyah"),
-    "settingsTrueBlackDes": MessageLookupByLibrary.simpleMessage(
-      "Koyu temada siyah yüzeyler",
-    ),
-    "settingsUseSystemAccentColor": MessageLookupByLibrary.simpleMessage(
-      "Sistem aksan rengini kullan",
-    ),
+    "settingsTrueBlackDes": MessageLookupByLibrary.simpleMessage("Koyu temada siyah yüzeyler"),
+    "settingsUseSystemAccentColor": MessageLookupByLibrary.simpleMessage("Sistem aksan rengini kullan"),
     "share": MessageLookupByLibrary.simpleMessage("Paylaş"),
-    "showNotesFonts": MessageLookupByLibrary.simpleMessage(
-      "Not yazı tipini göster",
-    ),
+    "showNotesFonts": MessageLookupByLibrary.simpleMessage("Not yazı tipini göster"),
     "size": MessageLookupByLibrary.simpleMessage("Boyut"),
-    "skipSecondsAtEnd": MessageLookupByLibrary.simpleMessage(
-      "Sonda atlanacak saniye",
-    ),
-    "skipSecondsAtStart": MessageLookupByLibrary.simpleMessage(
-      "Başta atlanacak saniye",
-    ),
+    "skipSecondsAtEnd": MessageLookupByLibrary.simpleMessage("Sonda atlanacak saniye"),
+    "skipSecondsAtStart": MessageLookupByLibrary.simpleMessage("Başta atlanacak saniye"),
     "skipSilence": MessageLookupByLibrary.simpleMessage("Boşlukları atla"),
     "skipToNext": MessageLookupByLibrary.simpleMessage("Sonrakine geç"),
     "skipToPrevious": MessageLookupByLibrary.simpleMessage("Öncekine atla"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Uyku zamanlayıcısı"),
-    "sleepTimerCancel": MessageLookupByLibrary.simpleMessage(
-      "Zamanlayıcıyı iptal et",
-    ),
+    "sleepTimerCancel": MessageLookupByLibrary.simpleMessage("Zamanlayıcıyı iptal et"),
     "sleepTimerExpireAt": MessageLookupByLibrary.simpleMessage("Bitme Zamanı"),
-    "sleepTimerStart": MessageLookupByLibrary.simpleMessage(
-      "Zamanlayıcıyı başlat",
-    ),
-    "sleepTimerWait": MessageLookupByLibrary.simpleMessage(
-      "Bölümün bitmesi bekleniyor",
-    ),
-    "sleepTimerWaitFor": MessageLookupByLibrary.simpleMessage(
-      "Bekleme Zamanı (Dakika)",
-    ),
+    "sleepTimerStart": MessageLookupByLibrary.simpleMessage("Zamanlayıcıyı başlat"),
+    "sleepTimerWait": MessageLookupByLibrary.simpleMessage("Bölümün bitmesi bekleniyor"),
+    "sleepTimerWaitFor": MessageLookupByLibrary.simpleMessage("Bekleme Zamanı (Dakika)"),
     "sortBy": MessageLookupByLibrary.simpleMessage("Sıralama Ölçütü"),
     "sortOrder": MessageLookupByLibrary.simpleMessage("Sıralama Yönü"),
     "status": MessageLookupByLibrary.simpleMessage("Durum"),
@@ -998,100 +568,55 @@ class MessageLookup extends MessageLookupByLibrary {
     "statusSuccess": MessageLookupByLibrary.simpleMessage("Başarılı"),
     "stop": MessageLookupByLibrary.simpleMessage("Dur"),
     "subscribe": MessageLookupByLibrary.simpleMessage("Abone ol"),
-    "subscribeExportDes": MessageLookupByLibrary.simpleMessage(
-      "Tüm podcastlerin bulunduğu OPML dosyasını içe aktar",
-    ),
+    "subscribeExportDes": MessageLookupByLibrary.simpleMessage("Tüm podcastlerin bulunduğu OPML dosyasını içe aktar"),
     "subscribed": MessageLookupByLibrary.simpleMessage("Abone"),
-    "suggestName": MessageLookupByLibrary.simpleMessage(
-      "Tsacdop-Fork için yeni bir isim öner!",
-    ),
+    "suggestName": MessageLookupByLibrary.simpleMessage("Tsacdop-Fork için yeni bir isim öner!"),
     "sync": MessageLookupByLibrary.simpleMessage("Senkronizasyon"),
-    "syncFinished": MessageLookupByLibrary.simpleMessage(
-      "Senkronizasyon bitti",
-    ),
+    "syncFinished": MessageLookupByLibrary.simpleMessage("Senkronizasyon bitti"),
     "syncNow": MessageLookupByLibrary.simpleMessage("Senkronize et"),
-    "syncStarted": MessageLookupByLibrary.simpleMessage(
-      "Senkronizasyon başladı",
-    ),
+    "syncStarted": MessageLookupByLibrary.simpleMessage("Senkronizasyon başladı"),
     "systemDefault": MessageLookupByLibrary.simpleMessage("Sistemi izle"),
-    "timeLastPlayed": m32,
-    "timeLeft": m33,
-    "to": m34,
-    "toastAddPlaylist": MessageLookupByLibrary.simpleMessage(
-      "Çalma listesine eklendi",
-    ),
-    "toastBackupRestoreFailure": MessageLookupByLibrary.simpleMessage(
-      "Yedekleme geri yüklenemedi!",
-    ),
-    "toastBackupRestoreSuccess": MessageLookupByLibrary.simpleMessage(
-      "Yedekleme geri yüklendi!",
-    ),
-    "toastDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Keşfet özelliği tekrar etkinleştirildi, lütfen uygulamayı kapatıp açın",
-    ),
-    "toastFileError": MessageLookupByLibrary.simpleMessage(
-      "Dosya hatası, abonelik başarısız",
-    ),
+    "timeLastPlayed": m34,
+    "timeLeft": m35,
+    "to": m36,
+    "toastAddPlaylist": MessageLookupByLibrary.simpleMessage("Çalma listesine eklendi"),
+    "toastBackupRestoreFailure": MessageLookupByLibrary.simpleMessage("Yedekleme geri yüklenemedi!"),
+    "toastBackupRestoreSuccess": MessageLookupByLibrary.simpleMessage("Yedekleme geri yüklendi!"),
+    "toastDiscovery": MessageLookupByLibrary.simpleMessage("Keşfet özelliği tekrar etkinleştirildi, lütfen uygulamayı kapatıp açın"),
+    "toastFileError": MessageLookupByLibrary.simpleMessage("Dosya hatası, abonelik başarısız"),
     "toastFileNotValid": MessageLookupByLibrary.simpleMessage("Dosya geçersiz"),
-    "toastHomeGroupNotSupport": MessageLookupByLibrary.simpleMessage(
-      "\'Home\' grubu desteklenmiyor",
-    ),
-    "toastImportSettingsSuccess": MessageLookupByLibrary.simpleMessage(
-      "Ayarlar başarıyla aktarıldı",
-    ),
-    "toastOneGroup": MessageLookupByLibrary.simpleMessage(
-      "En az bir grup seçin",
-    ),
-    "toastPodcastRecovering": MessageLookupByLibrary.simpleMessage(
-      "Kurtarılıyor, lütfen bekleyin",
-    ),
-    "toastReadFile": MessageLookupByLibrary.simpleMessage(
-      "Dosya başarıyla okundu",
-    ),
-    "toastRecoverFailed": MessageLookupByLibrary.simpleMessage(
-      "Podcast kurtarma başarısız oldu",
-    ),
-    "toastRemovePlaylist": MessageLookupByLibrary.simpleMessage(
-      "Bölüm çalma listesinden kaldırıldı",
-    ),
-    "toastResetSuccessful": MessageLookupByLibrary.simpleMessage(
-      "Sıfırlama başarılı!",
-    ),
-    "toastRestart": MessageLookupByLibrary.simpleMessage(
-      "Lütfen uygulamayı hemen yeniden başlatın.",
-    ),
-    "toastSettingSaved": MessageLookupByLibrary.simpleMessage(
-      "Ayarlar kaydedildi",
-    ),
-    "toastTimeEqualEnd": MessageLookupByLibrary.simpleMessage(
-      "Zaman bitiş zamanına eşit",
-    ),
-    "toastTimeEqualStart": MessageLookupByLibrary.simpleMessage(
-      "Zaman başlangıç zamanına eşit",
-    ),
+    "toastHomeGroupNotSupport": MessageLookupByLibrary.simpleMessage("'Home' grubu desteklenmiyor"),
+    "toastImportSettingsSuccess": MessageLookupByLibrary.simpleMessage("Ayarlar başarıyla aktarıldı"),
+    "toastOneGroup": MessageLookupByLibrary.simpleMessage("En az bir grup seçin"),
+    "toastPodcastRecovering": MessageLookupByLibrary.simpleMessage("Kurtarılıyor, lütfen bekleyin"),
+    "toastReadFile": MessageLookupByLibrary.simpleMessage("Dosya başarıyla okundu"),
+    "toastRecoverFailed": MessageLookupByLibrary.simpleMessage("Podcast kurtarma başarısız oldu"),
+    "toastRemovePlaylist": MessageLookupByLibrary.simpleMessage("Bölüm çalma listesinden kaldırıldı"),
+    "toastResetSuccessful": MessageLookupByLibrary.simpleMessage("Sıfırlama başarılı!"),
+    "toastRestart": MessageLookupByLibrary.simpleMessage("Lütfen uygulamayı hemen yeniden başlatın."),
+    "toastSettingSaved": MessageLookupByLibrary.simpleMessage("Ayarlar kaydedildi"),
+    "toastTimeEqualEnd": MessageLookupByLibrary.simpleMessage("Zaman bitiş zamanına eşit"),
+    "toastTimeEqualStart": MessageLookupByLibrary.simpleMessage("Zaman başlangıç zamanına eşit"),
+    "total": MessageLookupByLibrary.simpleMessage("Toplam "),
     "translate": MessageLookupByLibrary.simpleMessage("Çeviri yap"),
     "translators": MessageLookupByLibrary.simpleMessage("Çevirmenler"),
     "understood": MessageLookupByLibrary.simpleMessage("Anlaşıldı"),
     "undo": MessageLookupByLibrary.simpleMessage("GERİ AL"),
     "unlike": MessageLookupByLibrary.simpleMessage("Beğenme"),
-    "unliked": MessageLookupByLibrary.simpleMessage(
-      "Bölüm favorilerden kaldırıldı",
-    ),
+    "unliked": MessageLookupByLibrary.simpleMessage("Bölüm favorilerden kaldırıldı"),
     "unsupported": MessageLookupByLibrary.simpleMessage("Desteklenmiyor"),
     "updateDate": MessageLookupByLibrary.simpleMessage("Güncellenme tarihi"),
-    "updateEpisodesCount": m35,
-    "updateFailed": MessageLookupByLibrary.simpleMessage(
-      "Güncelleme başarısız, bağlantı hatası",
-    ),
+    "updateEpisodesCount": m37,
+    "updateFailed": MessageLookupByLibrary.simpleMessage("Güncelleme başarısız, bağlantı hatası"),
     "username": MessageLookupByLibrary.simpleMessage("Kullanıcı adı"),
-    "usernameRequired": MessageLookupByLibrary.simpleMessage(
-      "Kullanıcı adı gerekli",
-    ),
-    "version": m36,
+    "usernameRequired": MessageLookupByLibrary.simpleMessage("Kullanıcı adı gerekli"),
+    "version": m38,
+    "visit": MessageLookupByLibrary.simpleMessage("Ziyaret Et"),
+    "visitGpodder": MessageLookupByLibrary.simpleMessage("gpodder.net'i ziyaret et"),
     "vpn": MessageLookupByLibrary.simpleMessage("VPN"),
-    "weeksCount": m37,
-    "welcome": MessageLookupByLibrary.simpleMessage("Tsacdop\'a hoş geldiniz!"),
+    "weeksCount": m39,
+    "welcome": MessageLookupByLibrary.simpleMessage("Tsacdop'a hoş geldiniz!"),
     "wifi": MessageLookupByLibrary.simpleMessage("Wi-Fi"),
-    "yearsCount": m38,
+    "yearsCount": m40,
   };
 }

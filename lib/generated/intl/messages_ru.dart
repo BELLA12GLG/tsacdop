@@ -22,878 +22,601 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(groupName, count) =>
       "${Intl.plural(count, zero: '', one: '${count} выпуск в ${groupName} добавлен в плейлист', few: '${count} выпуска в ${groupName} добавлены в плейлист', many: '${count} выпусков в ${groupName} добавлены в плейлист', other: '${count} выпусков в ${groupName} добавлены в плейлист')}";
-
   static String m1(count) =>
       "${Intl.plural(count, zero: '', one: '${count} выпуск добавлен в плейлист', few: '${count} выпуска добавлены в плейлист', many: '${count} выпусков добавлены в плейлист', other: '${count} выпусков добавлены в плейлист')}";
-
   static String m2(count) =>
       "${Intl.plural(count, zero: 'Сегодня', one: 'День назад', few: '${count} дня назад', many: '${count} дней назад', other: '${count} дней назад')}";
-
   static String m3(count) =>
       "${Intl.plural(count, zero: 'Никогда', one: 'День', few: '${count} дня', many: '${count} дней', other: '${count} дней')}";
-
   static String m4(count) =>
+      "${count} вып.";
+  static String m5(count) =>
       "${Intl.plural(count, zero: '', one: 'выпуск', few: 'выпуска', many: 'выпусков', other: 'выпусков')}";
-
-  static String m5(type) => "";
-
-  static String m6(time) => "С ${time}";
-
-  static String m7(icon) => "";
-
-  static String m8(count) =>
+  static String m6(type) =>
+      "Фильтр: ${type}";
+  static String m7(time) =>
+      "С ${time}";
+  static String m8(icon) =>
+      "Нажмите ${icon} для поиска подкастов";
+  static String m9(count) =>
       "${Intl.plural(count, zero: 'Группа', one: 'Группа', few: 'Группы', many: 'Групп', other: 'Групп')}";
-
-  static String m9(host) => "Размещено на ${host}";
-
-  static String m10(count) =>
-      "${Intl.plural(count, zero: 'В течение часа', one: 'Час назад', few: '${count} часа назад', many: '${count} часов назад', other: '${count} часов назад')}";
-
+  static String m10(host) =>
+      "Размещено на ${host}";
   static String m11(count) =>
+      "${Intl.plural(count, zero: 'В течение часа', one: 'Час назад', few: '${count} часа назад', many: '${count} часов назад', other: '${count} часов назад')}";
+  static String m12(count) =>
       "${Intl.plural(count, zero: '0 час.', one: '${count} час.', few: '${count} час.', many: '${count} час.', other: '${count} час.')}";
-
-  static String m12(service) => "Интегрировать с  ${service}";
-
-  static String m13(filePath) => "";
-
-  static String m14(userName) => "Авторизован как ${userName}";
-
-  static String m15(count) =>
-      "${Intl.plural(count, zero: 'Только что', one: 'Минуту назад', few: '${count} минуты назад', many: '${count} минут назад', other: '${count} минут назад')}";
-
+  static String m13(service) =>
+      "Интегрировать с  ${service}";
+  static String m14(filePath) =>
+      "Локальный выпуск: ${filePath}";
+  static String m15(userName) =>
+      "Авторизован как ${userName}";
   static String m16(count) =>
+      "${Intl.plural(count, zero: 'Только что', one: 'Минуту назад', few: '${count} минуты назад', many: '${count} минут назад', other: '${count} минут назад')}";
+  static String m17(count) =>
       "${Intl.plural(count, zero: '0 мин.', one: '${count} мин.', few: '${count} мин.', many: '${count} мин.', other: '${count} мин.')}";
-
-  static String m17(count) => "";
-
-  static String m18(title) => "Получить данные ${title}";
-
-  static String m19(title) => "Подписка не удалась, ошибка сети ${title}";
-
-  static String m20(title) => "Подписаться на ${title}";
-
+  static String m18(count) =>
+      "${Intl.plural(count, zero: '${count} месяцев', one: '${count} месяц', few: '${count} месяца', many: '${count} месяцев', other: '${count} месяцев')}";
+  static String m19(title) =>
+      "Получить данные ${title}";
+  static String m20(title) =>
+      "Подписка не удалась, ошибка сети ${title}";
   static String m21(title) =>
+      "Подписаться на ${title}";
+  static String m22(title) =>
       "Подписка не удалась, подкаст уже существует ${title}";
-
-  static String m22(title) => "Успешная подписка на ${title}";
-
-  static String m23(title) => "Обновить ${title}";
-
-  static String m24(title) => "Ошибка обновления ${title}";
-
-  static String m25(count) =>
+  static String m23(title) =>
+      "Успешная подписка на ${title}";
+  static String m24(title) =>
+      "Обновить ${title}";
+  static String m25(title) =>
+      "Ошибка обновления ${title}";
+  static String m26(index) =>
+      "Выбрать кнопку ${index}";
+  static String m27(count) =>
       "${Intl.plural(count, zero: '', one: 'Подкаст', few: 'Подкаста', many: 'Подкастов', other: 'Подкастов')}";
-
-  static String m26(date) => "Опубликовано ${date}";
-
-  static String m27(date) => "Удалено ${date}";
-
-  static String m28(start, end) => "";
-
-  static String m29(count) =>
+  static String m28(date) =>
+      "Опубликовано ${date}";
+  static String m29(date) =>
+      "Удалено ${date}";
+  static String m30(start, end) =>
+      "Расписание: ${start} - ${end}";
+  static String m31(count) =>
       "${Intl.plural(count, zero: '0 сек', one: '${count} сек', few: '${count} сек', many: '${count} сек', other: '${count} сек')}";
-
-  static String m30(count) =>
+  static String m32(count) =>
       "${Intl.plural(count, zero: 'Только что', one: 'Секунду назад', few: '${count} секунды назад', many: '${count} секунд назад', other: '${count} секунд назад')}";
-
-  static String m31(count) => "выбрано ${count}";
-
-  static String m32(time) => "Время остановки ${time}";
-
-  static String m33(time) => "Осталось ${time}";
-
-  static String m34(time) => "До ${time}";
-
-  static String m35(count) =>
+  static String m33(count) =>
+      "выбрано ${count}";
+  static String m34(time) =>
+      "Время остановки ${time}";
+  static String m35(time) =>
+      "Осталось ${time}";
+  static String m36(time) =>
+      "До ${time}";
+  static String m37(count) =>
       "${Intl.plural(count, zero: 'Нет обновлений', one: 'Обновлен ${count} выпуск', few: 'Обновлено ${count} выпуска', many: 'Обновлены ${count} выпусков', other: 'Обновлены ${count} выпусков')}";
-
-  static String m36(version) => "Версия: ${version}";
-
-  static String m37(count) => "";
-
-  static String m38(count) => "";
+  static String m38(version) =>
+      "Версия: ${version}";
+  static String m39(count) =>
+      "${Intl.plural(count, zero: '${count} недель', one: '${count} неделя', few: '${count} недели', many: '${count} недель', other: '${count} недель')}";
+  static String m40(count) =>
+      "${Intl.plural(count, zero: '${count} лет', one: '${count} год', few: '${count} года', many: '${count} лет', other: '${count} лет')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "aboutDes": MessageLookupByLibrary.simpleMessage(""),
+    "aboutDes": MessageLookupByLibrary.simpleMessage("Tsacdop-Fork — элегантный и настраиваемый подкаст-плеер на Flutter."),
     "add": MessageLookupByLibrary.simpleMessage("Добавить"),
     "addEpisodeGroup": m0,
     "addNewEpisodeAll": m1,
-    "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage(
-      "Добавить новые выпуски в плейлист",
-    ),
-    "addSomeGroups": MessageLookupByLibrary.simpleMessage(
-      "Добавить несколько групп",
-    ),
-    "after": MessageLookupByLibrary.simpleMessage(""),
+    "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage("Добавить новые выпуски в плейлист"),
+    "addSomeGroups": MessageLookupByLibrary.simpleMessage("Добавить несколько групп"),
+    "after": MessageLookupByLibrary.simpleMessage("После"),
     "all": MessageLookupByLibrary.simpleMessage("Все"),
-    "apiSearch": MessageLookupByLibrary.simpleMessage(""),
+    "apiSearch": MessageLookupByLibrary.simpleMessage("Поиск по API"),
     "autoDownload": MessageLookupByLibrary.simpleMessage("Автозагрузка"),
     "back": MessageLookupByLibrary.simpleMessage("Назад"),
-    "before": MessageLookupByLibrary.simpleMessage(""),
-    "between": MessageLookupByLibrary.simpleMessage(""),
+    "batchDelete": MessageLookupByLibrary.simpleMessage("Удалить"),
+    "batchDownload": MessageLookupByLibrary.simpleMessage("Скачать"),
+    "batchPause": MessageLookupByLibrary.simpleMessage("Пауза"),
+    "batchResume": MessageLookupByLibrary.simpleMessage("Продолжить"),
+    "before": MessageLookupByLibrary.simpleMessage("До"),
+    "between": MessageLookupByLibrary.simpleMessage("Между"),
     "boostVolume": MessageLookupByLibrary.simpleMessage("Усиление громкости"),
     "buffering": MessageLookupByLibrary.simpleMessage("Буферизация"),
     "cancel": MessageLookupByLibrary.simpleMessage("ОТМЕНА"),
-    "capitalDefault": MessageLookupByLibrary.simpleMessage(""),
-    "cellularConfirm": MessageLookupByLibrary.simpleMessage(
-      "Предупреждение о мобильной сети",
-    ),
-    "cellularConfirmDes": MessageLookupByLibrary.simpleMessage(
-      "Вы уверены, что хотите использовать мобильную сеть для загрузки?",
-    ),
+    "capitalDefault": MessageLookupByLibrary.simpleMessage("По умолчанию"),
+    "cellularConfirm": MessageLookupByLibrary.simpleMessage("Предупреждение о мобильной сети"),
+    "cellularConfirmDes": MessageLookupByLibrary.simpleMessage("Вы уверены, что хотите использовать мобильную сеть для загрузки?"),
     "changeLayout": MessageLookupByLibrary.simpleMessage("Изменить интерфейс"),
     "changelog": MessageLookupByLibrary.simpleMessage("История изменений"),
     "chooseA": MessageLookupByLibrary.simpleMessage("Выберите"),
     "clear": MessageLookupByLibrary.simpleMessage("Очистить"),
     "clearAll": MessageLookupByLibrary.simpleMessage("Очистить все"),
-    "close": MessageLookupByLibrary.simpleMessage(""),
+    "close": MessageLookupByLibrary.simpleMessage("Закрыть"),
     "color": MessageLookupByLibrary.simpleMessage("цвет"),
     "confirm": MessageLookupByLibrary.simpleMessage("ПОДТВЕРДИТЬ"),
-    "confirmation": MessageLookupByLibrary.simpleMessage(""),
-    "contribute": MessageLookupByLibrary.simpleMessage(""),
+    "confirmation": MessageLookupByLibrary.simpleMessage("Подтверждение"),
+    "contribute": MessageLookupByLibrary.simpleMessage("Внести вклад"),
     "createNewPlaylist": MessageLookupByLibrary.simpleMessage("Новый плейлист"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Темная"),
     "daysAgo": m2,
     "daysCount": m3,
-    "defaultQueueReminder": MessageLookupByLibrary.simpleMessage(
-      "Это очередь по умолчанию. Ее удалить нельзя.",
-    ),
-    "defaultSearchEngine": MessageLookupByLibrary.simpleMessage(
-      "Поисковая система подкастов по умолчанию",
-    ),
-    "defaultSearchEngineDes": MessageLookupByLibrary.simpleMessage(
-      "Выберите поисковую систему подкастов по умолчанию",
-    ),
+    "defaultQueueReminder": MessageLookupByLibrary.simpleMessage("Это очередь по умолчанию. Ее удалить нельзя."),
+    "defaultSearchEngine": MessageLookupByLibrary.simpleMessage("Поисковая система подкастов по умолчанию"),
+    "defaultSearchEngineDes": MessageLookupByLibrary.simpleMessage("Выберите поисковую систему подкастов по умолчанию"),
     "delete": MessageLookupByLibrary.simpleMessage("Удалить"),
-    "deleted": MessageLookupByLibrary.simpleMessage(""),
-    "deletedEpisodeDesc": MessageLookupByLibrary.simpleMessage(""),
-    "deletedPodcastDesc": MessageLookupByLibrary.simpleMessage(""),
-    "deselectAll": MessageLookupByLibrary.simpleMessage(""),
-    "details": MessageLookupByLibrary.simpleMessage(""),
+    "deleteLogs": MessageLookupByLibrary.simpleMessage("Удалить журналы"),
+    "deleted": MessageLookupByLibrary.simpleMessage("Удалено"),
+    "deletedEpisodeDesc": MessageLookupByLibrary.simpleMessage("Этот выпуск удалён из базы данных"),
+    "deletedPodcastDesc": MessageLookupByLibrary.simpleMessage("Этот подкаст удалён из базы данных"),
+    "deselectAll": MessageLookupByLibrary.simpleMessage("Снять выделение"),
+    "details": MessageLookupByLibrary.simpleMessage("Подробнее"),
     "developer": MessageLookupByLibrary.simpleMessage("Разработчик"),
-    "developerOriginal": MessageLookupByLibrary.simpleMessage(""),
-    "deviceStorage": MessageLookupByLibrary.simpleMessage(""),
-    "disabled": MessageLookupByLibrary.simpleMessage(""),
+    "developerOriginal": MessageLookupByLibrary.simpleMessage("Первоначальный разработчик"),
+    "deviceId": MessageLookupByLibrary.simpleMessage("ID устройства"),
+    "deviceName": MessageLookupByLibrary.simpleMessage("Имя устройства"),
+    "deviceStorage": MessageLookupByLibrary.simpleMessage("Память устройства"),
+    "disabled": MessageLookupByLibrary.simpleMessage("Отключено"),
     "dismiss": MessageLookupByLibrary.simpleMessage("Отклонить"),
-    "displayVersion": MessageLookupByLibrary.simpleMessage(""),
+    "displayVersion": MessageLookupByLibrary.simpleMessage("Версия"),
+    "donate": MessageLookupByLibrary.simpleMessage("Поддержать"),
     "done": MessageLookupByLibrary.simpleMessage("Готово"),
     "download": MessageLookupByLibrary.simpleMessage("Загружено"),
-    "downloadDate": MessageLookupByLibrary.simpleMessage(""),
-    "downloadRemovedToast": MessageLookupByLibrary.simpleMessage(
-      "Загрузка удалена",
-    ),
+    "downloadDate": MessageLookupByLibrary.simpleMessage("Дата загрузки"),
+    "downloadDirectoryEpisodes": m4,
+    "downloadRemovedToast": MessageLookupByLibrary.simpleMessage("Загрузка удалена"),
     "downloadStart": MessageLookupByLibrary.simpleMessage("Загрузка"),
+    "downloadTabAvailable": MessageLookupByLibrary.simpleMessage("Доступные"),
+    "downloadTabDownloaded": MessageLookupByLibrary.simpleMessage("Загруженные и задачи"),
     "downloaded": MessageLookupByLibrary.simpleMessage("Загружено"),
-    "downloading": MessageLookupByLibrary.simpleMessage(""),
-    "duration": MessageLookupByLibrary.simpleMessage(""),
-    "editGroupName": MessageLookupByLibrary.simpleMessage(
-      "Изменить название группы",
-    ),
+    "downloading": MessageLookupByLibrary.simpleMessage("Загрузка"),
+    "duration": MessageLookupByLibrary.simpleMessage("Длительность"),
+    "editGroupName": MessageLookupByLibrary.simpleMessage("Изменить название группы"),
     "endOfEpisode": MessageLookupByLibrary.simpleMessage("Конец выпуска"),
-    "episode": m4,
+    "episode": m5,
+    "exportSyncLogs": MessageLookupByLibrary.simpleMessage("Экспорт журналов синхронизации"),
     "fastForward": MessageLookupByLibrary.simpleMessage("Перемотка вперед"),
     "fastRewind": MessageLookupByLibrary.simpleMessage("Быстрая перемотка"),
-    "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage(
-      "Нажмите, чтобы изменить группу",
-    ),
-    "featureDiscoveryEditGroupDes": MessageLookupByLibrary.simpleMessage(
-      "Здесь можно изменить название группы или удалить ее. Домашнюю группу нельзя удалить или отредактировать.",
-    ),
-    "featureDiscoveryEpisode": MessageLookupByLibrary.simpleMessage(
-      "Просмотр выпуска",
-    ),
-    "featureDiscoveryEpisodeDes": MessageLookupByLibrary.simpleMessage(
-      "Удерживайте для воспроизведения выпуска или добавления его в плейлист",
-    ),
-    "featureDiscoveryEpisodeTitle": MessageLookupByLibrary.simpleMessage(
-      "Удерживайте для немедленного воспроизведения выпуска",
-    ),
-    "featureDiscoveryGroup": MessageLookupByLibrary.simpleMessage(
-      "Нажмите для добавления группы",
-    ),
-    "featureDiscoveryGroupDes": MessageLookupByLibrary.simpleMessage(
-      "Домашняя группа - это группа по умолчанию для новых подкастов. Вы можете создавать новые группы и перемещать в них подкасты, а также добавлять подкасты в несколько групп.",
-    ),
-    "featureDiscoveryGroupPodcast": MessageLookupByLibrary.simpleMessage(
-      "Нажмите и удерживайте, чтобы изменить порядок подкастов",
-    ),
-    "featureDiscoveryGroupPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Нажмите, чтобы получить доступ к дополнительным параметрам, длительное нажатие позволит изменить порядок подкастов в группе.",
-    ),
-    "featureDiscoveryOMPL": MessageLookupByLibrary.simpleMessage(
-      "Нажмите для импорта OPML",
-    ),
-    "featureDiscoveryOMPLDes": MessageLookupByLibrary.simpleMessage(
-      "Вы можете импортировать файл OPML, перейти в настройки или обновить все подкасты.",
-    ),
-    "featureDiscoveryPlaylist": MessageLookupByLibrary.simpleMessage(
-      "Нажмите для открытия плейлиста.",
-    ),
-    "featureDiscoveryPlaylistDes": MessageLookupByLibrary.simpleMessage(
-      "Добавьте выпуски в плейлист. Они будут автоматически удалены после прослушивания.",
-    ),
-    "featureDiscoveryPodcast": MessageLookupByLibrary.simpleMessage(
-      "Просмотр подкаста",
-    ),
-    "featureDiscoveryPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Чтобы добавить группы или управлять подкастами, можно нажать \'Посмотреть все\'.",
-    ),
-    "featureDiscoveryPodcastTitle": MessageLookupByLibrary.simpleMessage(
-      "Прокрутите по вертикали, чтобы переключить группы",
-    ),
-    "featureDiscoverySearch": MessageLookupByLibrary.simpleMessage(
-      "Нажмите для поиска подкастов",
-    ),
-    "featureDiscoverySearchDes": MessageLookupByLibrary.simpleMessage(
-      "Вы можете искать по названию подкаста, ключевому слову или RSS-ссылке, чтобы подписаться на новые подкасты.",
-    ),
+    "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage("Нажмите, чтобы изменить группу"),
+    "featureDiscoveryEditGroupDes": MessageLookupByLibrary.simpleMessage("Здесь можно изменить название группы или удалить ее. Домашнюю группу нельзя удалить или отредактировать."),
+    "featureDiscoveryEpisode": MessageLookupByLibrary.simpleMessage("Просмотр выпуска"),
+    "featureDiscoveryEpisodeDes": MessageLookupByLibrary.simpleMessage("Удерживайте для воспроизведения выпуска или добавления его в плейлист"),
+    "featureDiscoveryEpisodeTitle": MessageLookupByLibrary.simpleMessage("Удерживайте для немедленного воспроизведения выпуска"),
+    "featureDiscoveryGroup": MessageLookupByLibrary.simpleMessage("Нажмите для добавления группы"),
+    "featureDiscoveryGroupDes": MessageLookupByLibrary.simpleMessage("Домашняя группа - это группа по умолчанию для новых подкастов. Вы можете создавать новые группы и перемещать в них подкасты, а также добавлять подкасты в несколько групп."),
+    "featureDiscoveryGroupPodcast": MessageLookupByLibrary.simpleMessage("Нажмите и удерживайте, чтобы изменить порядок подкастов"),
+    "featureDiscoveryGroupPodcastDes": MessageLookupByLibrary.simpleMessage("Нажмите, чтобы получить доступ к дополнительным параметрам, длительное нажатие позволит изменить порядок подкастов в группе."),
+    "featureDiscoveryOMPL": MessageLookupByLibrary.simpleMessage("Нажмите для импорта OPML"),
+    "featureDiscoveryOMPLDes": MessageLookupByLibrary.simpleMessage("Вы можете импортировать файл OPML, перейти в настройки или обновить все подкасты."),
+    "featureDiscoveryPlaylist": MessageLookupByLibrary.simpleMessage("Нажмите для открытия плейлиста."),
+    "featureDiscoveryPlaylistDes": MessageLookupByLibrary.simpleMessage("Добавьте выпуски в плейлист. Они будут автоматически удалены после прослушивания."),
+    "featureDiscoveryPodcast": MessageLookupByLibrary.simpleMessage("Просмотр подкаста"),
+    "featureDiscoveryPodcastDes": MessageLookupByLibrary.simpleMessage("Чтобы добавить группы или управлять подкастами, можно нажать 'Посмотреть все'."),
+    "featureDiscoveryPodcastTitle": MessageLookupByLibrary.simpleMessage("Прокрутите по вертикали, чтобы переключить группы"),
+    "featureDiscoverySearch": MessageLookupByLibrary.simpleMessage("Нажмите для поиска подкастов"),
+    "featureDiscoverySearchDes": MessageLookupByLibrary.simpleMessage("Вы можете искать по названию подкаста, ключевому слову или RSS-ссылке, чтобы подписаться на новые подкасты."),
     "feedbackEmail": MessageLookupByLibrary.simpleMessage("Написать мне"),
     "feedbackGithub": MessageLookupByLibrary.simpleMessage("GitHub"),
-    "feedbackPlay": MessageLookupByLibrary.simpleMessage(
-      "Оценить в Play Store",
-    ),
+    "feedbackPlay": MessageLookupByLibrary.simpleMessage("Оценить в Play Store"),
     "feedbackTelegram": MessageLookupByLibrary.simpleMessage("Telegram"),
     "filter": MessageLookupByLibrary.simpleMessage("Фильтр"),
-    "filterType": m5,
+    "filterType": m6,
     "fontStyle": MessageLookupByLibrary.simpleMessage("Стиль шрифта"),
     "fonts": MessageLookupByLibrary.simpleMessage("Шрифты"),
-    "forward": MessageLookupByLibrary.simpleMessage(""),
-    "from": m6,
-    "getStarted": MessageLookupByLibrary.simpleMessage(""),
-    "getStartedDes": m7,
-    "globallyDisabled": MessageLookupByLibrary.simpleMessage(""),
+    "forward": MessageLookupByLibrary.simpleMessage("Вперёд"),
+    "from": m7,
+    "fullSync": MessageLookupByLibrary.simpleMessage("Полная синхронизация"),
+    "fullSyncDes": MessageLookupByLibrary.simpleMessage("Если при синхронизации произошла ошибка"),
+    "getStarted": MessageLookupByLibrary.simpleMessage("Начать"),
+    "getStartedDes": m8,
+    "globallyDisabled": MessageLookupByLibrary.simpleMessage("Отключено глобально"),
     "goodNight": MessageLookupByLibrary.simpleMessage("Спокойной ночи"),
-    "gpodderLoginDes": MessageLookupByLibrary.simpleMessage(
-      "Поздравляем! Вы успешно связали учетную запись gpodder.net. Tsacdop будет автоматически синхронизировать подписки на вашем устройстве с вашей учетной записью gpodder.net.",
-    ),
-    "groupExisted": MessageLookupByLibrary.simpleMessage(
-      "Нажмите, чтобы добавить группу",
-    ),
-    "groupRemoveConfirm": MessageLookupByLibrary.simpleMessage(
-      "Вы уверены, что хотите удалить эту группу? Подкасты будут перемещены в домашнюю группу.",
-    ),
-    "groups": m8,
-    "haptics": MessageLookupByLibrary.simpleMessage(""),
-    "hapticsDes": MessageLookupByLibrary.simpleMessage(""),
-    "hideListenedSetting": MessageLookupByLibrary.simpleMessage(
-      "Скрыть прослушанное",
-    ),
-    "hidePodcastDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Скрыть обнаружение подкастов",
-    ),
-    "hidePodcastDiscoveryDes": MessageLookupByLibrary.simpleMessage(
-      "Скрыть обнаружение подкастов на странице поиска",
-    ),
+    "gpodderLoginDes": MessageLookupByLibrary.simpleMessage("Поздравляем! Вы успешно связали учетную запись gpodder.net. Tsacdop будет автоматически синхронизировать подписки на вашем устройстве с вашей учетной записью gpodder.net."),
+    "gpodderStatusFailed": MessageLookupByLibrary.simpleMessage("Ошибка"),
+    "gpodderStatusSucceeded": MessageLookupByLibrary.simpleMessage("Успешно"),
+    "gpodderStatusUnauthorized": MessageLookupByLibrary.simpleMessage("Нет доступа"),
+    "gpodderStatusUnknown": MessageLookupByLibrary.simpleMessage("Неизвестно"),
+    "groupExisted": MessageLookupByLibrary.simpleMessage("Нажмите, чтобы добавить группу"),
+    "groupRemoveConfirm": MessageLookupByLibrary.simpleMessage("Вы уверены, что хотите удалить эту группу? Подкасты будут перемещены в домашнюю группу."),
+    "groups": m9,
+    "haptics": MessageLookupByLibrary.simpleMessage("Тактильный отклик"),
+    "hapticsDes": MessageLookupByLibrary.simpleMessage("Включить вибрацию и настроить её интенсивность. (Требуется поддержка устройства)"),
+    "hideListenedSetting": MessageLookupByLibrary.simpleMessage("Скрыть прослушанное"),
+    "hidePodcastDiscovery": MessageLookupByLibrary.simpleMessage("Скрыть обнаружение подкастов"),
+    "hidePodcastDiscoveryDes": MessageLookupByLibrary.simpleMessage("Скрыть обнаружение подкастов на странице поиска"),
     "homeGroupsSeeAll": MessageLookupByLibrary.simpleMessage("Посмотреть все"),
     "homeMenuPlaylist": MessageLookupByLibrary.simpleMessage("Плейлист"),
     "homeSubMenuSortBy": MessageLookupByLibrary.simpleMessage("Сортировка"),
     "homeTabMenuFavotite": MessageLookupByLibrary.simpleMessage("Избранное"),
     "homeTabMenuRecent": MessageLookupByLibrary.simpleMessage("Недавние"),
-    "homeToprightMenuAbout": MessageLookupByLibrary.simpleMessage(
-      "О приложении",
-    ),
-    "homeToprightMenuImportOMPL": MessageLookupByLibrary.simpleMessage(
-      "Импорт OPML",
-    ),
-    "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage(
-      "Обновить все",
-    ),
-    "hostedOn": m9,
-    "hoursAgo": m10,
-    "hoursCount": m11,
+    "homeToprightMenuAbout": MessageLookupByLibrary.simpleMessage("О приложении"),
+    "homeToprightMenuImportOMPL": MessageLookupByLibrary.simpleMessage("Импорт OPML"),
+    "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage("Обновить все"),
+    "hostedOn": m10,
+    "hoursAgo": m11,
+    "hoursCount": m12,
     "import": MessageLookupByLibrary.simpleMessage("Импорт"),
-    "importingOpml": MessageLookupByLibrary.simpleMessage(""),
-    "interaction": MessageLookupByLibrary.simpleMessage(""),
-    "intergateWith": m12,
-    "introFourthPage": MessageLookupByLibrary.simpleMessage(
-      "Длительное нажатие на выпуск запускает быстрые действия.",
-    ),
-    "introSecondPage": MessageLookupByLibrary.simpleMessage(
-      "Подписка на подкаст через поиск или импорт файла OPML.",
-    ),
-    "introThirdPage": MessageLookupByLibrary.simpleMessage(
-      "Вы можете создать новую группу для подкастов.",
-    ),
-    "invalidName": MessageLookupByLibrary.simpleMessage(
-      "Неверное имя пользователя",
-    ),
-    "keepAndroidOpen": MessageLookupByLibrary.simpleMessage(""),
-    "keepAndroidOpenDes": MessageLookupByLibrary.simpleMessage(""),
+    "importingOpml": MessageLookupByLibrary.simpleMessage("Импорт OPML-файла."),
+    "interaction": MessageLookupByLibrary.simpleMessage("Взаимодействие"),
+    "intergateWith": m13,
+    "introFourthPage": MessageLookupByLibrary.simpleMessage("Длительное нажатие на выпуск запускает быстрые действия."),
+    "introSecondPage": MessageLookupByLibrary.simpleMessage("Подписка на подкаст через поиск или импорт файла OPML."),
+    "introThirdPage": MessageLookupByLibrary.simpleMessage("Вы можете создать новую группу для подкастов."),
+    "invalidName": MessageLookupByLibrary.simpleMessage("Неверное имя пользователя"),
+    "keepAndroidOpen": MessageLookupByLibrary.simpleMessage("Google хочет контролировать, какие приложения можно устанавливать на телефон."),
+    "keepAndroidOpenDes": MessageLookupByLibrary.simpleMessage("Узнайте больше на keepandroidopen.org."),
     "lastUpdate": MessageLookupByLibrary.simpleMessage("Последнее обновление"),
     "later": MessageLookupByLibrary.simpleMessage("Позже"),
     "lightMode": MessageLookupByLibrary.simpleMessage("Светлая"),
     "like": MessageLookupByLibrary.simpleMessage("Нравится"),
     "likeDate": MessageLookupByLibrary.simpleMessage("Дата добавления"),
     "liked": MessageLookupByLibrary.simpleMessage("Нравится"),
+    "link": MessageLookupByLibrary.simpleMessage("Ссылка"),
     "listen": MessageLookupByLibrary.simpleMessage("Слушать"),
     "listened": MessageLookupByLibrary.simpleMessage("Прослушано"),
-    "loadAllSelected": MessageLookupByLibrary.simpleMessage(""),
+    "loadAllSelected": MessageLookupByLibrary.simpleMessage("Загрузить все выбранные"),
     "loadMore": MessageLookupByLibrary.simpleMessage("Загрузить еще"),
-    "loading": MessageLookupByLibrary.simpleMessage(""),
-    "localEpisodeDescription": m13,
-    "localFolder": MessageLookupByLibrary.simpleMessage(""),
-    "localFolderDescription": MessageLookupByLibrary.simpleMessage(""),
-    "localizationWeblate": MessageLookupByLibrary.simpleMessage(""),
-    "loggedInAs": m14,
+    "loading": MessageLookupByLibrary.simpleMessage("Загрузка"),
+    "localEpisodeDescription": m14,
+    "localFolder": MessageLookupByLibrary.simpleMessage("Локальная папка"),
+    "localFolderDescription": MessageLookupByLibrary.simpleMessage("Виртуальный подкаст для импортированных аудиофайлов."),
+    "localizationWeblate": MessageLookupByLibrary.simpleMessage("Вы можете помочь с переводом приложения на платформе Weblate."),
+    "loggedInAs": m15,
     "login": MessageLookupByLibrary.simpleMessage("Войти"),
-    "loginFailed": MessageLookupByLibrary.simpleMessage(
-      "Не удалось авторизоваться",
-    ),
+    "loginFailed": MessageLookupByLibrary.simpleMessage("Не удалось авторизоваться"),
     "logout": MessageLookupByLibrary.simpleMessage("Выйти"),
+    "logoutSuccessfully": MessageLookupByLibrary.simpleMessage("Выход выполнен успешно"),
+    "manageSubscriptionsOnline": MessageLookupByLibrary.simpleMessage("Управление подписками онлайн"),
     "mark": MessageLookupByLibrary.simpleMessage("Пометить"),
     "markConfirm": MessageLookupByLibrary.simpleMessage("Подтвердить отметку"),
-    "markConfirmContent": MessageLookupByLibrary.simpleMessage(
-      "Подтвердить отметку всех выпусков как прослушанных?",
-    ),
-    "markListened": MessageLookupByLibrary.simpleMessage(
-      "Отметить как прослушанное",
-    ),
-    "markNotListened": MessageLookupByLibrary.simpleMessage(
-      "Отметить непрослушанным",
-    ),
+    "markConfirmContent": MessageLookupByLibrary.simpleMessage("Подтвердить отметку всех выпусков как прослушанных?"),
+    "markListened": MessageLookupByLibrary.simpleMessage("Отметить как прослушанное"),
+    "markNotListened": MessageLookupByLibrary.simpleMessage("Отметить непрослушанным"),
     "menu": MessageLookupByLibrary.simpleMessage("Меню"),
     "menuAllPodcasts": MessageLookupByLibrary.simpleMessage("Все подкасты"),
-    "menuMarkAllListened": MessageLookupByLibrary.simpleMessage(
-      "Отметить все как прослушанные",
-    ),
+    "menuMarkAllListened": MessageLookupByLibrary.simpleMessage("Отметить все как прослушанные"),
     "menuViewRSS": MessageLookupByLibrary.simpleMessage("Доступ к RSS-каналу"),
     "menuVisitSite": MessageLookupByLibrary.simpleMessage("Посетить сайт"),
-    "minsAgo": m15,
-    "minsCount": m16,
-    "mobileData": MessageLookupByLibrary.simpleMessage(""),
-    "monthsCount": m17,
-    "moreOptions": MessageLookupByLibrary.simpleMessage(""),
+    "minsAgo": m16,
+    "minsCount": m17,
+    "mobileData": MessageLookupByLibrary.simpleMessage("Мобильная сеть"),
+    "monthsCount": m18,
+    "moreOptions": MessageLookupByLibrary.simpleMessage("Ещё"),
     "network": MessageLookupByLibrary.simpleMessage("Сеть"),
-    "networkErrorDNS": MessageLookupByLibrary.simpleMessage(""),
-    "neverAutoUpdate": MessageLookupByLibrary.simpleMessage(
-      "Выключить автоматическое обновление",
-    ),
-    "neverAutoUpdateDes": MessageLookupByLibrary.simpleMessage(""),
+    "networkErrorDNS": MessageLookupByLibrary.simpleMessage("Ошибка сети (проблема DNS)"),
+    "neverAutoUpdate": MessageLookupByLibrary.simpleMessage("Выключить автоматическое обновление"),
+    "neverAutoUpdateDes": MessageLookupByLibrary.simpleMessage("Подкаст всё ещё можно обновлять вручную."),
     "newGroup": MessageLookupByLibrary.simpleMessage("Создать новую группу"),
-    "newPlain": MessageLookupByLibrary.simpleMessage(""),
-    "newPlaylist": MessageLookupByLibrary.simpleMessage(""),
+    "newPlain": MessageLookupByLibrary.simpleMessage("Новое"),
+    "newPlaylist": MessageLookupByLibrary.simpleMessage("Новый плейлист"),
     "newestFirst": MessageLookupByLibrary.simpleMessage("Начиная с новых"),
     "next": MessageLookupByLibrary.simpleMessage("Следующий"),
-    "noEpisodesFound": MessageLookupByLibrary.simpleMessage(""),
-    "noPodcastGroup": MessageLookupByLibrary.simpleMessage(
-      "В этой группе нет подкастов",
-    ),
-    "noShownote": MessageLookupByLibrary.simpleMessage(
-      "Для этого выпуска нет примечаний.",
-    ),
-    "none": MessageLookupByLibrary.simpleMessage(""),
-    "notificaitonFatch": m18,
-    "notificationAddingGroups": MessageLookupByLibrary.simpleMessage(""),
-    "notificationNetworkError": m19,
-    "notificationSubscribe": m20,
-    "notificationSubscribeExisted": m21,
-    "notificationSubscribing": MessageLookupByLibrary.simpleMessage(""),
-    "notificationSuccess": m22,
-    "notificationUpdate": m23,
-    "notificationUpdateError": m24,
+    "noEpisodesFound": MessageLookupByLibrary.simpleMessage("Выпуски по заданным фильтрам не найдены"),
+    "noPodcastGroup": MessageLookupByLibrary.simpleMessage("В этой группе нет подкастов"),
+    "noShownote": MessageLookupByLibrary.simpleMessage("Для этого выпуска нет примечаний."),
+    "none": MessageLookupByLibrary.simpleMessage("Нет"),
+    "notificaitonFatch": m19,
+    "notificationAddingGroups": MessageLookupByLibrary.simpleMessage("Добавление и сортировка групп."),
+    "notificationNetworkError": m20,
+    "notificationSubscribe": m21,
+    "notificationSubscribeExisted": m22,
+    "notificationSubscribing": MessageLookupByLibrary.simpleMessage("Подписка на подкасты."),
+    "notificationSuccess": m23,
+    "notificationUpdate": m24,
+    "notificationUpdateError": m25,
     "oldestFirst": MessageLookupByLibrary.simpleMessage("Начиная со старых"),
-    "opmlFile": MessageLookupByLibrary.simpleMessage(""),
+    "opmlFile": MessageLookupByLibrary.simpleMessage("OPML-файл"),
     "passwdRequired": MessageLookupByLibrary.simpleMessage("Требуется пароль"),
     "password": MessageLookupByLibrary.simpleMessage("Пароль"),
     "pause": MessageLookupByLibrary.simpleMessage("Пауза"),
+    "pauseAll": MessageLookupByLibrary.simpleMessage("Пауза для всех"),
+    "pickButton": m26,
     "play": MessageLookupByLibrary.simpleMessage("Воспроизвести"),
     "playNext": MessageLookupByLibrary.simpleMessage("Воспроизвести следующий"),
-    "playNextDes": MessageLookupByLibrary.simpleMessage(
-      "Добавить выпуск в начало плейлиста",
-    ),
-    "playback": MessageLookupByLibrary.simpleMessage(
-      "Управление воспроизведением",
-    ),
+    "playNextDes": MessageLookupByLibrary.simpleMessage("Добавить выпуск в начало плейлиста"),
+    "playback": MessageLookupByLibrary.simpleMessage("Управление воспроизведением"),
     "player": MessageLookupByLibrary.simpleMessage("Плейер"),
     "playerHeightMed": MessageLookupByLibrary.simpleMessage("Средний"),
     "playerHeightShort": MessageLookupByLibrary.simpleMessage("Низкий"),
     "playerHeightTall": MessageLookupByLibrary.simpleMessage("Высокий"),
     "playing": MessageLookupByLibrary.simpleMessage("Проигрывается"),
-    "playlistExists": MessageLookupByLibrary.simpleMessage(""),
-    "playlistNameEmpty": MessageLookupByLibrary.simpleMessage(
-      "Название плейлиста пустое",
-    ),
+    "playlistEmpty": MessageLookupByLibrary.simpleMessage("Плейлист пуст"),
+    "playlistExists": MessageLookupByLibrary.simpleMessage("Плейлист уже существует"),
+    "playlistNameEmpty": MessageLookupByLibrary.simpleMessage("Название плейлиста пустое"),
+    "playlistOptionEmpty": MessageLookupByLibrary.simpleMessage("Пустой"),
+    "playlistOptionEmptyDes": MessageLookupByLibrary.simpleMessage("Добавить выпуски позже"),
+    "playlistOptionLatest10": MessageLookupByLibrary.simpleMessage("10 последних"),
+    "playlistOptionLatest10Des": MessageLookupByLibrary.simpleMessage("Добавить 10 последних выпусков"),
+    "playlistOptionLocalFolderDes": MessageLookupByLibrary.simpleMessage("Выбрать локальную папку"),
+    "playlistOptionRandom10": MessageLookupByLibrary.simpleMessage("10 случайных"),
+    "playlistOptionRandom10Des": MessageLookupByLibrary.simpleMessage("Добавить 10 случайных выпусков"),
     "playlists": MessageLookupByLibrary.simpleMessage("Плейлисты"),
     "plugins": MessageLookupByLibrary.simpleMessage("Плагины"),
-    "podcast": m25,
-    "podcastList": MessageLookupByLibrary.simpleMessage(""),
-    "podcastSubscribed": MessageLookupByLibrary.simpleMessage(
-      "Подписка оформлена",
-    ),
-    "popupMenuDownloadDes": MessageLookupByLibrary.simpleMessage(
-      "Скачать выпуск",
-    ),
-    "popupMenuLaterDes": MessageLookupByLibrary.simpleMessage(
-      "Добавить выпуск в плейлист",
-    ),
-    "popupMenuLikeDes": MessageLookupByLibrary.simpleMessage(
-      "Добавить выпуск в избранное",
-    ),
-    "popupMenuMarkDes": MessageLookupByLibrary.simpleMessage(
-      "Отметить выпуск как прослушанный",
-    ),
-    "popupMenuPlayDes": MessageLookupByLibrary.simpleMessage(
-      "Воспроизвести выпуск",
-    ),
-    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
-      "Политика конфиденциальности",
-    ),
-    "publishDate": MessageLookupByLibrary.simpleMessage(""),
-    "published": m26,
-    "publishedDaily": MessageLookupByLibrary.simpleMessage(
-      "Публикуется ежедневно",
-    ),
-    "publishedMonthly": MessageLookupByLibrary.simpleMessage(
-      "Публикуется ежемесячно",
-    ),
-    "publishedWeekly": MessageLookupByLibrary.simpleMessage(
-      "Публикуется еженедельно",
-    ),
-    "publishedYearly": MessageLookupByLibrary.simpleMessage(
-      "Публикуется ежегодно",
-    ),
+    "podcast": m27,
+    "podcastList": MessageLookupByLibrary.simpleMessage("Список подкастов"),
+    "podcastSubscribed": MessageLookupByLibrary.simpleMessage("Подписка оформлена"),
+    "popupMenuDownloadDes": MessageLookupByLibrary.simpleMessage("Скачать выпуск"),
+    "popupMenuLaterDes": MessageLookupByLibrary.simpleMessage("Добавить выпуск в плейлист"),
+    "popupMenuLikeDes": MessageLookupByLibrary.simpleMessage("Добавить выпуск в избранное"),
+    "popupMenuMarkDes": MessageLookupByLibrary.simpleMessage("Отметить выпуск как прослушанный"),
+    "popupMenuPlayDes": MessageLookupByLibrary.simpleMessage("Воспроизвести выпуск"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("Политика конфиденциальности"),
+    "publishDate": MessageLookupByLibrary.simpleMessage("Дата публикации"),
+    "published": m28,
+    "publishedDaily": MessageLookupByLibrary.simpleMessage("Публикуется ежедневно"),
+    "publishedMonthly": MessageLookupByLibrary.simpleMessage("Публикуется ежемесячно"),
+    "publishedWeekly": MessageLookupByLibrary.simpleMessage("Публикуется еженедельно"),
+    "publishedYearly": MessageLookupByLibrary.simpleMessage("Публикуется ежегодно"),
     "queue": MessageLookupByLibrary.simpleMessage("Очередь"),
-    "random": MessageLookupByLibrary.simpleMessage(""),
-    "recoverSubscribe": MessageLookupByLibrary.simpleMessage(
-      "Восстановить подписку",
-    ),
+    "random": MessageLookupByLibrary.simpleMessage("Случайно"),
+    "recoverSubscribe": MessageLookupByLibrary.simpleMessage("Восстановить подписку"),
     "refresh": MessageLookupByLibrary.simpleMessage("Обновить"),
     "refreshArtwork": MessageLookupByLibrary.simpleMessage("Обновить обложку"),
     "remove": MessageLookupByLibrary.simpleMessage("Удалить"),
-    "removeConfirm": MessageLookupByLibrary.simpleMessage(
-      "Подтверждение удаления",
-    ),
-    "removeDownload": MessageLookupByLibrary.simpleMessage(""),
-    "removeNewMark": MessageLookupByLibrary.simpleMessage(
-      "Удалить новую пометку",
-    ),
-    "removePodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Вы уверены, что хотите отказаться от подписки?",
-    ),
-    "removedAt": m27,
-    "restartAppForEffect": MessageLookupByLibrary.simpleMessage(""),
-    "satellite": MessageLookupByLibrary.simpleMessage(""),
+    "removeConfirm": MessageLookupByLibrary.simpleMessage("Подтверждение удаления"),
+    "removeDownload": MessageLookupByLibrary.simpleMessage("Удалить загрузку"),
+    "removeNewMark": MessageLookupByLibrary.simpleMessage("Удалить новую пометку"),
+    "removePodcastDes": MessageLookupByLibrary.simpleMessage("Вы уверены, что хотите отказаться от подписки?"),
+    "removedAt": m29,
+    "restartAppForEffect": MessageLookupByLibrary.simpleMessage("Перезапустите приложение, чтобы изменения вступили в силу."),
+    "resumeAll": MessageLookupByLibrary.simpleMessage("Возобновить все"),
+    "satellite": MessageLookupByLibrary.simpleMessage("Спутник"),
     "save": MessageLookupByLibrary.simpleMessage("Сохранить"),
+    "saveLoggerLog": MessageLookupByLibrary.simpleMessage("Сохранить журнал"),
     "schedule": MessageLookupByLibrary.simpleMessage("Расписание"),
-    "scheduleDisabled": MessageLookupByLibrary.simpleMessage(""),
-    "scheduleTime": m28,
+    "scheduleDisabled": MessageLookupByLibrary.simpleMessage("Расписание отключено."),
+    "scheduleTime": m30,
     "search": MessageLookupByLibrary.simpleMessage("Поиск"),
-    "searchApi": MessageLookupByLibrary.simpleMessage(""),
-    "searchEngine": MessageLookupByLibrary.simpleMessage(""),
+    "searchApi": MessageLookupByLibrary.simpleMessage("API поиска"),
+    "searchEngine": MessageLookupByLibrary.simpleMessage("Поисковая система"),
     "searchEpisode": MessageLookupByLibrary.simpleMessage("Поиск выпуска"),
-    "searchHelper": MessageLookupByLibrary.simpleMessage(
-      "Введите название подкаста, ключевые слова или введите URL канала.",
-    ),
-    "searchInstructions": MessageLookupByLibrary.simpleMessage(""),
-    "searchInvalidRss": MessageLookupByLibrary.simpleMessage(
-      "Неверная ссылка RSS",
-    ),
+    "searchHelper": MessageLookupByLibrary.simpleMessage("Введите название подкаста, ключевые слова или введите URL канала."),
+    "searchInstructions": MessageLookupByLibrary.simpleMessage("Введите RSS-ссылку или найдите подкаст для подписки."),
+    "searchInvalidRss": MessageLookupByLibrary.simpleMessage("Неверная ссылка RSS"),
     "searchPodcast": MessageLookupByLibrary.simpleMessage("Искать подкасты"),
-    "searchWeb": MessageLookupByLibrary.simpleMessage(""),
-    "secCount": m29,
-    "secondsAgo": m30,
-    "selectMode": MessageLookupByLibrary.simpleMessage(""),
-    "selected": m31,
+    "searchWeb": MessageLookupByLibrary.simpleMessage("Поиск в сети"),
+    "secCount": m31,
+    "secondsAgo": m32,
+    "selectAll": MessageLookupByLibrary.simpleMessage("Выбрать все"),
+    "selectMode": MessageLookupByLibrary.simpleMessage("Режим выбора"),
+    "selected": m33,
     "settingStorage": MessageLookupByLibrary.simpleMessage("Хранилище"),
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
     "settingsAccentColor": MessageLookupByLibrary.simpleMessage("Цвет акцента"),
-    "settingsAppIntro": MessageLookupByLibrary.simpleMessage(
-      "Тур по приложению",
-    ),
+    "settingsAppIntro": MessageLookupByLibrary.simpleMessage("Тур по приложению"),
     "settingsAppearance": MessageLookupByLibrary.simpleMessage("Внешний вид"),
-    "settingsAppearanceDes": MessageLookupByLibrary.simpleMessage(
-      "Цвета и темы",
-    ),
+    "settingsAppearanceDes": MessageLookupByLibrary.simpleMessage("Цвета и темы"),
     "settingsAudioCache": MessageLookupByLibrary.simpleMessage("Аудиокэш"),
-    "settingsAudioCacheDes": MessageLookupByLibrary.simpleMessage(
-      "Максимальный размер аудиокэша",
-    ),
-    "settingsAutoDelete": MessageLookupByLibrary.simpleMessage(
-      "Автоудаление загрузок через",
-    ),
-    "settingsAutoDeleteAfterPlayed": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteAfterTime": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteAfterTimeDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteDes": MessageLookupByLibrary.simpleMessage(
-      "По умолчанию 30 дней",
-    ),
-    "settingsAutoDeleteOldestIfTotalAbove":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteOldestIfTotalAboveDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownload": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadNewPodcast": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadNewPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsAutoDownloadOnForbidden": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadOnForbiddenDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsAutoPlayDes": MessageLookupByLibrary.simpleMessage(
-      "Автоматическое воспроизведение следующего выпуска в плейлисте",
-    ),
-    "settingsAutoSync": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoSyncDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackup": MessageLookupByLibrary.simpleMessage(
-      "Резервное копирование",
-    ),
-    "settingsBackupCategories": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupCategoriesDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupCategoriesImportDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupConfirmationDatabaseOverwrite":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupConfirmationDatabaseReset":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupConfirmationSettingsOverwrite":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupConfirmationSettingsReset":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabaseBackupFile": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupDatabaseBackupFileDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupDatabaseCategoriesDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupDatabaseHistory": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabasePlaylists": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabasePodcasts": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDes": MessageLookupByLibrary.simpleMessage(
-      "Резервное копирование данных приложения",
-    ),
-    "settingsBackupFile": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupLegacyFile": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupLegacyFileDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupPassword": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupPasswordDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBoostVolume": MessageLookupByLibrary.simpleMessage(
-      "Уровень усиления громкости",
-    ),
-    "settingsBoostVolumeDes": MessageLookupByLibrary.simpleMessage(
-      "Изменение уровня усиления громкости",
-    ),
-    "settingsColors": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDefaultFilterAndroidAuto": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsDefaultFilterAndroidAutoDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsDefaultFilters": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDefaultGrid": MessageLookupByLibrary.simpleMessage(
-      "Вид сетки по умолчанию",
-    ),
-    "settingsDefaultGridDownload": MessageLookupByLibrary.simpleMessage(
-      "Вкладка \'Загрузки\'",
-    ),
-    "settingsDefaultGridFavorite": MessageLookupByLibrary.simpleMessage(
-      "Вкладка \'Избранное\'",
-    ),
-    "settingsDefaultGridPodcast": MessageLookupByLibrary.simpleMessage(
-      "Страница подкаста",
-    ),
-    "settingsDefaultGridRecent": MessageLookupByLibrary.simpleMessage(
-      "Вкладка \'Недавние\'",
-    ),
-    "settingsDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Повторно активировать руководство",
-    ),
-    "settingsDiscoveryDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDownloadAskOnForbidden": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDownloadAskOnForbiddenDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsDownloadPosition": MessageLookupByLibrary.simpleMessage(
-      "Позиция для скачивания",
-    ),
-    "settingsDownloads": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDownloadsDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsEpisodeManagement": MessageLookupByLibrary.simpleMessage(""),
-    "settingsExportDes": MessageLookupByLibrary.simpleMessage(
-      "Экспорт и импорт настроек приложения",
-    ),
-    "settingsFastForwardSec": MessageLookupByLibrary.simpleMessage(
-      "Секунды перемотки вперед",
-    ),
-    "settingsFastForwardSecDes": MessageLookupByLibrary.simpleMessage(
-      "Изменение времени перемотки вперед в плеере",
-    ),
+    "settingsAudioCacheDes": MessageLookupByLibrary.simpleMessage("Максимальный размер аудиокэша"),
+    "settingsAutoDelete": MessageLookupByLibrary.simpleMessage("Автоудаление загрузок через"),
+    "settingsAutoDeleteAfterPlayed": MessageLookupByLibrary.simpleMessage("Удалять прослушанные загрузки"),
+    "settingsAutoDeleteAfterTime": MessageLookupByLibrary.simpleMessage("Удалять старые загрузки"),
+    "settingsAutoDeleteAfterTimeDes": MessageLookupByLibrary.simpleMessage("Удалять загрузки старше..."),
+    "settingsAutoDeleteDes": MessageLookupByLibrary.simpleMessage("По умолчанию 30 дней"),
+    "settingsAutoDeleteOldestIfTotalAbove": MessageLookupByLibrary.simpleMessage("Лимит места для загрузок"),
+    "settingsAutoDeleteOldestIfTotalAboveDes": MessageLookupByLibrary.simpleMessage("При превышении общего объёма старые загрузки будут удалены."),
+    "settingsAutoDownload": MessageLookupByLibrary.simpleMessage("Глобальная автозагрузка"),
+    "settingsAutoDownloadDes": MessageLookupByLibrary.simpleMessage("Загружать новые выпуски после синхронизации, если для подкаста включена автозагрузка."),
+    "settingsAutoDownloadNewPodcast": MessageLookupByLibrary.simpleMessage("Автозагрузка по умолчанию"),
+    "settingsAutoDownloadNewPodcastDes": MessageLookupByLibrary.simpleMessage("Значение автозагрузки для новых подписок."),
+    "settingsAutoDownloadOnForbidden": MessageLookupByLibrary.simpleMessage("Автозагрузка в запрещённых сетях"),
+    "settingsAutoDownloadOnForbiddenDes": MessageLookupByLibrary.simpleMessage("Если отключено, автозагрузки в запрещённых сетях будут сразу поставлены на паузу."),
+    "settingsAutoPlayDes": MessageLookupByLibrary.simpleMessage("Автоматическое воспроизведение следующего выпуска в плейлисте"),
+    "settingsAutoSync": MessageLookupByLibrary.simpleMessage("Автосинхронизация"),
+    "settingsAutoSyncDes": MessageLookupByLibrary.simpleMessage("Периодически обновлять все подкасты в фоне."),
+    "settingsBackup": MessageLookupByLibrary.simpleMessage("Резервное копирование"),
+    "settingsBackupCategories": MessageLookupByLibrary.simpleMessage("Категории"),
+    "settingsBackupCategoriesDes": MessageLookupByLibrary.simpleMessage("Категории настроек для экспорта, импорта или сброса."),
+    "settingsBackupCategoriesImportDes": MessageLookupByLibrary.simpleMessage("Категории настроек для импорта."),
+    "settingsBackupConfirmationDatabaseOverwrite": MessageLookupByLibrary.simpleMessage("Вы уверены, что хотите очистить выбранные категории базы данных и заменить их резервной копией?"),
+    "settingsBackupConfirmationDatabaseReset": MessageLookupByLibrary.simpleMessage("Вы уверены, что хотите сбросить выбранные категории базы данных?"),
+    "settingsBackupConfirmationSettingsOverwrite": MessageLookupByLibrary.simpleMessage("Вы уверены, что хотите перезаписать текущие настройки в выбранных категориях?"),
+    "settingsBackupConfirmationSettingsReset": MessageLookupByLibrary.simpleMessage("Вы уверены, что хотите сбросить настройки выбранных категорий по умолчанию?"),
+    "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage("База данных"),
+    "settingsBackupDatabaseBackupFile": MessageLookupByLibrary.simpleMessage("Файл базы данных"),
+    "settingsBackupDatabaseBackupFileDes": MessageLookupByLibrary.simpleMessage("Экспорт, импорт и сброс данных приложения."),
+    "settingsBackupDatabaseCategoriesDes": MessageLookupByLibrary.simpleMessage("Категории базы данных для экспорта, импорта или сброса."),
+    "settingsBackupDatabaseHistory": MessageLookupByLibrary.simpleMessage("История прослушивания и подписок"),
+    "settingsBackupDatabasePlaylists": MessageLookupByLibrary.simpleMessage("Плейлисты"),
+    "settingsBackupDatabasePodcasts": MessageLookupByLibrary.simpleMessage("Подкасты, выпуски и группы"),
+    "settingsBackupDes": MessageLookupByLibrary.simpleMessage("Резервное копирование данных приложения"),
+    "settingsBackupFile": MessageLookupByLibrary.simpleMessage("Файл резервной копии настроек"),
+    "settingsBackupLegacyFile": MessageLookupByLibrary.simpleMessage("Устаревший файл резервной копии"),
+    "settingsBackupLegacyFileDes": MessageLookupByLibrary.simpleMessage("Импорт резервных копий, созданных до v0.10."),
+    "settingsBackupOPMLCategoriesDes": MessageLookupByLibrary.simpleMessage("Категории OPML-файла для экспорта."),
+    "settingsBackupOPMLCategoriesGroupedPodcasts": MessageLookupByLibrary.simpleMessage("Сгруппированные подкасты"),
+    "settingsBackupOPMLCategoriesGroupedPodcastsDes": MessageLookupByLibrary.simpleMessage("Группы не поддерживаются большинством плееров и могут дублировать подкасты."),
+    "settingsBackupOPMLCategoriesPlainPodcasts": MessageLookupByLibrary.simpleMessage("Подкасты"),
+    "settingsBackupOPMLCategoriesPlainPodcastsDes": MessageLookupByLibrary.simpleMessage("Простой список подкастов для плееров без групп."),
+    "settingsBackupPassword": MessageLookupByLibrary.simpleMessage("Пароль резервной копии"),
+    "settingsBackupPasswordDes": MessageLookupByLibrary.simpleMessage("Необязательный пароль для шифрования и расшифровки резервной копии."),
+    "settingsBoostVolume": MessageLookupByLibrary.simpleMessage("Уровень усиления громкости"),
+    "settingsBoostVolumeDes": MessageLookupByLibrary.simpleMessage("Изменение уровня усиления громкости"),
+    "settingsColors": MessageLookupByLibrary.simpleMessage("Цвета"),
+    "settingsDefaultFilterAndroidAuto": MessageLookupByLibrary.simpleMessage("Фильтры Android Auto"),
+    "settingsDefaultFilterAndroidAutoDes": MessageLookupByLibrary.simpleMessage("Фильтры библиотеки в Android Auto (показываются первые 108 элементов)."),
+    "settingsDefaultFilters": MessageLookupByLibrary.simpleMessage("Фильтры по умолчанию"),
+    "settingsDefaultGrid": MessageLookupByLibrary.simpleMessage("Вид сетки по умолчанию"),
+    "settingsDefaultGridDownload": MessageLookupByLibrary.simpleMessage("Вкладка 'Загрузки'"),
+    "settingsDefaultGridFavorite": MessageLookupByLibrary.simpleMessage("Вкладка 'Избранное'"),
+    "settingsDefaultGridPodcast": MessageLookupByLibrary.simpleMessage("Страница подкаста"),
+    "settingsDefaultGridRecent": MessageLookupByLibrary.simpleMessage("Вкладка 'Недавние'"),
+    "settingsDiscovery": MessageLookupByLibrary.simpleMessage("Повторно активировать руководство"),
+    "settingsDiscoveryDes": MessageLookupByLibrary.simpleMessage("Включить повторно «Обзор функций»?"),
+    "settingsDownloadAskOnForbidden": MessageLookupByLibrary.simpleMessage("Спрашивать в запрещённой сети"),
+    "settingsDownloadAskOnForbiddenDes": MessageLookupByLibrary.simpleMessage("Без подтверждения загрузка не начнётся."),
+    "settingsDownloadPosition": MessageLookupByLibrary.simpleMessage("Позиция для скачивания"),
+    "settingsDownloadPositionDes": MessageLookupByLibrary.simpleMessage("Папка для сохранения загрузок:"),
+    "settingsDownloads": MessageLookupByLibrary.simpleMessage("Загрузки"),
+    "settingsDownloadsDes": MessageLookupByLibrary.simpleMessage("Автозагрузка, автоудаление и запрещённые сети"),
+    "settingsEpisodeManagement": MessageLookupByLibrary.simpleMessage("Управление выпусками"),
+    "settingsExportDes": MessageLookupByLibrary.simpleMessage("Экспорт и импорт настроек приложения"),
+    "settingsFastForwardSec": MessageLookupByLibrary.simpleMessage("Секунды перемотки вперед"),
+    "settingsFastForwardSecDes": MessageLookupByLibrary.simpleMessage("Изменение времени перемотки вперед в плеере"),
     "settingsFeedback": MessageLookupByLibrary.simpleMessage("Обратная связь"),
-    "settingsFeedbackDes": MessageLookupByLibrary.simpleMessage(
-      "Ошибки и пожелания",
-    ),
-    "settingsForbiddenDownloadConnections":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsForbiddenDownloadConnectionsDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsFullStop": MessageLookupByLibrary.simpleMessage(""),
-    "settingsFullStopDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsGeneral": MessageLookupByLibrary.simpleMessage(""),
+    "settingsFeedbackDes": MessageLookupByLibrary.simpleMessage("Ошибки и пожелания"),
+    "settingsForbiddenDownloadConnections": MessageLookupByLibrary.simpleMessage("Запрещённые сети для загрузки"),
+    "settingsForbiddenDownloadConnectionsDes": MessageLookupByLibrary.simpleMessage("Загрузки будут запрещены в выбранных сетях согласно правилам выше."),
+    "settingsFullStop": MessageLookupByLibrary.simpleMessage("Полная остановка"),
+    "settingsFullStopDes": MessageLookupByLibrary.simpleMessage("Закрывать приложение при нажатии стоп."),
+    "settingsGeneral": MessageLookupByLibrary.simpleMessage("Общие"),
     "settingsHistory": MessageLookupByLibrary.simpleMessage("История"),
-    "settingsHistoryDes": MessageLookupByLibrary.simpleMessage(
-      "Данные о прослушивании",
-    ),
-    "settingsHomeTabAdd": MessageLookupByLibrary.simpleMessage(""),
-    "settingsHomeTabName": MessageLookupByLibrary.simpleMessage(""),
-    "settingsHomeTabNew": MessageLookupByLibrary.simpleMessage(""),
-    "settingsHomeTabs": MessageLookupByLibrary.simpleMessage(""),
+    "settingsHistoryDes": MessageLookupByLibrary.simpleMessage("Данные о прослушивании"),
+    "settingsHomeTabAdd": MessageLookupByLibrary.simpleMessage("Добавить вкладку"),
+    "settingsHomeTabName": MessageLookupByLibrary.simpleMessage("Название вкладки"),
+    "settingsHomeTabNew": MessageLookupByLibrary.simpleMessage("Новая вкладка"),
+    "settingsHomeTabs": MessageLookupByLibrary.simpleMessage("Вкладки главного экрана"),
     "settingsInfo": MessageLookupByLibrary.simpleMessage("Информация"),
     "settingsInterface": MessageLookupByLibrary.simpleMessage("Интерфейс"),
-    "settingsInterfaceDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsLanguage": MessageLookupByLibrary.simpleMessage(""),
-    "settingsLegacy": MessageLookupByLibrary.simpleMessage(""),
+    "settingsInterfaceDes": MessageLookupByLibrary.simpleMessage("Параметры интерфейса по умолчанию"),
+    "settingsLanguage": MessageLookupByLibrary.simpleMessage("Язык"),
+    "settingsLegacy": MessageLookupByLibrary.simpleMessage("Настройки (устаревшие)"),
     "settingsLibraries": MessageLookupByLibrary.simpleMessage("Библиотеки"),
-    "settingsLibrariesDes": MessageLookupByLibrary.simpleMessage(
-      "Библиотеки с открытым исходным кодом, используемые в этом приложении",
-    ),
-    "settingsLookAndFeel": MessageLookupByLibrary.simpleMessage(""),
-    "settingsLookAndFeelDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsManageDownload": MessageLookupByLibrary.simpleMessage(
-      "Управление загрузками",
-    ),
-    "settingsManageDownloadDes": MessageLookupByLibrary.simpleMessage(
-      "Управление загруженными аудиофайлами",
-    ),
-    "settingsManufacturerNotificationLayout":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsMarkListenedSkip": MessageLookupByLibrary.simpleMessage(
-      "Отметить как прослушанный, если пропущен",
-    ),
-    "settingsMarkListenedSkipDes": MessageLookupByLibrary.simpleMessage(
-      "Автоматическая отметка выпуска как прослушанного при переходе к следующему",
-    ),
-    "settingsMediaControls": MessageLookupByLibrary.simpleMessage(""),
-    "settingsMediaControlsDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsMenuAutoPlay": MessageLookupByLibrary.simpleMessage(
-      "Автовоспроизведение",
-    ),
-    "settingsNetworkCellular": MessageLookupByLibrary.simpleMessage(
-      "Запрос перед использованием мобильной сети",
-    ),
-    "settingsNetworkCellularDes": MessageLookupByLibrary.simpleMessage(
-      "Запрашивать подтверждение при использовании мобильной сети для загрузки выпусков",
-    ),
-    "settingsNewEpisodes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMark": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkAge": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkAgeDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkDuplicate": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesMarkDuplicateDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesMarkNewPodcast": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesMarkNewPodcastDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkUnseen": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkUnseenDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmark": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkAge": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkAgeDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkInteracted": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmarkInteractedDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkPlayed": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkPlayedDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmarkWaitSync": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmarkWaitSyncDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsPauseDownloadOnForbiddenConnected":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsPauseDownloadOnForbiddenConnectedDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsPlayback": MessageLookupByLibrary.simpleMessage(""),
-    "settingsPlaybackDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsPlayerState": MessageLookupByLibrary.simpleMessage(""),
-    "settingsPopupMenu": MessageLookupByLibrary.simpleMessage(
-      "Всплывающее меню выпусков",
-    ),
-    "settingsPopupMenuDes": MessageLookupByLibrary.simpleMessage(
-      "Настройка всплывающего меню выпусков",
-    ),
+    "settingsLibrariesDes": MessageLookupByLibrary.simpleMessage("Библиотеки с открытым исходным кодом, используемые в этом приложении"),
+    "settingsLookAndFeel": MessageLookupByLibrary.simpleMessage("Внешний вид"),
+    "settingsLookAndFeelDes": MessageLookupByLibrary.simpleMessage("Цвета, шрифты и тактильный отклик"),
+    "settingsManageDownload": MessageLookupByLibrary.simpleMessage("Управление загрузками"),
+    "settingsManageDownloadDes": MessageLookupByLibrary.simpleMessage("Управление загруженными аудиофайлами"),
+    "settingsManufacturerNotificationLayout": MessageLookupByLibrary.simpleMessage("Стиль уведомлений производителя"),
+    "settingsMarkListenedSkip": MessageLookupByLibrary.simpleMessage("Отметить как прослушанный, если пропущен"),
+    "settingsMarkListenedSkipDes": MessageLookupByLibrary.simpleMessage("Автоматическая отметка выпуска как прослушанного при переходе к следующему"),
+    "settingsMediaControls": MessageLookupByLibrary.simpleMessage("Кнопки управления в уведомлении"),
+    "settingsMediaControlsDes": MessageLookupByLibrary.simpleMessage("Расположение кнопок зависит от версии Android."),
+    "settingsMenuAutoPlay": MessageLookupByLibrary.simpleMessage("Автовоспроизведение"),
+    "settingsNetworkCellular": MessageLookupByLibrary.simpleMessage("Запрос перед использованием мобильной сети"),
+    "settingsNetworkCellularDes": MessageLookupByLibrary.simpleMessage("Запрашивать подтверждение при использовании мобильной сети для загрузки выпусков"),
+    "settingsNewEpisodes": MessageLookupByLibrary.simpleMessage("Новые выпуски"),
+    "settingsNewEpisodesDes": MessageLookupByLibrary.simpleMessage("Критерии новых выпусков."),
+    "settingsNewEpisodesMark": MessageLookupByLibrary.simpleMessage("Отмечать новые выпуски"),
+    "settingsNewEpisodesMarkAge": MessageLookupByLibrary.simpleMessage("Максимальный возраст"),
+    "settingsNewEpisodesMarkAgeDes": MessageLookupByLibrary.simpleMessage("Дата публикации новее чем..."),
+    "settingsNewEpisodesMarkDes": MessageLookupByLibrary.simpleMessage("Критерии отметки выпусков как новых после синхронизации."),
+    "settingsNewEpisodesMarkDuplicate": MessageLookupByLibrary.simpleMessage("Дубликат"),
+    "settingsNewEpisodesMarkDuplicateDes": MessageLookupByLibrary.simpleMessage("Дублирующиеся версии выпусков могут отмечаться как новые."),
+    "settingsNewEpisodesMarkNewPodcast": MessageLookupByLibrary.simpleMessage("Новый подкаст"),
+    "settingsNewEpisodesMarkNewPodcastDes": MessageLookupByLibrary.simpleMessage("Отмечать выпуски как новые при первой подписке."),
+    "settingsNewEpisodesMarkUnseen": MessageLookupByLibrary.simpleMessage("Непросмотренные"),
+    "settingsNewEpisodesMarkUnseenDes": MessageLookupByLibrary.simpleMessage("Выпуск отсутствовал в базе до синхронизации."),
+    "settingsNewEpisodesUnmark": MessageLookupByLibrary.simpleMessage("Снимать отметку «Новое»"),
+    "settingsNewEpisodesUnmarkAge": MessageLookupByLibrary.simpleMessage("Минимальный возраст"),
+    "settingsNewEpisodesUnmarkAgeDes": MessageLookupByLibrary.simpleMessage("Дата публикации старше чем..."),
+    "settingsNewEpisodesUnmarkDes": MessageLookupByLibrary.simpleMessage("Критерии автоматического снятия отметки «Новое»."),
+    "settingsNewEpisodesUnmarkInteracted": MessageLookupByLibrary.simpleMessage("Открытые"),
+    "settingsNewEpisodesUnmarkInteractedDes": MessageLookupByLibrary.simpleMessage("Открыты подробности или выпуск был выбран."),
+    "settingsNewEpisodesUnmarkPlayed": MessageLookupByLibrary.simpleMessage("Прослушанные"),
+    "settingsNewEpisodesUnmarkPlayedDes": MessageLookupByLibrary.simpleMessage("Выпуск был прослушан."),
+    "settingsNewEpisodesUnmarkWaitSync": MessageLookupByLibrary.simpleMessage("Ждать следующей синхронизации"),
+    "settingsNewEpisodesUnmarkWaitSyncDes": MessageLookupByLibrary.simpleMessage("Снимать отметку только во время синхронизации."),
+    "settingsPauseDownloadOnForbiddenConnected": MessageLookupByLibrary.simpleMessage("Пауза и возобновление по типу сети"),
+    "settingsPauseDownloadOnForbiddenConnectedDes": MessageLookupByLibrary.simpleMessage("Загрузки ставятся на паузу в запрещённой сети и возобновляются после отключения."),
+    "settingsPlayback": MessageLookupByLibrary.simpleMessage("Воспроизведение"),
+    "settingsPlaybackDes": MessageLookupByLibrary.simpleMessage("Поведение плеера"),
+    "settingsPlayerState": MessageLookupByLibrary.simpleMessage("Состояние аудиоплеера"),
+    "settingsPopupMenu": MessageLookupByLibrary.simpleMessage("Всплывающее меню выпусков"),
+    "settingsPopupMenuDes": MessageLookupByLibrary.simpleMessage("Настройка всплывающего меню выпусков"),
     "settingsPrefrence": MessageLookupByLibrary.simpleMessage("Предпочтения"),
-    "settingsRequirements": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRequirementsAll": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRequirementsAny": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRequirementsDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsReset": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRewindSec": MessageLookupByLibrary.simpleMessage(
-      "Секунды перемотки назад",
-    ),
-    "settingsRewindSecDes": MessageLookupByLibrary.simpleMessage(
-      "Изменение времени перемотки назад в плеере",
-    ),
-    "settingsSTAuto": MessageLookupByLibrary.simpleMessage(
-      "Автоматическое включение таймера сна",
-    ),
-    "settingsSTAutoDes": MessageLookupByLibrary.simpleMessage(
-      "Автоматический запуск таймера сна в запланированное время",
-    ),
-    "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage(
-      "Время по умолчанию",
-    ),
-    "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage(
-      "Время по умолчанию для таймера сна",
-    ),
-    "settingsSTMode": MessageLookupByLibrary.simpleMessage(
-      "Автоматический режим таймера сна",
-    ),
-    "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSTWaitEpisodeEndDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSearchApi": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSearchEngine": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSearchMode": MessageLookupByLibrary.simpleMessage(""),
+    "settingsRequirements": MessageLookupByLibrary.simpleMessage("Условия"),
+    "settingsRequirementsAll": MessageLookupByLibrary.simpleMessage("Все"),
+    "settingsRequirementsAny": MessageLookupByLibrary.simpleMessage("Любое"),
+    "settingsRequirementsDes": MessageLookupByLibrary.simpleMessage("В дополнение к указанному выше требовать все или любое из следующего."),
+    "settingsReset": MessageLookupByLibrary.simpleMessage("Сброс"),
+    "settingsRewindSec": MessageLookupByLibrary.simpleMessage("Секунды перемотки назад"),
+    "settingsRewindSecDes": MessageLookupByLibrary.simpleMessage("Изменение времени перемотки назад в плеере"),
+    "settingsSTAuto": MessageLookupByLibrary.simpleMessage("Автоматическое включение таймера сна"),
+    "settingsSTAutoDes": MessageLookupByLibrary.simpleMessage("Автоматический запуск таймера сна в запланированное время"),
+    "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage("Время по умолчанию"),
+    "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage("Время по умолчанию для таймера сна"),
+    "settingsSTKillApp": MessageLookupByLibrary.simpleMessage("Закрывать приложение по таймеру"),
+    "settingsSTKillAppDes": MessageLookupByLibrary.simpleMessage("Сохранять прогресс и завершать процесс приложения после паузы по таймеру сна для экономии батареи."),
+    "settingsSTMode": MessageLookupByLibrary.simpleMessage("Автоматический режим таймера сна"),
+    "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage("Доиграть до конца"),
+    "settingsSTWaitEpisodeEndDes": MessageLookupByLibrary.simpleMessage("Дождаться окончания текущего выпуска перед остановкой по таймеру."),
+    "settingsSearchApi": MessageLookupByLibrary.simpleMessage("API поиска по умолчанию"),
+    "settingsSearchEngine": MessageLookupByLibrary.simpleMessage("Поисковик по умолчанию"),
+    "settingsSearchMode": MessageLookupByLibrary.simpleMessage("Поиск в интернете по умолчанию"),
     "settingsSpeeds": MessageLookupByLibrary.simpleMessage("Скорости"),
-    "settingsSpeedsDes": MessageLookupByLibrary.simpleMessage(
-      "Настроить доступные скорости",
-    ),
+    "settingsSpeedsDes": MessageLookupByLibrary.simpleMessage("Настроить доступные скорости"),
     "settingsSyncing": MessageLookupByLibrary.simpleMessage("Синхронизация"),
-    "settingsSyncingDes": MessageLookupByLibrary.simpleMessage(
-      "Обновление подкастов в фоновом режиме",
-    ),
-    "settingsSyncingInterval": MessageLookupByLibrary.simpleMessage(""),
-    "settingsTapToOpenPopupMenu": MessageLookupByLibrary.simpleMessage(
-      "Нажмите для открытия всплывающего меню",
-    ),
-    "settingsTapToOpenPopupMenuDes": MessageLookupByLibrary.simpleMessage(
-      "Для открытия страницы выпуска нажмите и удерживайте",
-    ),
+    "settingsSyncingDes": MessageLookupByLibrary.simpleMessage("Обновление подкастов в фоновом режиме"),
+    "settingsSyncingInterval": MessageLookupByLibrary.simpleMessage("Интервал синхронизации"),
+    "settingsTapToOpenPopupMenu": MessageLookupByLibrary.simpleMessage("Нажмите для открытия всплывающего меню"),
+    "settingsTapToOpenPopupMenuDes": MessageLookupByLibrary.simpleMessage("Для открытия страницы выпуска нажмите и удерживайте"),
     "settingsTheme": MessageLookupByLibrary.simpleMessage("Тема"),
-    "settingsTrueBlack": MessageLookupByLibrary.simpleMessage(""),
-    "settingsTrueBlackDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsUseSystemAccentColor": MessageLookupByLibrary.simpleMessage(""),
+    "settingsTrueBlack": MessageLookupByLibrary.simpleMessage("Настоящий чёрный"),
+    "settingsTrueBlackDes": MessageLookupByLibrary.simpleMessage("Чёрные поверхности в тёмной теме"),
+    "settingsUseSystemAccentColor": MessageLookupByLibrary.simpleMessage("Системный акцентный цвет"),
     "share": MessageLookupByLibrary.simpleMessage("Поделиться"),
-    "showNotesFonts": MessageLookupByLibrary.simpleMessage(
-      "Показать шрифт заметок",
-    ),
+    "showNotesFonts": MessageLookupByLibrary.simpleMessage("Показать шрифт заметок"),
     "size": MessageLookupByLibrary.simpleMessage("Размер"),
-    "skipSecondsAtEnd": MessageLookupByLibrary.simpleMessage(
-      "Пропустить несколько секунд в конце",
-    ),
-    "skipSecondsAtStart": MessageLookupByLibrary.simpleMessage(
-      "Пропустить секунды при запуске",
-    ),
+    "skipSecondsAtEnd": MessageLookupByLibrary.simpleMessage("Пропустить несколько секунд в конце"),
+    "skipSecondsAtStart": MessageLookupByLibrary.simpleMessage("Пропустить секунды при запуске"),
     "skipSilence": MessageLookupByLibrary.simpleMessage("Пропускать тишину"),
     "skipToNext": MessageLookupByLibrary.simpleMessage("Перейти к следующему"),
-    "skipToPrevious": MessageLookupByLibrary.simpleMessage(""),
+    "skipToPrevious": MessageLookupByLibrary.simpleMessage("Предыдущий"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Таймер сна"),
-    "sleepTimerCancel": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerExpireAt": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerStart": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerWait": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerWaitFor": MessageLookupByLibrary.simpleMessage(""),
-    "sortBy": MessageLookupByLibrary.simpleMessage(""),
-    "sortOrder": MessageLookupByLibrary.simpleMessage(""),
+    "sleepTimerCancel": MessageLookupByLibrary.simpleMessage("Отменить таймер"),
+    "sleepTimerExpireAt": MessageLookupByLibrary.simpleMessage("Истекает в"),
+    "sleepTimerStart": MessageLookupByLibrary.simpleMessage("Запустить таймер"),
+    "sleepTimerWait": MessageLookupByLibrary.simpleMessage("Ожидание конца выпуска"),
+    "sleepTimerWaitFor": MessageLookupByLibrary.simpleMessage("Таймер (минуты)"),
+    "sortBy": MessageLookupByLibrary.simpleMessage("Сортировка"),
+    "sortOrder": MessageLookupByLibrary.simpleMessage("Порядок"),
     "status": MessageLookupByLibrary.simpleMessage("Статус"),
-    "statusAuthError": MessageLookupByLibrary.simpleMessage(
-      "Ошибка аутентификации",
-    ),
+    "statusAuthError": MessageLookupByLibrary.simpleMessage("Ошибка аутентификации"),
     "statusFail": MessageLookupByLibrary.simpleMessage("Не удалось"),
     "statusSuccess": MessageLookupByLibrary.simpleMessage("Успешно"),
     "stop": MessageLookupByLibrary.simpleMessage("Стоп"),
     "subscribe": MessageLookupByLibrary.simpleMessage("Подписаться"),
-    "subscribeExportDes": MessageLookupByLibrary.simpleMessage(
-      "Экспорт OPML-файла всех подкастов",
-    ),
-    "subscribed": MessageLookupByLibrary.simpleMessage(""),
-    "suggestName": MessageLookupByLibrary.simpleMessage(""),
-    "sync": MessageLookupByLibrary.simpleMessage(""),
-    "syncFinished": MessageLookupByLibrary.simpleMessage(""),
+    "subscribeExportDes": MessageLookupByLibrary.simpleMessage("Экспорт OPML-файла всех подкастов"),
+    "subscribed": MessageLookupByLibrary.simpleMessage("Подписка оформлена"),
+    "suggestName": MessageLookupByLibrary.simpleMessage("Предложите новое имя для Tsacdop-Fork!"),
+    "sync": MessageLookupByLibrary.simpleMessage("Синхронизация"),
+    "syncFinished": MessageLookupByLibrary.simpleMessage("Синхронизация завершена"),
     "syncNow": MessageLookupByLibrary.simpleMessage("Синхронизировать"),
-    "syncStarted": MessageLookupByLibrary.simpleMessage(""),
+    "syncStarted": MessageLookupByLibrary.simpleMessage("Синхронизация запущена"),
     "systemDefault": MessageLookupByLibrary.simpleMessage("По умолчанию"),
-    "timeLastPlayed": m32,
-    "timeLeft": m33,
-    "to": m34,
-    "toastAddPlaylist": MessageLookupByLibrary.simpleMessage(
-      "Добавлен в плейлист",
-    ),
-    "toastBackupRestoreFailure": MessageLookupByLibrary.simpleMessage(""),
-    "toastBackupRestoreSuccess": MessageLookupByLibrary.simpleMessage(""),
-    "toastDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Руководство сброшено. Перезапустите приложение.",
-    ),
-    "toastFileError": MessageLookupByLibrary.simpleMessage(
-      "Ошибка файла, ошибка подписки",
-    ),
+    "timeLastPlayed": m34,
+    "timeLeft": m35,
+    "to": m36,
+    "toastAddPlaylist": MessageLookupByLibrary.simpleMessage("Добавлен в плейлист"),
+    "toastBackupRestoreFailure": MessageLookupByLibrary.simpleMessage("Ошибка восстановления копии!"),
+    "toastBackupRestoreSuccess": MessageLookupByLibrary.simpleMessage("Резервная копия восстановлена!"),
+    "toastDiscovery": MessageLookupByLibrary.simpleMessage("Руководство сброшено. Перезапустите приложение."),
+    "toastFileError": MessageLookupByLibrary.simpleMessage("Ошибка файла, ошибка подписки"),
     "toastFileNotValid": MessageLookupByLibrary.simpleMessage("Неверный файл"),
-    "toastHomeGroupNotSupport": MessageLookupByLibrary.simpleMessage(
-      "Домашняя группа не поддерживается",
-    ),
-    "toastImportSettingsSuccess": MessageLookupByLibrary.simpleMessage(
-      "Настройки успешно импортированы",
-    ),
-    "toastOneGroup": MessageLookupByLibrary.simpleMessage(
-      "Выберите хотя бы одну группу",
-    ),
-    "toastPodcastRecovering": MessageLookupByLibrary.simpleMessage(
-      "Восстановление, подождите немного",
-    ),
-    "toastReadFile": MessageLookupByLibrary.simpleMessage(
-      "Файл успешно прочитан",
-    ),
-    "toastRecoverFailed": MessageLookupByLibrary.simpleMessage(
-      "Не удалось восстановить подкаст",
-    ),
-    "toastRemovePlaylist": MessageLookupByLibrary.simpleMessage(
-      "Выпуск удален из плейлиста",
-    ),
-    "toastResetSuccessful": MessageLookupByLibrary.simpleMessage(""),
-    "toastRestart": MessageLookupByLibrary.simpleMessage(""),
-    "toastSettingSaved": MessageLookupByLibrary.simpleMessage(
-      "Настройки сохранены",
-    ),
-    "toastTimeEqualEnd": MessageLookupByLibrary.simpleMessage(
-      "Время соответствует времени конца",
-    ),
-    "toastTimeEqualStart": MessageLookupByLibrary.simpleMessage(
-      "Время соответствует времени начала",
-    ),
-    "translate": MessageLookupByLibrary.simpleMessage(""),
+    "toastHomeGroupNotSupport": MessageLookupByLibrary.simpleMessage("Домашняя группа не поддерживается"),
+    "toastImportSettingsSuccess": MessageLookupByLibrary.simpleMessage("Настройки успешно импортированы"),
+    "toastOneGroup": MessageLookupByLibrary.simpleMessage("Выберите хотя бы одну группу"),
+    "toastPodcastRecovering": MessageLookupByLibrary.simpleMessage("Восстановление, подождите немного"),
+    "toastReadFile": MessageLookupByLibrary.simpleMessage("Файл успешно прочитан"),
+    "toastRecoverFailed": MessageLookupByLibrary.simpleMessage("Не удалось восстановить подкаст"),
+    "toastRemovePlaylist": MessageLookupByLibrary.simpleMessage("Выпуск удален из плейлиста"),
+    "toastResetSuccessful": MessageLookupByLibrary.simpleMessage("Сброс выполнен успешно!"),
+    "toastRestart": MessageLookupByLibrary.simpleMessage("Пожалуйста, немедленно перезапустите приложение."),
+    "toastSettingSaved": MessageLookupByLibrary.simpleMessage("Настройки сохранены"),
+    "toastTimeEqualEnd": MessageLookupByLibrary.simpleMessage("Время соответствует времени конца"),
+    "toastTimeEqualStart": MessageLookupByLibrary.simpleMessage("Время соответствует времени начала"),
+    "total": MessageLookupByLibrary.simpleMessage("Всего "),
+    "translate": MessageLookupByLibrary.simpleMessage("Перевести"),
     "translators": MessageLookupByLibrary.simpleMessage("Переводчики"),
     "understood": MessageLookupByLibrary.simpleMessage("Понятно"),
     "undo": MessageLookupByLibrary.simpleMessage("ВЕРНУТЬ"),
     "unlike": MessageLookupByLibrary.simpleMessage("Не нравится"),
-    "unliked": MessageLookupByLibrary.simpleMessage(
-      "Выпуск удален из избранного",
-    ),
-    "unsupported": MessageLookupByLibrary.simpleMessage(""),
+    "unliked": MessageLookupByLibrary.simpleMessage("Выпуск удален из избранного"),
+    "unsupported": MessageLookupByLibrary.simpleMessage("Не поддерживается"),
     "updateDate": MessageLookupByLibrary.simpleMessage("Дата обновления"),
-    "updateEpisodesCount": m35,
-    "updateFailed": MessageLookupByLibrary.simpleMessage(
-      "Ошибка обновления, ошибка сети",
-    ),
+    "updateEpisodesCount": m37,
+    "updateFailed": MessageLookupByLibrary.simpleMessage("Ошибка обновления, ошибка сети"),
     "username": MessageLookupByLibrary.simpleMessage("Имя пользователя"),
-    "usernameRequired": MessageLookupByLibrary.simpleMessage(
-      "Требуется имя пользователя",
-    ),
-    "version": m36,
-    "vpn": MessageLookupByLibrary.simpleMessage(""),
-    "weeksCount": m37,
-    "welcome": MessageLookupByLibrary.simpleMessage(""),
-    "wifi": MessageLookupByLibrary.simpleMessage(""),
-    "yearsCount": m38,
+    "usernameRequired": MessageLookupByLibrary.simpleMessage("Требуется имя пользователя"),
+    "version": m38,
+    "visit": MessageLookupByLibrary.simpleMessage("Открыть"),
+    "visitGpodder": MessageLookupByLibrary.simpleMessage("Открыть gpodder.net"),
+    "vpn": MessageLookupByLibrary.simpleMessage("VPN"),
+    "weeksCount": m39,
+    "welcome": MessageLookupByLibrary.simpleMessage("Добро пожаловать в Tsacdop!"),
+    "wifi": MessageLookupByLibrary.simpleMessage("Wi-Fi"),
+    "yearsCount": m40,
   };
 }

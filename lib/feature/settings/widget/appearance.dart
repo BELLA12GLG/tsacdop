@@ -160,8 +160,14 @@ class __ColorPickerState extends State<_ColorPicker>
     _index = 0;
     _controller = TabController(length: Colors.primaries.length, vsync: this)
       ..addListener(() {
-        setState(() => _index = _controller!.index);
+        if (mounted) setState(() => _index = _controller!.index);
       });
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
   }
 
   @override

@@ -1191,7 +1191,7 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                         liked = value;
                         if (value!) {
                           await episodeState.setLiked(selectedEpisodeIds);
-                          setState(() => actionLock = false);
+                          if (mounted) setState(() => actionLock = false);
                           Fluttertoast.showToast(
                             msg: context.s.liked,
                             gravity: ToastGravity.BOTTOM,
@@ -1203,7 +1203,7 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                           overlayEntry.remove();
                         } else {
                           await episodeState.unsetLiked(selectedEpisodeIds);
-                          setState(() => actionLock = false);
+                          if (mounted) setState(() => actionLock = false);
                           Fluttertoast.showToast(
                             msg: context.s.unlike,
                             gravity: ToastGravity.BOTTOM,
@@ -1258,7 +1258,7 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                           );
                         }
                       }
-                      setState(() => actionLock = false);
+                      if (mounted) setState(() => actionLock = false);
                     },
                     tooltip: played != false
                         ? context.s.markListened
@@ -1336,7 +1336,7 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                           }
                         }
                       }
-                      setState(() => actionLock = false);
+                      if (mounted) setState(() => actionLock = false);
                     },
                     tooltip: downloaded != false
                         ? context.s.download
@@ -1387,7 +1387,7 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                           gravity: ToastGravity.BOTTOM,
                         );
                       }
-                      setState(() => actionLock = false);
+                      if (mounted) setState(() => actionLock = false);
                     },
                     tooltip: context.s.removeNewMark,
                     enabled: isNew != false,
@@ -1487,7 +1487,7 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                           );
                         }
                       }
-                      setState(() => actionLock = false);
+                      if (mounted) setState(() => actionLock = false);
                     },
                     tooltip: context.s.later,
                     enabled: !actionLock && data.$2 >= 1,
@@ -1547,7 +1547,7 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                         }
                       }
 
-                      setState(() => actionLock = false);
+                      if (mounted) setState(() => actionLock = false);
                     },
                     tooltip: context.s.playNext,
                     enabled: !actionLock && data.$2 >= 1,
@@ -1603,7 +1603,7 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                             gravity: ToastGravity.BOTTOM,
                           );
                         }
-                        setState(() => actionLock = false);
+                        if (mounted) setState(() => actionLock = false);
                       },
                       tooltip: context.s.play,
                       enabled: !actionLock && data.$2 >= 1,

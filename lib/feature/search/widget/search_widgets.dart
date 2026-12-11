@@ -97,6 +97,12 @@ class SearchPanelCardState extends State<SearchPanelCard>
   }
 
   @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
   void didUpdateWidget(SearchPanelCard oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.floating != oldWidget.floating) {

@@ -22,892 +22,601 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(groupName, count) =>
       "${Intl.plural(count, zero: '', one: '${count} επεισόδιο προστέθηκε στη λίστα ${groupName}', other: '${count} επεισόδια προστέθηκαν στη λίστα ${groupName}\n')}";
-
   static String m1(count) =>
       "${Intl.plural(count, zero: '', one: '${count} επεισόδιο προστέθηκε στη λίστα', other: '${count} επεισόδια προστέθηκαν στη λίστα')}";
-
   static String m2(count) =>
       "${Intl.plural(count, zero: 'Σήμερα', one: '${count} μέρα πριν', other: '${count} μέρες πριν')}";
-
   static String m3(count) =>
       "${Intl.plural(count, zero: 'Ποτέ', one: '${count} μέρα', other: '${count} μέρες')}";
-
   static String m4(count) =>
+      "${count} επεισόδια";
+  static String m5(count) =>
       "${Intl.plural(count, zero: '', one: 'Επεισόδιο', other: 'Επεισόδια')}";
-
-  static String m5(type) => "";
-
-  static String m6(time) => "Μέχρι ${time}";
-
-  static String m7(icon) => "";
-
-  static String m8(count) =>
+  static String m6(type) =>
+      "Φίλτρο ${type}";
+  static String m7(time) =>
+      "Μέχρι ${time}";
+  static String m8(icon) =>
+      "Πατήστε ${icon} για αναζήτηση podcast";
+  static String m9(count) =>
       "${Intl.plural(count, zero: 'Ομάδα', one: 'Ομάδα', other: 'Ομάδες')}";
-
-  static String m9(host) => "Φιλοξενούμενο στο ${host}";
-
-  static String m10(count) =>
-      "${Intl.plural(count, zero: 'Αυτή την ώρα', one: '${count} ώρα πριν', other: '${count} ώρες πριν')}";
-
+  static String m10(host) =>
+      "Φιλοξενούμενο στο ${host}";
   static String m11(count) =>
+      "${Intl.plural(count, zero: 'Αυτή την ώρα', one: '${count} ώρα πριν', other: '${count} ώρες πριν')}";
+  static String m12(count) =>
       "${Intl.plural(count, zero: '0 ώρες', one: '${count} ώρα', other: '${count} ώρες')}";
-
-  static String m12(service) => "Ενσωμάτωση με ${service}";
-
-  static String m13(filePath) => "";
-
-  static String m14(userName) => "Συνδεδεμένος/η ως ${userName}";
-
-  static String m15(count) =>
-      "${Intl.plural(count, zero: 'Μόλις τώρα', one: '${count} λεπτό πριν', other: '${count} λεπτά πριν')}";
-
+  static String m13(service) =>
+      "Ενσωμάτωση με ${service}";
+  static String m14(filePath) =>
+      "Τοπικό επεισόδιο στο ${filePath}";
+  static String m15(userName) =>
+      "Συνδεδεμένος/η ως ${userName}";
   static String m16(count) =>
+      "${Intl.plural(count, zero: 'Μόλις τώρα', one: '${count} λεπτό πριν', other: '${count} λεπτά πριν')}";
+  static String m17(count) =>
       "${Intl.plural(count, zero: '0 λεπτά', one: '${count} λεπτό', other: '${count} λεπτά')}";
-
-  static String m17(count) => "";
-
-  static String m18(title) => "Λήψη δεδομένων ${title}";
-
-  static String m19(title) => "Η εγγραφή επέτυχε, σφάλμα δικτύου ${title}";
-
-  static String m20(title) => "Εγγραφή ${title}";
-
+  static String m18(count) =>
+      "${Intl.plural(count, zero: '${count} μήνες', one: '${count} μήνας', other: '${count} μήνες')}";
+  static String m19(title) =>
+      "Λήψη δεδομένων ${title}";
+  static String m20(title) =>
+      "Η εγγραφή επέτυχε, σφάλμα δικτύου ${title}";
   static String m21(title) =>
+      "Εγγραφή ${title}";
+  static String m22(title) =>
       "Η εγγραφή επέτυχε, το podcast υπάρχει ήδη ${title}";
-
-  static String m22(title) => "Επιτυχημένη εγγραφή ${title}";
-
-  static String m23(title) => "Ενημέρωση ${title} ";
-
-  static String m24(title) => "Σφάλμα ενημέρωσης ${title}";
-
-  static String m25(count) =>
+  static String m23(title) =>
+      "Επιτυχημένη εγγραφή ${title}";
+  static String m24(title) =>
+      "Ενημέρωση ${title} ";
+  static String m25(title) =>
+      "Σφάλμα ενημέρωσης ${title}";
+  static String m26(index) =>
+      "Επιλογή κουμπιού ${index}";
+  static String m27(count) =>
       "${Intl.plural(count, zero: '', one: 'Podcast', other: 'Podcast')}";
-
-  static String m26(date) => "Δημοσιεύτηκε στις ${date}";
-
-  static String m27(date) => "Αφαιρέθηκε  στις ${date}";
-
-  static String m28(start, end) => "";
-
-  static String m29(count) =>
+  static String m28(date) =>
+      "Δημοσιεύτηκε στις ${date}";
+  static String m29(date) =>
+      "Αφαιρέθηκε  στις ${date}";
+  static String m30(start, end) =>
+      "Πρόγραμμα: ${start} - ${end}";
+  static String m31(count) =>
       "${Intl.plural(count, zero: '0 δευτ.', one: '${count} δευτ.', other: '${count} δευτ.')}";
-
-  static String m30(count) =>
+  static String m32(count) =>
       "${Intl.plural(count, zero: 'Μόλις τώρα', one: '${count} δευτερόλεπτο πριν', other: '${count} δευτερόλεπτα πριν')}";
-
-  static String m31(count) => "${count} επιλεγμένα";
-
-  static String m32(time) => "Τελευταίος χρόνος ${time}";
-
-  static String m33(time) => "${time} Απομένει";
-
-  static String m34(time) => "Από ${time}";
-
-  static String m35(count) =>
+  static String m33(count) =>
+      "${count} επιλεγμένα";
+  static String m34(time) =>
+      "Τελευταίος χρόνος ${time}";
+  static String m35(time) =>
+      "${time} Απομένει";
+  static String m36(time) =>
+      "Από ${time}";
+  static String m37(count) =>
       "${Intl.plural(count, zero: 'Καμία ενημέρωση', one: 'Ενημερώθηκε ${count} επεισόδιο', other: 'Ενημερώθηκαν ${count} επεισόδια')}";
-
-  static String m36(version) => "Έκδοση: ${version}";
-
-  static String m37(count) => "";
-
-  static String m38(count) => "";
+  static String m38(version) =>
+      "Έκδοση: ${version}";
+  static String m39(count) =>
+      "${Intl.plural(count, zero: '${count} εβδομάδες', one: '${count} εβδομάδα', other: '${count} εβδομάδες')}";
+  static String m40(count) =>
+      "${Intl.plural(count, zero: '${count} χρόνια', one: '${count} χρόνος', other: '${count} χρόνια')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "aboutDes": MessageLookupByLibrary.simpleMessage(""),
+    "aboutDes": MessageLookupByLibrary.simpleMessage("Το Tsacdop-Fork είναι μια κομψή και προσαρμόσιμη εφαρμογή podcast φτιαγμένη με Flutter."),
     "add": MessageLookupByLibrary.simpleMessage("Προσθήκη"),
     "addEpisodeGroup": m0,
     "addNewEpisodeAll": m1,
-    "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage(
-      "Προσθήκη νέων επεισοδίων σε λίστα",
-    ),
-    "addSomeGroups": MessageLookupByLibrary.simpleMessage(
-      "Πρόσθεσε μερικές ομάδες",
-    ),
-    "after": MessageLookupByLibrary.simpleMessage(""),
+    "addNewEpisodeTooltip": MessageLookupByLibrary.simpleMessage("Προσθήκη νέων επεισοδίων σε λίστα"),
+    "addSomeGroups": MessageLookupByLibrary.simpleMessage("Πρόσθεσε μερικές ομάδες"),
+    "after": MessageLookupByLibrary.simpleMessage("Μετά"),
     "all": MessageLookupByLibrary.simpleMessage("Όλα"),
-    "apiSearch": MessageLookupByLibrary.simpleMessage(""),
+    "apiSearch": MessageLookupByLibrary.simpleMessage("Αναζήτηση API"),
     "autoDownload": MessageLookupByLibrary.simpleMessage("Αυτόματη λήψη"),
     "back": MessageLookupByLibrary.simpleMessage("Πίσω"),
-    "before": MessageLookupByLibrary.simpleMessage(""),
-    "between": MessageLookupByLibrary.simpleMessage(""),
+    "batchDelete": MessageLookupByLibrary.simpleMessage("Διαγραφή"),
+    "batchDownload": MessageLookupByLibrary.simpleMessage("Λήψη"),
+    "batchPause": MessageLookupByLibrary.simpleMessage("Παύση"),
+    "batchResume": MessageLookupByLibrary.simpleMessage("Συνέχιση"),
+    "before": MessageLookupByLibrary.simpleMessage("Πριν"),
+    "between": MessageLookupByLibrary.simpleMessage("Μεταξύ"),
     "boostVolume": MessageLookupByLibrary.simpleMessage("Ενίσχυση έντασης"),
     "buffering": MessageLookupByLibrary.simpleMessage("Φόρτωση"),
     "cancel": MessageLookupByLibrary.simpleMessage("ΑΚΥΡΩΣΗ"),
-    "capitalDefault": MessageLookupByLibrary.simpleMessage(""),
-    "cellularConfirm": MessageLookupByLibrary.simpleMessage(
-      "Προειδοποίηση χρήσης δεδομένων",
-    ),
-    "cellularConfirmDes": MessageLookupByLibrary.simpleMessage(
-      "Είσαι σίγουρος/η πως θες να κάνεις χρήση δεδομένων για τη λήψη;",
-    ),
+    "capitalDefault": MessageLookupByLibrary.simpleMessage("Προεπιλογή"),
+    "cellularConfirm": MessageLookupByLibrary.simpleMessage("Προειδοποίηση χρήσης δεδομένων"),
+    "cellularConfirmDes": MessageLookupByLibrary.simpleMessage("Είσαι σίγουρος/η πως θες να κάνεις χρήση δεδομένων για τη λήψη;"),
     "changeLayout": MessageLookupByLibrary.simpleMessage("Αλλαγή διάταξης"),
     "changelog": MessageLookupByLibrary.simpleMessage("Αλλαγές"),
     "chooseA": MessageLookupByLibrary.simpleMessage("Επέλεξε ένα"),
     "clear": MessageLookupByLibrary.simpleMessage("Εκάθαρση"),
     "clearAll": MessageLookupByLibrary.simpleMessage("Εκκαθάριση όλων"),
-    "close": MessageLookupByLibrary.simpleMessage(""),
+    "close": MessageLookupByLibrary.simpleMessage("Κλείσιμο"),
     "color": MessageLookupByLibrary.simpleMessage("Χρώμα"),
     "confirm": MessageLookupByLibrary.simpleMessage("ΕΠΙΒΕΒΑΙΩΣΗ"),
-    "confirmation": MessageLookupByLibrary.simpleMessage(""),
-    "contribute": MessageLookupByLibrary.simpleMessage(""),
+    "confirmation": MessageLookupByLibrary.simpleMessage("Επιβεβαίωση"),
+    "contribute": MessageLookupByLibrary.simpleMessage("Συνεισφορά"),
     "createNewPlaylist": MessageLookupByLibrary.simpleMessage("Νέα λίστα"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Σκοτεινό θέμα"),
     "daysAgo": m2,
     "daysCount": m3,
-    "defaultQueueReminder": MessageLookupByLibrary.simpleMessage(
-      "Αυτή είναι η προκαθορισμένη ουρά, δεν μπορεί να αφαιρεθεί.",
-    ),
-    "defaultSearchEngine": MessageLookupByLibrary.simpleMessage(
-      "Προκαθορισμένη μηχανή αναζήτησης podcast",
-    ),
-    "defaultSearchEngineDes": MessageLookupByLibrary.simpleMessage(
-      "Επέλεξε την προκαθορισμένη μηχανή αναζήτησης podcast",
-    ),
+    "defaultQueueReminder": MessageLookupByLibrary.simpleMessage("Αυτή είναι η προκαθορισμένη ουρά, δεν μπορεί να αφαιρεθεί."),
+    "defaultSearchEngine": MessageLookupByLibrary.simpleMessage("Προκαθορισμένη μηχανή αναζήτησης podcast"),
+    "defaultSearchEngineDes": MessageLookupByLibrary.simpleMessage("Επέλεξε την προκαθορισμένη μηχανή αναζήτησης podcast"),
     "delete": MessageLookupByLibrary.simpleMessage("Διαγραφή"),
-    "deleted": MessageLookupByLibrary.simpleMessage(""),
-    "deletedEpisodeDesc": MessageLookupByLibrary.simpleMessage(""),
-    "deletedPodcastDesc": MessageLookupByLibrary.simpleMessage(""),
-    "deselectAll": MessageLookupByLibrary.simpleMessage(""),
-    "details": MessageLookupByLibrary.simpleMessage(""),
+    "deleteLogs": MessageLookupByLibrary.simpleMessage("Διαγραφή αρχείων καταγραφής"),
+    "deleted": MessageLookupByLibrary.simpleMessage("Διαγράφηκε"),
+    "deletedEpisodeDesc": MessageLookupByLibrary.simpleMessage("Αυτό το επεισόδιο διαγράφηκε από τη βάση δεδομένων"),
+    "deletedPodcastDesc": MessageLookupByLibrary.simpleMessage("Αυτό το podcast διαγράφηκε από τη βάση δεδομένων"),
+    "deselectAll": MessageLookupByLibrary.simpleMessage("Αποεπιλογή όλων"),
+    "details": MessageLookupByLibrary.simpleMessage("Λεπτομέρειες"),
     "developer": MessageLookupByLibrary.simpleMessage("Προγραμματιστής"),
-    "developerOriginal": MessageLookupByLibrary.simpleMessage(""),
-    "deviceStorage": MessageLookupByLibrary.simpleMessage(""),
-    "disabled": MessageLookupByLibrary.simpleMessage(""),
+    "developerOriginal": MessageLookupByLibrary.simpleMessage("Αρχικός προγραμματιστής"),
+    "deviceId": MessageLookupByLibrary.simpleMessage("Αναγνωριστικό συσκευής"),
+    "deviceName": MessageLookupByLibrary.simpleMessage("Όνομα συσκευής"),
+    "deviceStorage": MessageLookupByLibrary.simpleMessage("Αποθηκευτικός χώρος συσκευής"),
+    "disabled": MessageLookupByLibrary.simpleMessage("Απενεργοποιημένο"),
     "dismiss": MessageLookupByLibrary.simpleMessage("Παράβλεψη"),
-    "displayVersion": MessageLookupByLibrary.simpleMessage(""),
+    "displayVersion": MessageLookupByLibrary.simpleMessage("Έκδοση"),
+    "donate": MessageLookupByLibrary.simpleMessage("Δωρεά"),
     "done": MessageLookupByLibrary.simpleMessage("Έγινε"),
     "download": MessageLookupByLibrary.simpleMessage("Λήψεις"),
-    "downloadDate": MessageLookupByLibrary.simpleMessage(""),
-    "downloadRemovedToast": MessageLookupByLibrary.simpleMessage(
-      "Η λήψη αφαιρέθηκε",
-    ),
+    "downloadDate": MessageLookupByLibrary.simpleMessage("Ημερομηνία λήψης"),
+    "downloadDirectoryEpisodes": m4,
+    "downloadRemovedToast": MessageLookupByLibrary.simpleMessage("Η λήψη αφαιρέθηκε"),
     "downloadStart": MessageLookupByLibrary.simpleMessage("Λήψη"),
+    "downloadTabAvailable": MessageLookupByLibrary.simpleMessage("Διαθέσιμα"),
+    "downloadTabDownloaded": MessageLookupByLibrary.simpleMessage("Ληφθέντα και εργασίες"),
     "downloaded": MessageLookupByLibrary.simpleMessage("Έγινε λήψη"),
-    "downloading": MessageLookupByLibrary.simpleMessage(""),
-    "duration": MessageLookupByLibrary.simpleMessage(""),
-    "editGroupName": MessageLookupByLibrary.simpleMessage(
-      "Επεξεργασία ονόματος ομάδας",
-    ),
+    "downloading": MessageLookupByLibrary.simpleMessage("Λήψη σε εξέλιξη"),
+    "duration": MessageLookupByLibrary.simpleMessage("Διάρκεια"),
+    "editGroupName": MessageLookupByLibrary.simpleMessage("Επεξεργασία ονόματος ομάδας"),
     "endOfEpisode": MessageLookupByLibrary.simpleMessage("Τέλος επεισοδίου"),
-    "episode": m4,
-    "fastForward": MessageLookupByLibrary.simpleMessage(
-      "Γρήγορο γύρισμα μπροστά",
-    ),
+    "episode": m5,
+    "exportSyncLogs": MessageLookupByLibrary.simpleMessage("Εξαγωγή αρχείων συγχρονισμού"),
+    "fastForward": MessageLookupByLibrary.simpleMessage("Γρήγορο γύρισμα μπροστά"),
     "fastRewind": MessageLookupByLibrary.simpleMessage("Γρήγορο γύρισμα πίσω "),
-    "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage(
-      "Πάτα για να επεξεργαστείς την ομάδα",
-    ),
-    "featureDiscoveryEditGroupDes": MessageLookupByLibrary.simpleMessage(
-      "Εδώ μπορείς να αλλάξεις το όνομα της ομάδας ή να τη διαγράψεις, αλλά η Αρχική ομάδα δε μπορεί να επεξεργασθεί ή να διαγραφεί",
-    ),
-    "featureDiscoveryEpisode": MessageLookupByLibrary.simpleMessage(
-      "Προβολή επεισοδίου",
-    ),
-    "featureDiscoveryEpisodeDes": MessageLookupByLibrary.simpleMessage(
-      "Πάτα παρατεταμένα για να παίξεις το επεισόδιο ή να το προσθέσεις σε λίστα.",
-    ),
-    "featureDiscoveryEpisodeTitle": MessageLookupByLibrary.simpleMessage(
-      "Πάτα παρατεταμένα για να παίξεις το επεισόδιο τώρα",
-    ),
-    "featureDiscoveryGroup": MessageLookupByLibrary.simpleMessage(
-      "Πάτα για να προσθέσεις ομάδα",
-    ),
-    "featureDiscoveryGroupDes": MessageLookupByLibrary.simpleMessage(
-      "Η Αρχική ομάδα είναι η προεπιλεγμένη ομάδα για νέα podcast. Μπορείς να φτιάξεις νέες ομάδες και να μετακινήσεις podcast σε αυτές, καθώς και να προσθέσεις podcast σε πολλαπλές ομάδες.",
-    ),
-    "featureDiscoveryGroupPodcast": MessageLookupByLibrary.simpleMessage(
-      "Πάτα παρατεταμένα για να ταξινομήσεις τα podcast",
-    ),
-    "featureDiscoveryGroupPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Πάτα για να δεις περισσότερες επιλογές, ή πάτα παρατεταμένα για να ταξινομήσεις τα podcast σε όμαδα.",
-    ),
-    "featureDiscoveryOMPL": MessageLookupByLibrary.simpleMessage(
-      "Πάτα για την εισαγωγή OPML",
-    ),
-    "featureDiscoveryOMPLDes": MessageLookupByLibrary.simpleMessage(
-      "Εδώ μπορείς να εισάγεις αρχεία OPML, να ανοίξεις ρυθμίσεις ή να ανανεώσεις όλα τα podcast με τη μία.",
-    ),
-    "featureDiscoveryPlaylist": MessageLookupByLibrary.simpleMessage(
-      "Πάτα για άνοιγμα λίστας",
-    ),
-    "featureDiscoveryPlaylistDes": MessageLookupByLibrary.simpleMessage(
-      "Μπορείς να προσθέσεις επεισόδια σε λίστες από μόνος σου. Τα επεισόδια θα αφαιρούνται αυτόματα από τις λίστες αφού παιχτούν.",
-    ),
-    "featureDiscoveryPodcast": MessageLookupByLibrary.simpleMessage(
-      "Προβολή podcast",
-    ),
-    "featureDiscoveryPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Πάτα στο Προβολή Όλων για να προσθέσεις ομάδες ή να διαχειριστείς τα podcast.",
-    ),
-    "featureDiscoveryPodcastTitle": MessageLookupByLibrary.simpleMessage(
-      "Σκρόλαρε κάθετα για εναλλαγή μεταξύ ομάδων",
-    ),
-    "featureDiscoverySearch": MessageLookupByLibrary.simpleMessage(
-      "Πάτα για αναζήτηση podcast",
-    ),
-    "featureDiscoverySearchDes": MessageLookupByLibrary.simpleMessage(
-      "Μπορείς να αναζητήσεις με το τίτλο του podcast, λέξη κλειδί, ή να κάνεις χρήση ενός συνδέσμου RSS για να εγγραφείς σε ένα νέο podacast.",
-    ),
+    "featureDiscoveryEditGroup": MessageLookupByLibrary.simpleMessage("Πάτα για να επεξεργαστείς την ομάδα"),
+    "featureDiscoveryEditGroupDes": MessageLookupByLibrary.simpleMessage("Εδώ μπορείς να αλλάξεις το όνομα της ομάδας ή να τη διαγράψεις, αλλά η Αρχική ομάδα δε μπορεί να επεξεργασθεί ή να διαγραφεί"),
+    "featureDiscoveryEpisode": MessageLookupByLibrary.simpleMessage("Προβολή επεισοδίου"),
+    "featureDiscoveryEpisodeDes": MessageLookupByLibrary.simpleMessage("Πάτα παρατεταμένα για να παίξεις το επεισόδιο ή να το προσθέσεις σε λίστα."),
+    "featureDiscoveryEpisodeTitle": MessageLookupByLibrary.simpleMessage("Πάτα παρατεταμένα για να παίξεις το επεισόδιο τώρα"),
+    "featureDiscoveryGroup": MessageLookupByLibrary.simpleMessage("Πάτα για να προσθέσεις ομάδα"),
+    "featureDiscoveryGroupDes": MessageLookupByLibrary.simpleMessage("Η Αρχική ομάδα είναι η προεπιλεγμένη ομάδα για νέα podcast. Μπορείς να φτιάξεις νέες ομάδες και να μετακινήσεις podcast σε αυτές, καθώς και να προσθέσεις podcast σε πολλαπλές ομάδες."),
+    "featureDiscoveryGroupPodcast": MessageLookupByLibrary.simpleMessage("Πάτα παρατεταμένα για να ταξινομήσεις τα podcast"),
+    "featureDiscoveryGroupPodcastDes": MessageLookupByLibrary.simpleMessage("Πάτα για να δεις περισσότερες επιλογές, ή πάτα παρατεταμένα για να ταξινομήσεις τα podcast σε όμαδα."),
+    "featureDiscoveryOMPL": MessageLookupByLibrary.simpleMessage("Πάτα για την εισαγωγή OPML"),
+    "featureDiscoveryOMPLDes": MessageLookupByLibrary.simpleMessage("Εδώ μπορείς να εισάγεις αρχεία OPML, να ανοίξεις ρυθμίσεις ή να ανανεώσεις όλα τα podcast με τη μία."),
+    "featureDiscoveryPlaylist": MessageLookupByLibrary.simpleMessage("Πάτα για άνοιγμα λίστας"),
+    "featureDiscoveryPlaylistDes": MessageLookupByLibrary.simpleMessage("Μπορείς να προσθέσεις επεισόδια σε λίστες από μόνος σου. Τα επεισόδια θα αφαιρούνται αυτόματα από τις λίστες αφού παιχτούν."),
+    "featureDiscoveryPodcast": MessageLookupByLibrary.simpleMessage("Προβολή podcast"),
+    "featureDiscoveryPodcastDes": MessageLookupByLibrary.simpleMessage("Πάτα στο Προβολή Όλων για να προσθέσεις ομάδες ή να διαχειριστείς τα podcast."),
+    "featureDiscoveryPodcastTitle": MessageLookupByLibrary.simpleMessage("Σκρόλαρε κάθετα για εναλλαγή μεταξύ ομάδων"),
+    "featureDiscoverySearch": MessageLookupByLibrary.simpleMessage("Πάτα για αναζήτηση podcast"),
+    "featureDiscoverySearchDes": MessageLookupByLibrary.simpleMessage("Μπορείς να αναζητήσεις με το τίτλο του podcast, λέξη κλειδί, ή να κάνεις χρήση ενός συνδέσμου RSS για να εγγραφείς σε ένα νέο podacast."),
     "feedbackEmail": MessageLookupByLibrary.simpleMessage("Γράψε μου"),
     "feedbackGithub": MessageLookupByLibrary.simpleMessage("GitHub"),
-    "feedbackPlay": MessageLookupByLibrary.simpleMessage(
-      "Βαθμολόγηση στο PlayStore",
-    ),
-    "feedbackTelegram": MessageLookupByLibrary.simpleMessage(
-      "Συμμετοχή στην ομάδα",
-    ),
+    "feedbackPlay": MessageLookupByLibrary.simpleMessage("Βαθμολόγηση στο PlayStore"),
+    "feedbackTelegram": MessageLookupByLibrary.simpleMessage("Συμμετοχή στην ομάδα"),
     "filter": MessageLookupByLibrary.simpleMessage("Φίλτρο"),
-    "filterType": m5,
+    "filterType": m6,
     "fontStyle": MessageLookupByLibrary.simpleMessage("Στιλ γραμματοσειράς"),
     "fonts": MessageLookupByLibrary.simpleMessage("Γραμματοσειρές"),
-    "forward": MessageLookupByLibrary.simpleMessage(""),
-    "from": m6,
-    "getStarted": MessageLookupByLibrary.simpleMessage(""),
-    "getStartedDes": m7,
-    "globallyDisabled": MessageLookupByLibrary.simpleMessage(""),
+    "forward": MessageLookupByLibrary.simpleMessage("Μπροστά"),
+    "from": m7,
+    "fullSync": MessageLookupByLibrary.simpleMessage("Πλήρης συγχρονισμός"),
+    "fullSyncDes": MessageLookupByLibrary.simpleMessage("Αν προκύψει σφάλμα κατά τον συγχρονισμό"),
+    "getStarted": MessageLookupByLibrary.simpleMessage("Ξεκινήστε"),
+    "getStartedDes": m8,
+    "globallyDisabled": MessageLookupByLibrary.simpleMessage("Απενεργοποιημένο καθολικά"),
     "goodNight": MessageLookupByLibrary.simpleMessage("Καληνύχτα"),
-    "gpodderLoginDes": MessageLookupByLibrary.simpleMessage(
-      "Συγχαρητήρια! Έχετε συνδέσει το gpodder.net λογαριασμό σας με επιτυχία. Το Tsacdop θα συγχρονίσει αυτόματα τις εγγραφές στη συσκευή σας με το gpodder.net λογαριασμό σας.",
-    ),
+    "gpodderLoginDes": MessageLookupByLibrary.simpleMessage("Συγχαρητήρια! Έχετε συνδέσει το gpodder.net λογαριασμό σας με επιτυχία. Το Tsacdop θα συγχρονίσει αυτόματα τις εγγραφές στη συσκευή σας με το gpodder.net λογαριασμό σας."),
+    "gpodderStatusFailed": MessageLookupByLibrary.simpleMessage("Αποτυχία"),
+    "gpodderStatusSucceeded": MessageLookupByLibrary.simpleMessage("Επιτυχία"),
+    "gpodderStatusUnauthorized": MessageLookupByLibrary.simpleMessage("Μη εξουσιοδοτημένο"),
+    "gpodderStatusUnknown": MessageLookupByLibrary.simpleMessage("Άγνωστο"),
     "groupExisted": MessageLookupByLibrary.simpleMessage("Η ομάδα υπάρχει ήδη"),
-    "groupRemoveConfirm": MessageLookupByLibrary.simpleMessage(
-      "Είσαι σίγουρος/η πως θες να διαγράψεις αυτή την ομάδα; Τα Podcast θα μεταφερθούν στην Αρχική ομάδα.",
-    ),
-    "groups": m8,
-    "haptics": MessageLookupByLibrary.simpleMessage(""),
-    "hapticsDes": MessageLookupByLibrary.simpleMessage(""),
-    "hideListenedSetting": MessageLookupByLibrary.simpleMessage(
-      "Απόκρυψη ακουσμένων",
-    ),
-    "hidePodcastDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Απόκρυψη ανακάλυψης podcast",
-    ),
-    "hidePodcastDiscoveryDes": MessageLookupByLibrary.simpleMessage(
-      "Απόκρυψη ανακάλυψης podcast από τη σελίδα αναζήτησης",
-    ),
+    "groupRemoveConfirm": MessageLookupByLibrary.simpleMessage("Είσαι σίγουρος/η πως θες να διαγράψεις αυτή την ομάδα; Τα Podcast θα μεταφερθούν στην Αρχική ομάδα."),
+    "groups": m9,
+    "haptics": MessageLookupByLibrary.simpleMessage("Απτική ανάδραση"),
+    "hapticsDes": MessageLookupByLibrary.simpleMessage("Ενεργοποίηση δόνησης και ρύθμιση έντασης. (Απαιτεί υποστήριξη συσκευής)"),
+    "hideListenedSetting": MessageLookupByLibrary.simpleMessage("Απόκρυψη ακουσμένων"),
+    "hidePodcastDiscovery": MessageLookupByLibrary.simpleMessage("Απόκρυψη ανακάλυψης podcast"),
+    "hidePodcastDiscoveryDes": MessageLookupByLibrary.simpleMessage("Απόκρυψη ανακάλυψης podcast από τη σελίδα αναζήτησης"),
     "homeGroupsSeeAll": MessageLookupByLibrary.simpleMessage("Προβολή όλων"),
     "homeMenuPlaylist": MessageLookupByLibrary.simpleMessage("Λίστα"),
-    "homeSubMenuSortBy": MessageLookupByLibrary.simpleMessage(
-      "Ταξινόμηση κατά",
-    ),
+    "homeSubMenuSortBy": MessageLookupByLibrary.simpleMessage("Ταξινόμηση κατά"),
     "homeTabMenuFavotite": MessageLookupByLibrary.simpleMessage("Αγαπημένα"),
     "homeTabMenuRecent": MessageLookupByLibrary.simpleMessage("Πρόσφατο"),
     "homeToprightMenuAbout": MessageLookupByLibrary.simpleMessage("Σχετικά με"),
-    "homeToprightMenuImportOMPL": MessageLookupByLibrary.simpleMessage(
-      "Εισαγωγή OPML",
-    ),
-    "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage(
-      "Ανανέωση όλων",
-    ),
-    "hostedOn": m9,
-    "hoursAgo": m10,
-    "hoursCount": m11,
+    "homeToprightMenuImportOMPL": MessageLookupByLibrary.simpleMessage("Εισαγωγή OPML"),
+    "homeToprightMenuRefreshAll": MessageLookupByLibrary.simpleMessage("Ανανέωση όλων"),
+    "hostedOn": m10,
+    "hoursAgo": m11,
+    "hoursCount": m12,
     "import": MessageLookupByLibrary.simpleMessage("Εισαγωγή"),
-    "importingOpml": MessageLookupByLibrary.simpleMessage(""),
-    "interaction": MessageLookupByLibrary.simpleMessage(""),
-    "intergateWith": m12,
-    "introFourthPage": MessageLookupByLibrary.simpleMessage(
-      "Πάτα παρατεταμένα στο επεισόδιο για γρήγορες ενέργειες.",
-    ),
-    "introSecondPage": MessageLookupByLibrary.simpleMessage(
-      "Ανακάλυψε podcast μέσω αναζήτησης ή εισαγωγής αρχείου OPML.",
-    ),
-    "introThirdPage": MessageLookupByLibrary.simpleMessage(
-      "Μπορείς να φτιάξεις μία ομάδα για podcast.",
-    ),
-    "invalidName": MessageLookupByLibrary.simpleMessage(
-      "Εσφαλμένο όνομα χρήστη",
-    ),
-    "keepAndroidOpen": MessageLookupByLibrary.simpleMessage(""),
-    "keepAndroidOpenDes": MessageLookupByLibrary.simpleMessage(""),
+    "importingOpml": MessageLookupByLibrary.simpleMessage("Εισαγωγή αρχείου OPML."),
+    "interaction": MessageLookupByLibrary.simpleMessage("Αλληλεπίδραση"),
+    "intergateWith": m13,
+    "introFourthPage": MessageLookupByLibrary.simpleMessage("Πάτα παρατεταμένα στο επεισόδιο για γρήγορες ενέργειες."),
+    "introSecondPage": MessageLookupByLibrary.simpleMessage("Ανακάλυψε podcast μέσω αναζήτησης ή εισαγωγής αρχείου OPML."),
+    "introThirdPage": MessageLookupByLibrary.simpleMessage("Μπορείς να φτιάξεις μία ομάδα για podcast."),
+    "invalidName": MessageLookupByLibrary.simpleMessage("Εσφαλμένο όνομα χρήστη"),
+    "keepAndroidOpen": MessageLookupByLibrary.simpleMessage("Η Google θέλει να ελέγχει ποιες εφαρμογές μπορείτε να εγκαταστήσετε στο τηλέφωνό σας."),
+    "keepAndroidOpenDes": MessageLookupByLibrary.simpleMessage("Μάθετε περισσότερα στο keepandroidopen.org."),
     "lastUpdate": MessageLookupByLibrary.simpleMessage("Τελευταία ενημέρωση"),
     "later": MessageLookupByLibrary.simpleMessage("Αργότερα"),
     "lightMode": MessageLookupByLibrary.simpleMessage("Φωτεινό θέμα"),
     "like": MessageLookupByLibrary.simpleMessage("Μου Αρέσει"),
     "likeDate": MessageLookupByLibrary.simpleMessage("Ημερομηνία αγαπημένου"),
     "liked": MessageLookupByLibrary.simpleMessage("Συνδεδεμένο"),
+    "link": MessageLookupByLibrary.simpleMessage("Σύνδεσμος"),
     "listen": MessageLookupByLibrary.simpleMessage("Άκουσε"),
     "listened": MessageLookupByLibrary.simpleMessage("Ακουσμένο"),
-    "loadAllSelected": MessageLookupByLibrary.simpleMessage(""),
+    "loadAllSelected": MessageLookupByLibrary.simpleMessage("Φόρτωση όλων των επιλεγμένων"),
     "loadMore": MessageLookupByLibrary.simpleMessage("Περισσότερα"),
-    "loading": MessageLookupByLibrary.simpleMessage(""),
-    "localEpisodeDescription": m13,
-    "localFolder": MessageLookupByLibrary.simpleMessage(""),
-    "localFolderDescription": MessageLookupByLibrary.simpleMessage(""),
-    "localizationWeblate": MessageLookupByLibrary.simpleMessage(""),
-    "loggedInAs": m14,
+    "loading": MessageLookupByLibrary.simpleMessage("Φόρτωση"),
+    "localEpisodeDescription": m14,
+    "localFolder": MessageLookupByLibrary.simpleMessage("Τοπικός φάκελος"),
+    "localFolderDescription": MessageLookupByLibrary.simpleMessage("Εικονικό podcast που συγκεντρώνει εισαγόμενα τοπικά αρχεία ήχου."),
+    "localizationWeblate": MessageLookupByLibrary.simpleMessage("Μπορείτε να συνεισφέρετε στη μετάφραση της εφαρμογής στο Weblate."),
+    "loggedInAs": m15,
     "login": MessageLookupByLibrary.simpleMessage("Σύνδεση"),
     "loginFailed": MessageLookupByLibrary.simpleMessage("Αποτυχία σύνδεσης"),
     "logout": MessageLookupByLibrary.simpleMessage("Αποσύνδεση"),
+    "logoutSuccessfully": MessageLookupByLibrary.simpleMessage("Επιτυχής αποσύνδεση"),
+    "manageSubscriptionsOnline": MessageLookupByLibrary.simpleMessage("Διαχείριση συνδρομών online"),
     "mark": MessageLookupByLibrary.simpleMessage("Επισήμανση"),
-    "markConfirm": MessageLookupByLibrary.simpleMessage(
-      "Επιβεβαίωση επισήμανσης",
-    ),
-    "markConfirmContent": MessageLookupByLibrary.simpleMessage(
-      "Επιβεβαίωση επισήμανσης όλων των επεισοδίων ως ακουσμένα;",
-    ),
-    "markListened": MessageLookupByLibrary.simpleMessage(
-      "Επισήμανση ως ακουσμένου",
-    ),
-    "markNotListened": MessageLookupByLibrary.simpleMessage(
-      "Επισήμανση ως μη ακουσμένου",
-    ),
+    "markConfirm": MessageLookupByLibrary.simpleMessage("Επιβεβαίωση επισήμανσης"),
+    "markConfirmContent": MessageLookupByLibrary.simpleMessage("Επιβεβαίωση επισήμανσης όλων των επεισοδίων ως ακουσμένα;"),
+    "markListened": MessageLookupByLibrary.simpleMessage("Επισήμανση ως ακουσμένου"),
+    "markNotListened": MessageLookupByLibrary.simpleMessage("Επισήμανση ως μη ακουσμένου"),
     "menu": MessageLookupByLibrary.simpleMessage("Μενού"),
     "menuAllPodcasts": MessageLookupByLibrary.simpleMessage("Όλα τα podcast"),
-    "menuMarkAllListened": MessageLookupByLibrary.simpleMessage(
-      "Επισήμανση όλων ως ακουσμένων",
-    ),
+    "menuMarkAllListened": MessageLookupByLibrary.simpleMessage("Επισήμανση όλων ως ακουσμένων"),
     "menuViewRSS": MessageLookupByLibrary.simpleMessage("Επίσκεψη RSS feed"),
     "menuVisitSite": MessageLookupByLibrary.simpleMessage("Επίσκεψη Ιστοτόπου"),
-    "minsAgo": m15,
-    "minsCount": m16,
-    "mobileData": MessageLookupByLibrary.simpleMessage(""),
-    "monthsCount": m17,
-    "moreOptions": MessageLookupByLibrary.simpleMessage(""),
+    "minsAgo": m16,
+    "minsCount": m17,
+    "mobileData": MessageLookupByLibrary.simpleMessage("Δεδομένα κινητής τηλεφωνίας"),
+    "monthsCount": m18,
+    "moreOptions": MessageLookupByLibrary.simpleMessage("Περισσότερες επιλογές"),
     "network": MessageLookupByLibrary.simpleMessage("Δίκτυο"),
-    "networkErrorDNS": MessageLookupByLibrary.simpleMessage(""),
-    "neverAutoUpdate": MessageLookupByLibrary.simpleMessage(
-      "Απενεργοποίηση αυτόματων ενημερώσεων",
-    ),
-    "neverAutoUpdateDes": MessageLookupByLibrary.simpleMessage(""),
+    "networkErrorDNS": MessageLookupByLibrary.simpleMessage("Σφάλμα δικτύου (πρόβλημα DNS)"),
+    "neverAutoUpdate": MessageLookupByLibrary.simpleMessage("Απενεργοποίηση αυτόματων ενημερώσεων"),
+    "neverAutoUpdateDes": MessageLookupByLibrary.simpleMessage("Το podcast μπορεί να συγχρονιστεί μεμονωμένα."),
     "newGroup": MessageLookupByLibrary.simpleMessage("Δημιουργία νέας ομάδας"),
-    "newPlain": MessageLookupByLibrary.simpleMessage(""),
-    "newPlaylist": MessageLookupByLibrary.simpleMessage(""),
+    "newPlain": MessageLookupByLibrary.simpleMessage("Νέο"),
+    "newPlaylist": MessageLookupByLibrary.simpleMessage("Νέα λίστα αναπαραγωγής"),
     "newestFirst": MessageLookupByLibrary.simpleMessage("Νεότερα πρώτα"),
     "next": MessageLookupByLibrary.simpleMessage("Επόμενο"),
-    "noEpisodesFound": MessageLookupByLibrary.simpleMessage(""),
-    "noPodcastGroup": MessageLookupByLibrary.simpleMessage(
-      "Κανένα podcast σε αυτή την ομάδα",
-    ),
-    "noShownote": MessageLookupByLibrary.simpleMessage(
-      "Δεν υπάρχουν διαθέσιμες σημειώσεις σόου για αυτό το επεισόδιο.",
-    ),
-    "none": MessageLookupByLibrary.simpleMessage(""),
-    "notificaitonFatch": m18,
-    "notificationAddingGroups": MessageLookupByLibrary.simpleMessage(""),
-    "notificationNetworkError": m19,
-    "notificationSubscribe": m20,
-    "notificationSubscribeExisted": m21,
-    "notificationSubscribing": MessageLookupByLibrary.simpleMessage(""),
-    "notificationSuccess": m22,
-    "notificationUpdate": m23,
-    "notificationUpdateError": m24,
+    "noEpisodesFound": MessageLookupByLibrary.simpleMessage("Δεν βρέθηκαν επεισόδια με τα επιλεγμένα φίλτρα"),
+    "noPodcastGroup": MessageLookupByLibrary.simpleMessage("Κανένα podcast σε αυτή την ομάδα"),
+    "noShownote": MessageLookupByLibrary.simpleMessage("Δεν υπάρχουν διαθέσιμες σημειώσεις σόου για αυτό το επεισόδιο."),
+    "none": MessageLookupByLibrary.simpleMessage("Κανένα"),
+    "notificaitonFatch": m19,
+    "notificationAddingGroups": MessageLookupByLibrary.simpleMessage("Προσθήκη και οργάνωση ομάδων."),
+    "notificationNetworkError": m20,
+    "notificationSubscribe": m21,
+    "notificationSubscribeExisted": m22,
+    "notificationSubscribing": MessageLookupByLibrary.simpleMessage("Εγγραφή σε podcast."),
+    "notificationSuccess": m23,
+    "notificationUpdate": m24,
+    "notificationUpdateError": m25,
     "oldestFirst": MessageLookupByLibrary.simpleMessage("Παλιότερα πρώτα"),
-    "opmlFile": MessageLookupByLibrary.simpleMessage(""),
-    "passwdRequired": MessageLookupByLibrary.simpleMessage(
-      "Ο κωδικός πρόσβασης είναι υποχρεωτικός",
-    ),
+    "opmlFile": MessageLookupByLibrary.simpleMessage("Αρχείο OPML"),
+    "passwdRequired": MessageLookupByLibrary.simpleMessage("Ο κωδικός πρόσβασης είναι υποχρεωτικός"),
     "password": MessageLookupByLibrary.simpleMessage("Κωδικός πρόσβασης"),
     "pause": MessageLookupByLibrary.simpleMessage("Παύση"),
+    "pauseAll": MessageLookupByLibrary.simpleMessage("Παύση όλων"),
+    "pickButton": m26,
     "play": MessageLookupByLibrary.simpleMessage("Αναπαραγωγή"),
     "playNext": MessageLookupByLibrary.simpleMessage("Επόμενο"),
-    "playNextDes": MessageLookupByLibrary.simpleMessage(
-      "Προσθήκη επεισοδίου στη κορυφή της λίστας",
-    ),
+    "playNextDes": MessageLookupByLibrary.simpleMessage("Προσθήκη επεισοδίου στη κορυφή της λίστας"),
     "playback": MessageLookupByLibrary.simpleMessage("Έλεγχος αναπαραγωγής "),
     "player": MessageLookupByLibrary.simpleMessage("Προβολή αναπαραγωγής"),
     "playerHeightMed": MessageLookupByLibrary.simpleMessage("Μέτριο"),
     "playerHeightShort": MessageLookupByLibrary.simpleMessage("Χαμηλό"),
     "playerHeightTall": MessageLookupByLibrary.simpleMessage("Ψηλό"),
     "playing": MessageLookupByLibrary.simpleMessage("Αναπαραγωγή σε εξέλιξη "),
-    "playlistExists": MessageLookupByLibrary.simpleMessage(""),
-    "playlistNameEmpty": MessageLookupByLibrary.simpleMessage(
-      "Το όνομα λίστας είναι κενό",
-    ),
+    "playlistEmpty": MessageLookupByLibrary.simpleMessage("Η λίστα αναπαραγωγής είναι κενή"),
+    "playlistExists": MessageLookupByLibrary.simpleMessage("Η λίστα αναπαραγωγής υπάρχει ήδη"),
+    "playlistNameEmpty": MessageLookupByLibrary.simpleMessage("Το όνομα λίστας είναι κενό"),
+    "playlistOptionEmpty": MessageLookupByLibrary.simpleMessage("Κενή"),
+    "playlistOptionEmptyDes": MessageLookupByLibrary.simpleMessage("Προσθήκη επεισοδίων αργότερα"),
+    "playlistOptionLatest10": MessageLookupByLibrary.simpleMessage("10 νεότερα"),
+    "playlistOptionLatest10Des": MessageLookupByLibrary.simpleMessage("Προσθήκη των 10 νεότερων επεισοδίων"),
+    "playlistOptionLocalFolderDes": MessageLookupByLibrary.simpleMessage("Επιλογή τοπικού φακέλου"),
+    "playlistOptionRandom10": MessageLookupByLibrary.simpleMessage("10 τυχαία"),
+    "playlistOptionRandom10Des": MessageLookupByLibrary.simpleMessage("Προσθήκη 10 τυχαίων επεισοδίων"),
     "playlists": MessageLookupByLibrary.simpleMessage("Λίστες"),
     "plugins": MessageLookupByLibrary.simpleMessage("Πρόσθετα"),
-    "podcast": m25,
-    "podcastList": MessageLookupByLibrary.simpleMessage(""),
-    "podcastSubscribed": MessageLookupByLibrary.simpleMessage(
-      "Podcast εγγράφη",
-    ),
-    "popupMenuDownloadDes": MessageLookupByLibrary.simpleMessage(
-      "Λήψη επεισοδίου ",
-    ),
-    "popupMenuLaterDes": MessageLookupByLibrary.simpleMessage(
-      "Προσθήκη επεισοδίου σε λίστα",
-    ),
-    "popupMenuLikeDes": MessageLookupByLibrary.simpleMessage(
-      "Προσθήκη επεισοδίου στα αγαπημένα",
-    ),
-    "popupMenuMarkDes": MessageLookupByLibrary.simpleMessage(
-      "Επισήμανση επεισοδίου ως ακουσμένο",
-    ),
-    "popupMenuPlayDes": MessageLookupByLibrary.simpleMessage(
-      "Αναπαραγωγή επεισοδίου",
-    ),
-    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
-      "Πολιτική Απορρήτου ",
-    ),
-    "publishDate": MessageLookupByLibrary.simpleMessage(""),
-    "published": m26,
-    "publishedDaily": MessageLookupByLibrary.simpleMessage(
-      "Δημοσίευεται καθημερινά",
-    ),
-    "publishedMonthly": MessageLookupByLibrary.simpleMessage(
-      "Δημοσίευεται μηνιαία",
-    ),
-    "publishedWeekly": MessageLookupByLibrary.simpleMessage(
-      "Δημοσίευεται εβδομαδιαια",
-    ),
-    "publishedYearly": MessageLookupByLibrary.simpleMessage(
-      "Δημοσίευεται ετήσια",
-    ),
+    "podcast": m27,
+    "podcastList": MessageLookupByLibrary.simpleMessage("Λίστα podcast"),
+    "podcastSubscribed": MessageLookupByLibrary.simpleMessage("Podcast εγγράφη"),
+    "popupMenuDownloadDes": MessageLookupByLibrary.simpleMessage("Λήψη επεισοδίου "),
+    "popupMenuLaterDes": MessageLookupByLibrary.simpleMessage("Προσθήκη επεισοδίου σε λίστα"),
+    "popupMenuLikeDes": MessageLookupByLibrary.simpleMessage("Προσθήκη επεισοδίου στα αγαπημένα"),
+    "popupMenuMarkDes": MessageLookupByLibrary.simpleMessage("Επισήμανση επεισοδίου ως ακουσμένο"),
+    "popupMenuPlayDes": MessageLookupByLibrary.simpleMessage("Αναπαραγωγή επεισοδίου"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("Πολιτική Απορρήτου "),
+    "publishDate": MessageLookupByLibrary.simpleMessage("Ημερομηνία δημοσίευσης"),
+    "published": m28,
+    "publishedDaily": MessageLookupByLibrary.simpleMessage("Δημοσίευεται καθημερινά"),
+    "publishedMonthly": MessageLookupByLibrary.simpleMessage("Δημοσίευεται μηνιαία"),
+    "publishedWeekly": MessageLookupByLibrary.simpleMessage("Δημοσίευεται εβδομαδιαια"),
+    "publishedYearly": MessageLookupByLibrary.simpleMessage("Δημοσίευεται ετήσια"),
     "queue": MessageLookupByLibrary.simpleMessage("Ουρά"),
-    "random": MessageLookupByLibrary.simpleMessage(""),
-    "recoverSubscribe": MessageLookupByLibrary.simpleMessage(
-      "Ανάκτηση συνδρομής",
-    ),
+    "random": MessageLookupByLibrary.simpleMessage("Τυχαίο"),
+    "recoverSubscribe": MessageLookupByLibrary.simpleMessage("Ανάκτηση συνδρομής"),
     "refresh": MessageLookupByLibrary.simpleMessage("Ανανέωση"),
-    "refreshArtwork": MessageLookupByLibrary.simpleMessage(
-      "Ενημέρωση γραφικών",
-    ),
+    "refreshArtwork": MessageLookupByLibrary.simpleMessage("Ενημέρωση γραφικών"),
     "remove": MessageLookupByLibrary.simpleMessage("Αφαίρεση"),
-    "removeConfirm": MessageLookupByLibrary.simpleMessage(
-      "Επιβεβαίωση κατάργησης",
-    ),
-    "removeDownload": MessageLookupByLibrary.simpleMessage(""),
-    "removeNewMark": MessageLookupByLibrary.simpleMessage(
-      "Αφαίρεση επισήμανσης νέου",
-    ),
-    "removePodcastDes": MessageLookupByLibrary.simpleMessage(
-      "Είσαι σίγουρος/η πως θες να καταργήσεις την εγγραφή σου; ",
-    ),
-    "removedAt": m27,
-    "restartAppForEffect": MessageLookupByLibrary.simpleMessage(""),
-    "satellite": MessageLookupByLibrary.simpleMessage(""),
+    "removeConfirm": MessageLookupByLibrary.simpleMessage("Επιβεβαίωση κατάργησης"),
+    "removeDownload": MessageLookupByLibrary.simpleMessage("Αφαίρεση λήψης"),
+    "removeNewMark": MessageLookupByLibrary.simpleMessage("Αφαίρεση επισήμανσης νέου"),
+    "removePodcastDes": MessageLookupByLibrary.simpleMessage("Είσαι σίγουρος/η πως θες να καταργήσεις την εγγραφή σου; "),
+    "removedAt": m29,
+    "restartAppForEffect": MessageLookupByLibrary.simpleMessage("Επανεκκινήστε την εφαρμογή για εφαρμογή των αλλαγών."),
+    "resumeAll": MessageLookupByLibrary.simpleMessage("Συνέχιση όλων"),
+    "satellite": MessageLookupByLibrary.simpleMessage("Δορυφορικό"),
     "save": MessageLookupByLibrary.simpleMessage("Αποθήκευση"),
+    "saveLoggerLog": MessageLookupByLibrary.simpleMessage("Αποθήκευση αρχείου καταγραφής"),
     "schedule": MessageLookupByLibrary.simpleMessage("Πρόγραμμα"),
-    "scheduleDisabled": MessageLookupByLibrary.simpleMessage(""),
-    "scheduleTime": m28,
+    "scheduleDisabled": MessageLookupByLibrary.simpleMessage("Ο προγραμματισμός απενεργοποιήθηκε."),
+    "scheduleTime": m30,
     "search": MessageLookupByLibrary.simpleMessage("Αναζήτηση"),
-    "searchApi": MessageLookupByLibrary.simpleMessage(""),
-    "searchEngine": MessageLookupByLibrary.simpleMessage(""),
-    "searchEpisode": MessageLookupByLibrary.simpleMessage(
-      "Αναζήτηση επεισοδίου",
-    ),
-    "searchHelper": MessageLookupByLibrary.simpleMessage(
-      "Πληκτρολόγησε το όνομα του podcast, λέξεις κλειδιά ή το URL ενός feed.",
-    ),
-    "searchInstructions": MessageLookupByLibrary.simpleMessage(""),
-    "searchInvalidRss": MessageLookupByLibrary.simpleMessage(
-      "Εσφαλμένος σύνδεσμος RSS",
-    ),
+    "searchApi": MessageLookupByLibrary.simpleMessage("API αναζήτησης"),
+    "searchEngine": MessageLookupByLibrary.simpleMessage("Μηχανή αναζήτησης"),
+    "searchEpisode": MessageLookupByLibrary.simpleMessage("Αναζήτηση επεισοδίου"),
+    "searchHelper": MessageLookupByLibrary.simpleMessage("Πληκτρολόγησε το όνομα του podcast, λέξεις κλειδιά ή το URL ενός feed."),
+    "searchInstructions": MessageLookupByLibrary.simpleMessage("Εισαγάγετε URL RSS ή αναζητήστε ένα podcast για εγγραφή."),
+    "searchInvalidRss": MessageLookupByLibrary.simpleMessage("Εσφαλμένος σύνδεσμος RSS"),
     "searchPodcast": MessageLookupByLibrary.simpleMessage("Αναζήτηση podcast"),
-    "searchWeb": MessageLookupByLibrary.simpleMessage(""),
-    "secCount": m29,
-    "secondsAgo": m30,
-    "selectMode": MessageLookupByLibrary.simpleMessage(""),
-    "selected": m31,
+    "searchWeb": MessageLookupByLibrary.simpleMessage("Αναζήτηση ιστού"),
+    "secCount": m31,
+    "secondsAgo": m32,
+    "selectAll": MessageLookupByLibrary.simpleMessage("Επιλογή όλων"),
+    "selectMode": MessageLookupByLibrary.simpleMessage("Λειτουργία επιλογής"),
+    "selected": m33,
     "settingStorage": MessageLookupByLibrary.simpleMessage("Χώρος αποθήκευσης"),
     "settings": MessageLookupByLibrary.simpleMessage("Ρυθμίσεις"),
-    "settingsAccentColor": MessageLookupByLibrary.simpleMessage(
-      "Χρώμα έμφασης",
-    ),
-    "settingsAppIntro": MessageLookupByLibrary.simpleMessage(
-      "Εισαγωγή εφαρμογής",
-    ),
+    "settingsAccentColor": MessageLookupByLibrary.simpleMessage("Χρώμα έμφασης"),
+    "settingsAppIntro": MessageLookupByLibrary.simpleMessage("Εισαγωγή εφαρμογής"),
     "settingsAppearance": MessageLookupByLibrary.simpleMessage("Εμφάνιση"),
-    "settingsAppearanceDes": MessageLookupByLibrary.simpleMessage(
-      "Χρώματα και θέματα",
-    ),
-    "settingsAudioCache": MessageLookupByLibrary.simpleMessage(
-      "Προσωρινή μνήμη ήχου",
-    ),
-    "settingsAudioCacheDes": MessageLookupByLibrary.simpleMessage(
-      "Μέγιστο μέγεθος προσωρινής μνήμης ήχου",
-    ),
-    "settingsAutoDelete": MessageLookupByLibrary.simpleMessage(
-      "Αυτόματη διαγραφή λήψεων μετά από",
-    ),
-    "settingsAutoDeleteAfterPlayed": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteAfterTime": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteAfterTimeDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteDes": MessageLookupByLibrary.simpleMessage(
-      "Προεπιλογή 30 ημέρες",
-    ),
-    "settingsAutoDeleteOldestIfTotalAbove":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDeleteOldestIfTotalAboveDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownload": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadNewPodcast": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadNewPodcastDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsAutoDownloadOnForbidden": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoDownloadOnForbiddenDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsAutoPlayDes": MessageLookupByLibrary.simpleMessage(
-      "Αυτόματη αναπαραγωγή επόμενου επεισοδίου στη λίστα",
-    ),
-    "settingsAutoSync": MessageLookupByLibrary.simpleMessage(""),
-    "settingsAutoSyncDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackup": MessageLookupByLibrary.simpleMessage(
-      "Αντίγραφο ασφαλείας",
-    ),
-    "settingsBackupCategories": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupCategoriesDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupCategoriesImportDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupConfirmationDatabaseOverwrite":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupConfirmationDatabaseReset":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupConfirmationSettingsOverwrite":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupConfirmationSettingsReset":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabaseBackupFile": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupDatabaseBackupFileDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupDatabaseCategoriesDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsBackupDatabaseHistory": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabasePlaylists": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDatabasePodcasts": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupDes": MessageLookupByLibrary.simpleMessage(
-      "Αντίγραφο ασφαλείας δεδομένων εφαρμογής",
-    ),
-    "settingsBackupFile": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupLegacyFile": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupLegacyFileDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupPassword": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBackupPasswordDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsBoostVolume": MessageLookupByLibrary.simpleMessage(
-      "Επιπέδο ενίσχυσης έντασης",
-    ),
-    "settingsBoostVolumeDes": MessageLookupByLibrary.simpleMessage(
-      "Αλλαγή επιπέδου ενίσχυσης έντασης",
-    ),
-    "settingsColors": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDefaultFilterAndroidAuto": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsDefaultFilterAndroidAutoDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsDefaultFilters": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDefaultGrid": MessageLookupByLibrary.simpleMessage(
-      "Προεπιλεγμένη προβολή πλέγματος",
-    ),
-    "settingsDefaultGridDownload": MessageLookupByLibrary.simpleMessage(
-      "Καρτέλα λήψεων",
-    ),
-    "settingsDefaultGridFavorite": MessageLookupByLibrary.simpleMessage(
-      "Καρτέλα αγαπημένων",
-    ),
-    "settingsDefaultGridPodcast": MessageLookupByLibrary.simpleMessage(
-      "Σελίδα podcast",
-    ),
-    "settingsDefaultGridRecent": MessageLookupByLibrary.simpleMessage(
-      "Καρτέλα πρόσφατων",
-    ),
-    "settingsDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Ενεργοποίηση λειτουργιών ανακάλυψης",
-    ),
-    "settingsDiscoveryDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDownloadAskOnForbidden": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDownloadAskOnForbiddenDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsDownloadPosition": MessageLookupByLibrary.simpleMessage(
-      "Λήψη θέσης",
-    ),
-    "settingsDownloads": MessageLookupByLibrary.simpleMessage(""),
-    "settingsDownloadsDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsEpisodeManagement": MessageLookupByLibrary.simpleMessage(""),
-    "settingsExportDes": MessageLookupByLibrary.simpleMessage(
-      "Ρυθμίσεις εξαγωγής και εισαγωγής",
-    ),
-    "settingsFastForwardSec": MessageLookupByLibrary.simpleMessage(
-      "Δευτερολέπτα γυρίσματος μπροστά",
-    ),
-    "settingsFastForwardSecDes": MessageLookupByLibrary.simpleMessage(
-      "Αλλαγή δευτερολέπτων γυρίσματος μπροστά στη προβολή αναπαραγωγής",
-    ),
+    "settingsAppearanceDes": MessageLookupByLibrary.simpleMessage("Χρώματα και θέματα"),
+    "settingsAudioCache": MessageLookupByLibrary.simpleMessage("Προσωρινή μνήμη ήχου"),
+    "settingsAudioCacheDes": MessageLookupByLibrary.simpleMessage("Μέγιστο μέγεθος προσωρινής μνήμης ήχου"),
+    "settingsAutoDelete": MessageLookupByLibrary.simpleMessage("Αυτόματη διαγραφή λήψεων μετά από"),
+    "settingsAutoDeleteAfterPlayed": MessageLookupByLibrary.simpleMessage("Διαγραφή αναπαραγμένων λήψεων"),
+    "settingsAutoDeleteAfterTime": MessageLookupByLibrary.simpleMessage("Διαγραφή παλιών λήψεων"),
+    "settingsAutoDeleteAfterTimeDes": MessageLookupByLibrary.simpleMessage("Διαγραφή λήψεων παλαιότερων από..."),
+    "settingsAutoDeleteDes": MessageLookupByLibrary.simpleMessage("Προεπιλογή 30 ημέρες"),
+    "settingsAutoDeleteOldestIfTotalAbove": MessageLookupByLibrary.simpleMessage("Όριο χώρου λήψεων"),
+    "settingsAutoDeleteOldestIfTotalAboveDes": MessageLookupByLibrary.simpleMessage("Αν το συνολικό μέγεθος υπερβεί το όριο, θα διαγραφούν οι παλαιότερες λήψεις."),
+    "settingsAutoDownload": MessageLookupByLibrary.simpleMessage("Καθολική αυτόματη λήψη"),
+    "settingsAutoDownloadDes": MessageLookupByLibrary.simpleMessage("Λήψη νέων επεισοδίων μετά τον συγχρονισμό αν είναι ενεργή για το podcast."),
+    "settingsAutoDownloadNewPodcast": MessageLookupByLibrary.simpleMessage("Προεπιλεγμένη αυτόματη λήψη"),
+    "settingsAutoDownloadNewPodcastDes": MessageLookupByLibrary.simpleMessage("Ρύθμιση αυτόματης λήψης για νέες συνδρομές podcast."),
+    "settingsAutoDownloadOnForbidden": MessageLookupByLibrary.simpleMessage("Αυτόματη λήψη σε απαγορευμένες συνδέσεις"),
+    "settingsAutoDownloadOnForbiddenDes": MessageLookupByLibrary.simpleMessage("Αν απενεργοποιηθεί, οι αυτόματες λήψεις σε απαγορευμένες συνδέσεις θα παύονται αμέσως."),
+    "settingsAutoPlayDes": MessageLookupByLibrary.simpleMessage("Αυτόματη αναπαραγωγή επόμενου επεισοδίου στη λίστα"),
+    "settingsAutoSync": MessageLookupByLibrary.simpleMessage("Αυτόματος συγχρονισμός"),
+    "settingsAutoSyncDes": MessageLookupByLibrary.simpleMessage("Περιοδική ενημέρωση όλων των podcast στο παρασκήνιο."),
+    "settingsBackup": MessageLookupByLibrary.simpleMessage("Αντίγραφο ασφαλείας"),
+    "settingsBackupCategories": MessageLookupByLibrary.simpleMessage("Κατηγορίες"),
+    "settingsBackupCategoriesDes": MessageLookupByLibrary.simpleMessage("Κατηγορίες ρυθμίσεων για εξαγωγή, εισαγωγή ή επαναφορά."),
+    "settingsBackupCategoriesImportDes": MessageLookupByLibrary.simpleMessage("Κατηγορίες ρυθμίσεων για εισαγωγή."),
+    "settingsBackupConfirmationDatabaseOverwrite": MessageLookupByLibrary.simpleMessage("Είστε βέβαιοι ότι θέλετε να διαγράψετε τις επιλεγμένες κατηγορίες βάσης δεδομένων και να τις αντικαταστήσετε;"),
+    "settingsBackupConfirmationDatabaseReset": MessageLookupByLibrary.simpleMessage("Είστε βέβαιοι ότι θέλετε να επαναφέρετε τις επιλεγμένες κατηγορίες βάσης δεδομένων;"),
+    "settingsBackupConfirmationSettingsOverwrite": MessageLookupByLibrary.simpleMessage("Είστε βέβαιοι ότι θέλετε να αντικαταστήσετε τις τρέχουσες ρυθμίσεις;"),
+    "settingsBackupConfirmationSettingsReset": MessageLookupByLibrary.simpleMessage("Είστε βέβαιοι ότι θέλετε να επαναφέρετε τις επιλεγμένες ρυθμίσεις στις προεπιλογές;"),
+    "settingsBackupDatabase": MessageLookupByLibrary.simpleMessage("Βάση δεδομένων"),
+    "settingsBackupDatabaseBackupFile": MessageLookupByLibrary.simpleMessage("Αρχείο βάσης δεδομένων"),
+    "settingsBackupDatabaseBackupFileDes": MessageLookupByLibrary.simpleMessage("Εξαγωγή, εισαγωγή και επαναφορά δεδομένων εφαρμογής."),
+    "settingsBackupDatabaseCategoriesDes": MessageLookupByLibrary.simpleMessage("Κατηγορίες βάσης δεδομένων για εξαγωγή, εισαγωγή ή επαναφορά."),
+    "settingsBackupDatabaseHistory": MessageLookupByLibrary.simpleMessage("Ιστορικό αναπαραγωγής και συνδρομών"),
+    "settingsBackupDatabasePlaylists": MessageLookupByLibrary.simpleMessage("Λίστες αναπαραγωγής"),
+    "settingsBackupDatabasePodcasts": MessageLookupByLibrary.simpleMessage("Podcast, επεισόδια και ομάδες"),
+    "settingsBackupDes": MessageLookupByLibrary.simpleMessage("Αντίγραφο ασφαλείας δεδομένων εφαρμογής"),
+    "settingsBackupFile": MessageLookupByLibrary.simpleMessage("Αρχείο αντιγράφου ρυθμίσεων"),
+    "settingsBackupLegacyFile": MessageLookupByLibrary.simpleMessage("Παλαιό αρχείο αντιγράφου"),
+    "settingsBackupLegacyFileDes": MessageLookupByLibrary.simpleMessage("Εισαγωγή αντιγράφων ασφαλείας πριν από την έκδοση v0.10."),
+    "settingsBackupOPMLCategoriesDes": MessageLookupByLibrary.simpleMessage("Κατηγορίες αρχείου OPML για εξαγωγή."),
+    "settingsBackupOPMLCategoriesGroupedPodcasts": MessageLookupByLibrary.simpleMessage("Ομαδοποιημένα podcast"),
+    "settingsBackupOPMLCategoriesGroupedPodcastsDes": MessageLookupByLibrary.simpleMessage("Οι ομάδες δεν υποστηρίζονται από τις περισσότερες εφαρμογές."),
+    "settingsBackupOPMLCategoriesPlainPodcasts": MessageLookupByLibrary.simpleMessage("Podcast"),
+    "settingsBackupOPMLCategoriesPlainPodcastsDes": MessageLookupByLibrary.simpleMessage("Απλή λίστα podcast χωρίς ομάδες."),
+    "settingsBackupPassword": MessageLookupByLibrary.simpleMessage("Κωδικός αντιγράφου"),
+    "settingsBackupPasswordDes": MessageLookupByLibrary.simpleMessage("Προαιρετικός κωδικός για κρυπτογράφηση/αποκρυπτογράφηση."),
+    "settingsBoostVolume": MessageLookupByLibrary.simpleMessage("Επιπέδο ενίσχυσης έντασης"),
+    "settingsBoostVolumeDes": MessageLookupByLibrary.simpleMessage("Αλλαγή επιπέδου ενίσχυσης έντασης"),
+    "settingsColors": MessageLookupByLibrary.simpleMessage("Χρώματα"),
+    "settingsDefaultFilterAndroidAuto": MessageLookupByLibrary.simpleMessage("Φίλτρα Android Auto"),
+    "settingsDefaultFilterAndroidAutoDes": MessageLookupByLibrary.simpleMessage("Φίλτρα για τη βιβλιοθήκη στο Android Auto (έως 108 στοιχεία)."),
+    "settingsDefaultFilters": MessageLookupByLibrary.simpleMessage("Προεπιλεγμένα φίλτρα"),
+    "settingsDefaultGrid": MessageLookupByLibrary.simpleMessage("Προεπιλεγμένη προβολή πλέγματος"),
+    "settingsDefaultGridDownload": MessageLookupByLibrary.simpleMessage("Καρτέλα λήψεων"),
+    "settingsDefaultGridFavorite": MessageLookupByLibrary.simpleMessage("Καρτέλα αγαπημένων"),
+    "settingsDefaultGridPodcast": MessageLookupByLibrary.simpleMessage("Σελίδα podcast"),
+    "settingsDefaultGridRecent": MessageLookupByLibrary.simpleMessage("Καρτέλα πρόσφατων"),
+    "settingsDiscovery": MessageLookupByLibrary.simpleMessage("Ενεργοποίηση λειτουργιών ανακάλυψης"),
+    "settingsDiscoveryDes": MessageLookupByLibrary.simpleMessage("Είστε βέβαιοι ότι θέλετε να επανενεργοποιήσετε την «Ανακάλυψη λειτουργιών»;"),
+    "settingsDownloadAskOnForbidden": MessageLookupByLibrary.simpleMessage("Ερώτηση σε απαγορευμένη σύνδεση"),
+    "settingsDownloadAskOnForbiddenDes": MessageLookupByLibrary.simpleMessage("Αν δεν εγκριθεί, η λήψη δεν θα ξεκινήσει."),
+    "settingsDownloadPosition": MessageLookupByLibrary.simpleMessage("Λήψη θέσης"),
+    "settingsDownloadPositionDes": MessageLookupByLibrary.simpleMessage("Φάκελος αποθήκευσης νέων λήψεων:"),
+    "settingsDownloads": MessageLookupByLibrary.simpleMessage("Λήψεις"),
+    "settingsDownloadsDes": MessageLookupByLibrary.simpleMessage("Αυτόματη λήψη, αυτόματη διαγραφή και απαγορευμένες συνδέσεις"),
+    "settingsEpisodeManagement": MessageLookupByLibrary.simpleMessage("Διαχείριση επεισοδίων"),
+    "settingsExportDes": MessageLookupByLibrary.simpleMessage("Ρυθμίσεις εξαγωγής και εισαγωγής"),
+    "settingsFastForwardSec": MessageLookupByLibrary.simpleMessage("Δευτερολέπτα γυρίσματος μπροστά"),
+    "settingsFastForwardSecDes": MessageLookupByLibrary.simpleMessage("Αλλαγή δευτερολέπτων γυρίσματος μπροστά στη προβολή αναπαραγωγής"),
     "settingsFeedback": MessageLookupByLibrary.simpleMessage("Feedback"),
-    "settingsFeedbackDes": MessageLookupByLibrary.simpleMessage(
-      "Επαναφορά λειτουργίας εκμάθησης",
-    ),
-    "settingsForbiddenDownloadConnections":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsForbiddenDownloadConnectionsDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsFullStop": MessageLookupByLibrary.simpleMessage(""),
-    "settingsFullStopDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsGeneral": MessageLookupByLibrary.simpleMessage(""),
+    "settingsFeedbackDes": MessageLookupByLibrary.simpleMessage("Επαναφορά λειτουργίας εκμάθησης"),
+    "settingsForbiddenDownloadConnections": MessageLookupByLibrary.simpleMessage("Απαγορευμένες συνδέσεις λήψης"),
+    "settingsForbiddenDownloadConnectionsDes": MessageLookupByLibrary.simpleMessage("Οι λήψεις θα απαγορεύονται στις επιλεγμένες συνδέσεις."),
+    "settingsFullStop": MessageLookupByLibrary.simpleMessage("Πλήρης διακοπή"),
+    "settingsFullStopDes": MessageLookupByLibrary.simpleMessage("Κλείσιμο της εφαρμογής κατά τη διακοπή."),
+    "settingsGeneral": MessageLookupByLibrary.simpleMessage("Γενικά"),
     "settingsHistory": MessageLookupByLibrary.simpleMessage("Ιστορικό"),
-    "settingsHistoryDes": MessageLookupByLibrary.simpleMessage(
-      "Εξαγωγή και εισαγωγή ρυθμίσεων",
-    ),
-    "settingsHomeTabAdd": MessageLookupByLibrary.simpleMessage(""),
-    "settingsHomeTabName": MessageLookupByLibrary.simpleMessage(""),
-    "settingsHomeTabNew": MessageLookupByLibrary.simpleMessage(""),
-    "settingsHomeTabs": MessageLookupByLibrary.simpleMessage(""),
+    "settingsHistoryDes": MessageLookupByLibrary.simpleMessage("Εξαγωγή και εισαγωγή ρυθμίσεων"),
+    "settingsHomeTabAdd": MessageLookupByLibrary.simpleMessage("Προσθήκη νέας καρτέλας"),
+    "settingsHomeTabName": MessageLookupByLibrary.simpleMessage("Όνομα καρτέλας"),
+    "settingsHomeTabNew": MessageLookupByLibrary.simpleMessage("Νέα καρτέλα"),
+    "settingsHomeTabs": MessageLookupByLibrary.simpleMessage("Καρτέλες αρχικής"),
     "settingsInfo": MessageLookupByLibrary.simpleMessage("Πληροφορίες"),
     "settingsInterface": MessageLookupByLibrary.simpleMessage("Διεπαφή"),
-    "settingsInterfaceDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsLanguage": MessageLookupByLibrary.simpleMessage(""),
-    "settingsLegacy": MessageLookupByLibrary.simpleMessage(""),
+    "settingsInterfaceDes": MessageLookupByLibrary.simpleMessage("Προεπιλογές διεπαφής"),
+    "settingsLanguage": MessageLookupByLibrary.simpleMessage("Γλώσσα"),
+    "settingsLegacy": MessageLookupByLibrary.simpleMessage("Ρυθμίσεις (Παλαιό)"),
     "settingsLibraries": MessageLookupByLibrary.simpleMessage("Βιβλιοθήκες"),
-    "settingsLibrariesDes": MessageLookupByLibrary.simpleMessage(
-      "Βιβλιοθήκες ανοιχτού κώδικα που χρησιμοποιούνται από την εφαρμογή",
-    ),
-    "settingsLookAndFeel": MessageLookupByLibrary.simpleMessage(""),
-    "settingsLookAndFeelDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsManageDownload": MessageLookupByLibrary.simpleMessage(
-      "Διαχείριση λήψεων",
-    ),
-    "settingsManageDownloadDes": MessageLookupByLibrary.simpleMessage(
-      "Διαχείριση ληφθέντων αρχείων ήχου",
-    ),
-    "settingsManufacturerNotificationLayout":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsMarkListenedSkip": MessageLookupByLibrary.simpleMessage(
-      "Επισήμανση ως ακουσμένου όταν παραλείπεται",
-    ),
-    "settingsMarkListenedSkipDes": MessageLookupByLibrary.simpleMessage(
-      "Αυτόματη επισήμανση του επεισοδίου ως ακουσμένου κατά τη παράλειψή του",
-    ),
-    "settingsMediaControls": MessageLookupByLibrary.simpleMessage(""),
-    "settingsMediaControlsDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsMenuAutoPlay": MessageLookupByLibrary.simpleMessage(
-      "Αυτόματη αναπαραγωγή επομένου",
-    ),
-    "settingsNetworkCellular": MessageLookupByLibrary.simpleMessage(
-      "Ερώτηση πριν τη χρήση δεδομένων",
-    ),
-    "settingsNetworkCellularDes": MessageLookupByLibrary.simpleMessage(
-      "Ερώτηση για επιβεβαίωση λήψης επεισοδίων κατά τη χρήση δεδομένων",
-    ),
-    "settingsNewEpisodes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMark": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkAge": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkAgeDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkDuplicate": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesMarkDuplicateDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesMarkNewPodcast": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesMarkNewPodcastDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkUnseen": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesMarkUnseenDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmark": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkAge": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkAgeDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkInteracted": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmarkInteractedDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkPlayed": MessageLookupByLibrary.simpleMessage(""),
-    "settingsNewEpisodesUnmarkPlayedDes": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmarkWaitSync": MessageLookupByLibrary.simpleMessage(
-      "",
-    ),
-    "settingsNewEpisodesUnmarkWaitSyncDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsPauseDownloadOnForbiddenConnected":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsPauseDownloadOnForbiddenConnectedDes":
-        MessageLookupByLibrary.simpleMessage(""),
-    "settingsPlayback": MessageLookupByLibrary.simpleMessage(""),
-    "settingsPlaybackDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsPlayerState": MessageLookupByLibrary.simpleMessage(""),
-    "settingsPopupMenu": MessageLookupByLibrary.simpleMessage(
-      "Αναδυόμενο μενού επεισοδίων",
-    ),
-    "settingsPopupMenuDes": MessageLookupByLibrary.simpleMessage(
-      "Αλλαγή αναδυόμενου μενού επεισοδίων",
-    ),
+    "settingsLibrariesDes": MessageLookupByLibrary.simpleMessage("Βιβλιοθήκες ανοιχτού κώδικα που χρησιμοποιούνται από την εφαρμογή"),
+    "settingsLookAndFeel": MessageLookupByLibrary.simpleMessage("Εμφάνιση και αίσθηση"),
+    "settingsLookAndFeelDes": MessageLookupByLibrary.simpleMessage("Χρώματα, γραμματοσειρές και απτική ανάδραση"),
+    "settingsManageDownload": MessageLookupByLibrary.simpleMessage("Διαχείριση λήψεων"),
+    "settingsManageDownloadDes": MessageLookupByLibrary.simpleMessage("Διαχείριση ληφθέντων αρχείων ήχου"),
+    "settingsManufacturerNotificationLayout": MessageLookupByLibrary.simpleMessage("Διάταξη ειδοποιήσεων κατασκευαστή"),
+    "settingsMarkListenedSkip": MessageLookupByLibrary.simpleMessage("Επισήμανση ως ακουσμένου όταν παραλείπεται"),
+    "settingsMarkListenedSkipDes": MessageLookupByLibrary.simpleMessage("Αυτόματη επισήμανση του επεισοδίου ως ακουσμένου κατά τη παράλειψή του"),
+    "settingsMediaControls": MessageLookupByLibrary.simpleMessage("Στοιχεία ελέγχου ειδοποίησης"),
+    "settingsMediaControlsDes": MessageLookupByLibrary.simpleMessage("Η θέση των κουμπιών ενδέχεται να διαφέρει ανάλογα με την έκδοση Android."),
+    "settingsMenuAutoPlay": MessageLookupByLibrary.simpleMessage("Αυτόματη αναπαραγωγή επομένου"),
+    "settingsNetworkCellular": MessageLookupByLibrary.simpleMessage("Ερώτηση πριν τη χρήση δεδομένων"),
+    "settingsNetworkCellularDes": MessageLookupByLibrary.simpleMessage("Ερώτηση για επιβεβαίωση λήψης επεισοδίων κατά τη χρήση δεδομένων"),
+    "settingsNewEpisodes": MessageLookupByLibrary.simpleMessage("Νέα επεισόδια"),
+    "settingsNewEpisodesDes": MessageLookupByLibrary.simpleMessage("Κριτήρια νέων επεισοδίων."),
+    "settingsNewEpisodesMark": MessageLookupByLibrary.simpleMessage("Σήμανση νέων επεισοδίων"),
+    "settingsNewEpisodesMarkAge": MessageLookupByLibrary.simpleMessage("Μέγιστη ηλικία"),
+    "settingsNewEpisodesMarkAgeDes": MessageLookupByLibrary.simpleMessage("Ημερομηνία δημοσίευσης νεότερη από..."),
+    "settingsNewEpisodesMarkDes": MessageLookupByLibrary.simpleMessage("Κριτήρια σήμανσης επεισοδίων ως νέα μετά τον συγχρονισμό."),
+    "settingsNewEpisodesMarkDuplicate": MessageLookupByLibrary.simpleMessage("Διπλότυπο"),
+    "settingsNewEpisodesMarkDuplicateDes": MessageLookupByLibrary.simpleMessage("Τα διπλότυπα επεισόδια μπορούν να επισημανθούν ως νέα."),
+    "settingsNewEpisodesMarkNewPodcast": MessageLookupByLibrary.simpleMessage("Νέο podcast"),
+    "settingsNewEpisodesMarkNewPodcastDes": MessageLookupByLibrary.simpleMessage("Σήμανση επεισοδίων ως νέα κατά την αρχική εγγραφή."),
+    "settingsNewEpisodesMarkUnseen": MessageLookupByLibrary.simpleMessage("Μη προβεβλημένο"),
+    "settingsNewEpisodesMarkUnseenDes": MessageLookupByLibrary.simpleMessage("Το επεισόδιο δεν υπήρχε στη βάση πριν τον συγχρονισμό."),
+    "settingsNewEpisodesUnmark": MessageLookupByLibrary.simpleMessage("Αφαίρεση σήμανσης νέου"),
+    "settingsNewEpisodesUnmarkAge": MessageLookupByLibrary.simpleMessage("Ελάχιστη ηλικία"),
+    "settingsNewEpisodesUnmarkAgeDes": MessageLookupByLibrary.simpleMessage("Ημερομηνία δημοσίευσης παλαιότερη από..."),
+    "settingsNewEpisodesUnmarkDes": MessageLookupByLibrary.simpleMessage("Κριτήρια αυτόματης αφαίρεσης της σήμανσης νέου."),
+    "settingsNewEpisodesUnmarkInteracted": MessageLookupByLibrary.simpleMessage("Με αλληλεπίδραση"),
+    "settingsNewEpisodesUnmarkInteractedDes": MessageLookupByLibrary.simpleMessage("Άνοιξαν οι λεπτομέρειες ή επιλέχθηκε το επεισόδιο."),
+    "settingsNewEpisodesUnmarkPlayed": MessageLookupByLibrary.simpleMessage("Αναπαραγμένο"),
+    "settingsNewEpisodesUnmarkPlayedDes": MessageLookupByLibrary.simpleMessage("Το επεισόδιο αναπαράχθηκε."),
+    "settingsNewEpisodesUnmarkWaitSync": MessageLookupByLibrary.simpleMessage("Αναμονή επόμενου συγχρονισμού"),
+    "settingsNewEpisodesUnmarkWaitSyncDes": MessageLookupByLibrary.simpleMessage("Αφαίρεση σήμανσης μόνο κατά τον συγχρονισμό."),
+    "settingsPauseDownloadOnForbiddenConnected": MessageLookupByLibrary.simpleMessage("Παύση και συνέχιση βάσει σύνδεσης"),
+    "settingsPauseDownloadOnForbiddenConnectedDes": MessageLookupByLibrary.simpleMessage("Όλες οι λήψεις παύονται σε απαγορευμένη σύνδεση και συνεχίζονται όταν επανέλθει."),
+    "settingsPlayback": MessageLookupByLibrary.simpleMessage("Αναπαραγωγή"),
+    "settingsPlaybackDes": MessageLookupByLibrary.simpleMessage("Συμπεριφορά αναπαραγωγής"),
+    "settingsPlayerState": MessageLookupByLibrary.simpleMessage("Κατάσταση αναπαραγωγής"),
+    "settingsPopupMenu": MessageLookupByLibrary.simpleMessage("Αναδυόμενο μενού επεισοδίων"),
+    "settingsPopupMenuDes": MessageLookupByLibrary.simpleMessage("Αλλαγή αναδυόμενου μενού επεισοδίων"),
     "settingsPrefrence": MessageLookupByLibrary.simpleMessage("Προτίμηση"),
-    "settingsRequirements": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRequirementsAll": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRequirementsAny": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRequirementsDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsReset": MessageLookupByLibrary.simpleMessage(""),
-    "settingsRewindSec": MessageLookupByLibrary.simpleMessage(
-      "Δευτερολέπτα γυρίσματος πίσω",
-    ),
-    "settingsRewindSecDes": MessageLookupByLibrary.simpleMessage(
-      "Αλλαγή δευτερολέπτων γυρίσματος πίσω στη προβολή αναπαραγωγής",
-    ),
-    "settingsSTAuto": MessageLookupByLibrary.simpleMessage(
-      "Αυτόματη ενεργοποίηση χρονοδιακόπτη",
-    ),
-    "settingsSTAutoDes": MessageLookupByLibrary.simpleMessage(
-      "Αυτόματη έναρξη χρονοδιακόπτη την προγραμματισμένη ώρα",
-    ),
-    "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage(
-      "Προεπιλεγμένος χρόνος",
-    ),
-    "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage(
-      "Προεπιλεγμένος χρόνος χρονοδιακόπτη",
-    ),
-    "settingsSTMode": MessageLookupByLibrary.simpleMessage(
-      "Λειτουργία αυτόματου χρονοδιακόπτη",
-    ),
-    "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSTWaitEpisodeEndDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSearchApi": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSearchEngine": MessageLookupByLibrary.simpleMessage(""),
-    "settingsSearchMode": MessageLookupByLibrary.simpleMessage(""),
+    "settingsRequirements": MessageLookupByLibrary.simpleMessage("Απαιτήσεις"),
+    "settingsRequirementsAll": MessageLookupByLibrary.simpleMessage("Όλες"),
+    "settingsRequirementsAny": MessageLookupByLibrary.simpleMessage("Οποιαδήποτε"),
+    "settingsRequirementsDes": MessageLookupByLibrary.simpleMessage("Επιπλέον των παραπάνω, απαιτήστε όλα ή οποιοδήποτε από τα παρακάτω."),
+    "settingsReset": MessageLookupByLibrary.simpleMessage("Επαναφορά"),
+    "settingsRewindSec": MessageLookupByLibrary.simpleMessage("Δευτερολέπτα γυρίσματος πίσω"),
+    "settingsRewindSecDes": MessageLookupByLibrary.simpleMessage("Αλλαγή δευτερολέπτων γυρίσματος πίσω στη προβολή αναπαραγωγής"),
+    "settingsSTAuto": MessageLookupByLibrary.simpleMessage("Αυτόματη ενεργοποίηση χρονοδιακόπτη"),
+    "settingsSTAutoDes": MessageLookupByLibrary.simpleMessage("Αυτόματη έναρξη χρονοδιακόπτη την προγραμματισμένη ώρα"),
+    "settingsSTDefaultTime": MessageLookupByLibrary.simpleMessage("Προεπιλεγμένος χρόνος"),
+    "settingsSTDefautTimeDes": MessageLookupByLibrary.simpleMessage("Προεπιλεγμένος χρόνος χρονοδιακόπτη"),
+    "settingsSTKillApp": MessageLookupByLibrary.simpleMessage("Κλείσιμο εφαρμογής στη λήξη χρονοδιακόπτη"),
+    "settingsSTKillAppDes": MessageLookupByLibrary.simpleMessage("Αποθήκευση προόδου και τερματισμός διεργασίας μετά την παύση για εξοικονόμηση μπαταρίας."),
+    "settingsSTMode": MessageLookupByLibrary.simpleMessage("Λειτουργία αυτόματου χρονοδιακόπτη"),
+    "settingsSTWaitEpisodeEnd": MessageLookupByLibrary.simpleMessage("Αναπαραγωγή έως το τέλος"),
+    "settingsSTWaitEpisodeEndDes": MessageLookupByLibrary.simpleMessage("Αναμονή μέχρι το τέλος του επεισοδίου πριν σταματήσει η αναπαραγωγή."),
+    "settingsSearchApi": MessageLookupByLibrary.simpleMessage("Προεπιλεγμένο API αναζήτησης"),
+    "settingsSearchEngine": MessageLookupByLibrary.simpleMessage("Προεπιλεγμένη μηχανή αναζήτησης"),
+    "settingsSearchMode": MessageLookupByLibrary.simpleMessage("Αναζήτηση ιστού από προεπιλογή"),
     "settingsSpeeds": MessageLookupByLibrary.simpleMessage("Ταχύτητες"),
-    "settingsSpeedsDes": MessageLookupByLibrary.simpleMessage(
-      "Επεξεργασία διαθέσιμων ταχυτήτων",
-    ),
+    "settingsSpeedsDes": MessageLookupByLibrary.simpleMessage("Επεξεργασία διαθέσιμων ταχυτήτων"),
     "settingsSyncing": MessageLookupByLibrary.simpleMessage("Συγχρονισμός"),
-    "settingsSyncingDes": MessageLookupByLibrary.simpleMessage(
-      "Ανανέωση podcast στο παρασκήνιο",
-    ),
-    "settingsSyncingInterval": MessageLookupByLibrary.simpleMessage(""),
-    "settingsTapToOpenPopupMenu": MessageLookupByLibrary.simpleMessage(
-      "Πάτησε για να ανοίξεις το αναδυόμενο μενού",
-    ),
-    "settingsTapToOpenPopupMenuDes": MessageLookupByLibrary.simpleMessage(
-      "Πρέπει να πατήσεις παρατεταμένα για το άνοιγμα της σελίδας επεισοδίου",
-    ),
+    "settingsSyncingDes": MessageLookupByLibrary.simpleMessage("Ανανέωση podcast στο παρασκήνιο"),
+    "settingsSyncingInterval": MessageLookupByLibrary.simpleMessage("Διάστημα συγχρονισμού"),
+    "settingsTapToOpenPopupMenu": MessageLookupByLibrary.simpleMessage("Πάτησε για να ανοίξεις το αναδυόμενο μενού"),
+    "settingsTapToOpenPopupMenuDes": MessageLookupByLibrary.simpleMessage("Πρέπει να πατήσεις παρατεταμένα για το άνοιγμα της σελίδας επεισοδίου"),
     "settingsTheme": MessageLookupByLibrary.simpleMessage("Θέμα"),
-    "settingsTrueBlack": MessageLookupByLibrary.simpleMessage(""),
-    "settingsTrueBlackDes": MessageLookupByLibrary.simpleMessage(""),
-    "settingsUseSystemAccentColor": MessageLookupByLibrary.simpleMessage(""),
+    "settingsTrueBlack": MessageLookupByLibrary.simpleMessage("Καθαρό μαύρο"),
+    "settingsTrueBlackDes": MessageLookupByLibrary.simpleMessage("Μαύρες επιφάνειες στο σκούρο θέμα"),
+    "settingsUseSystemAccentColor": MessageLookupByLibrary.simpleMessage("Χρήση χρώματος έμφασης συστήματος"),
     "share": MessageLookupByLibrary.simpleMessage("Κοινοποίηση"),
-    "showNotesFonts": MessageLookupByLibrary.simpleMessage(
-      "Προβολή γραμματοσειράς σημειώσεων",
-    ),
+    "showNotesFonts": MessageLookupByLibrary.simpleMessage("Προβολή γραμματοσειράς σημειώσεων"),
     "size": MessageLookupByLibrary.simpleMessage("Μέγεθος"),
-    "skipSecondsAtEnd": MessageLookupByLibrary.simpleMessage(
-      "Παράλειψη δευτερολέπτων στο τέλος",
-    ),
-    "skipSecondsAtStart": MessageLookupByLibrary.simpleMessage(
-      "Παράληψη αρχικών δευτερολέπτων",
-    ),
+    "skipSecondsAtEnd": MessageLookupByLibrary.simpleMessage("Παράλειψη δευτερολέπτων στο τέλος"),
+    "skipSecondsAtStart": MessageLookupByLibrary.simpleMessage("Παράληψη αρχικών δευτερολέπτων"),
     "skipSilence": MessageLookupByLibrary.simpleMessage("Παράλειψη σιγής"),
     "skipToNext": MessageLookupByLibrary.simpleMessage("Παράλειψη"),
-    "skipToPrevious": MessageLookupByLibrary.simpleMessage(""),
+    "skipToPrevious": MessageLookupByLibrary.simpleMessage("Προηγούμενο"),
     "sleepTimer": MessageLookupByLibrary.simpleMessage("Χρονοδιακόπτης"),
-    "sleepTimerCancel": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerExpireAt": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerStart": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerWait": MessageLookupByLibrary.simpleMessage(""),
-    "sleepTimerWaitFor": MessageLookupByLibrary.simpleMessage(""),
-    "sortBy": MessageLookupByLibrary.simpleMessage(""),
-    "sortOrder": MessageLookupByLibrary.simpleMessage(""),
+    "sleepTimerCancel": MessageLookupByLibrary.simpleMessage("Ακύρωση χρονοδιακόπτη"),
+    "sleepTimerExpireAt": MessageLookupByLibrary.simpleMessage("Λήγει στις"),
+    "sleepTimerStart": MessageLookupByLibrary.simpleMessage("Έναρξη χρονοδιακόπτη"),
+    "sleepTimerWait": MessageLookupByLibrary.simpleMessage("Αναμονή ολοκλήρωσης επεισοδίου"),
+    "sleepTimerWaitFor": MessageLookupByLibrary.simpleMessage("Αναμονή (λεπτά)"),
+    "sortBy": MessageLookupByLibrary.simpleMessage("Ταξινόμηση κατά"),
+    "sortOrder": MessageLookupByLibrary.simpleMessage("Σειρά ταξινόμησης"),
     "status": MessageLookupByLibrary.simpleMessage("Κατάσταση"),
-    "statusAuthError": MessageLookupByLibrary.simpleMessage(
-      "Σφάλμα πιστοποίησης",
-    ),
+    "statusAuthError": MessageLookupByLibrary.simpleMessage("Σφάλμα πιστοποίησης"),
     "statusFail": MessageLookupByLibrary.simpleMessage("Αποτυχία"),
     "statusSuccess": MessageLookupByLibrary.simpleMessage("Επιτυχία"),
     "stop": MessageLookupByLibrary.simpleMessage("Σταμάτημα"),
     "subscribe": MessageLookupByLibrary.simpleMessage("Εγγραφή"),
-    "subscribeExportDes": MessageLookupByLibrary.simpleMessage(
-      "Εξαγωγή αρχείου OPML όλων των podcast",
-    ),
-    "subscribed": MessageLookupByLibrary.simpleMessage(""),
-    "suggestName": MessageLookupByLibrary.simpleMessage(""),
-    "sync": MessageLookupByLibrary.simpleMessage(""),
-    "syncFinished": MessageLookupByLibrary.simpleMessage(""),
+    "subscribeExportDes": MessageLookupByLibrary.simpleMessage("Εξαγωγή αρχείου OPML όλων των podcast"),
+    "subscribed": MessageLookupByLibrary.simpleMessage("Εγγεγραμμένος"),
+    "suggestName": MessageLookupByLibrary.simpleMessage("Προτείνετε ένα νέο όνομα για το Tsacdop-Fork!"),
+    "sync": MessageLookupByLibrary.simpleMessage("Συγχρονισμός"),
+    "syncFinished": MessageLookupByLibrary.simpleMessage("Ο συγχρονισμός ολοκληρώθηκε"),
     "syncNow": MessageLookupByLibrary.simpleMessage("Συγχρονισμός τώρα"),
-    "syncStarted": MessageLookupByLibrary.simpleMessage(""),
-    "systemDefault": MessageLookupByLibrary.simpleMessage(
-      "Προεπιλογή συστήματος",
-    ),
-    "timeLastPlayed": m32,
-    "timeLeft": m33,
-    "to": m34,
-    "toastAddPlaylist": MessageLookupByLibrary.simpleMessage(
-      "Προστέθηκε στη λίστα",
-    ),
-    "toastBackupRestoreFailure": MessageLookupByLibrary.simpleMessage(""),
-    "toastBackupRestoreSuccess": MessageLookupByLibrary.simpleMessage(""),
-    "toastDiscovery": MessageLookupByLibrary.simpleMessage(
-      "Λειτουργία ανακάλυψης ενεργή, παρακαλώ ξανανοίξτε την εφαρμογή",
-    ),
-    "toastFileError": MessageLookupByLibrary.simpleMessage(
-      "Σφάλμα αρχείου, η εγγραφή απέτυχε ",
-    ),
-    "toastFileNotValid": MessageLookupByLibrary.simpleMessage(
-      "Μη έγκυρο αρχείο",
-    ),
-    "toastHomeGroupNotSupport": MessageLookupByLibrary.simpleMessage(
-      "Η Αρχική ομάδα δεν υποστηρίζεται",
-    ),
-    "toastImportSettingsSuccess": MessageLookupByLibrary.simpleMessage(
-      "Εισαγωγή ρυθμίσεων επιτυχής",
-    ),
-    "toastOneGroup": MessageLookupByLibrary.simpleMessage(
-      "Επέλεξε τουλάχιστον μία ομάδα",
-    ),
-    "toastPodcastRecovering": MessageLookupByLibrary.simpleMessage(
-      "Ανάκτηση, περίμενε λίγο",
-    ),
-    "toastReadFile": MessageLookupByLibrary.simpleMessage(
-      "Διάβασμα αρχείου επιτυχές",
-    ),
-    "toastRecoverFailed": MessageLookupByLibrary.simpleMessage(
-      "Η ανάκτηση του podcast απέτυχε",
-    ),
-    "toastRemovePlaylist": MessageLookupByLibrary.simpleMessage(
-      "Τα επεισόδιο αφαιρέθηκε από τη λίστα",
-    ),
-    "toastResetSuccessful": MessageLookupByLibrary.simpleMessage(""),
-    "toastRestart": MessageLookupByLibrary.simpleMessage(""),
-    "toastSettingSaved": MessageLookupByLibrary.simpleMessage(
-      "Οι ρυθμίσεις αποθηκεύτηκαν ",
-    ),
-    "toastTimeEqualEnd": MessageLookupByLibrary.simpleMessage(
-      "Ο επιλεγμένος χρόνος είναι ίδιος με τον χρόνο λήξης",
-    ),
-    "toastTimeEqualStart": MessageLookupByLibrary.simpleMessage(
-      "Ο επιλεγμένος χρόνος είναι ίδιος με τον χρόνο έναρξης",
-    ),
-    "translate": MessageLookupByLibrary.simpleMessage(""),
+    "syncStarted": MessageLookupByLibrary.simpleMessage("Ο συγχρονισμός ξεκίνησε"),
+    "systemDefault": MessageLookupByLibrary.simpleMessage("Προεπιλογή συστήματος"),
+    "timeLastPlayed": m34,
+    "timeLeft": m35,
+    "to": m36,
+    "toastAddPlaylist": MessageLookupByLibrary.simpleMessage("Προστέθηκε στη λίστα"),
+    "toastBackupRestoreFailure": MessageLookupByLibrary.simpleMessage("Αποτυχία επαναφοράς αντιγράφου!"),
+    "toastBackupRestoreSuccess": MessageLookupByLibrary.simpleMessage("Επιτυχής επαναφορά αντιγράφου!"),
+    "toastDiscovery": MessageLookupByLibrary.simpleMessage("Λειτουργία ανακάλυψης ενεργή, παρακαλώ ξανανοίξτε την εφαρμογή"),
+    "toastFileError": MessageLookupByLibrary.simpleMessage("Σφάλμα αρχείου, η εγγραφή απέτυχε "),
+    "toastFileNotValid": MessageLookupByLibrary.simpleMessage("Μη έγκυρο αρχείο"),
+    "toastHomeGroupNotSupport": MessageLookupByLibrary.simpleMessage("Η Αρχική ομάδα δεν υποστηρίζεται"),
+    "toastImportSettingsSuccess": MessageLookupByLibrary.simpleMessage("Εισαγωγή ρυθμίσεων επιτυχής"),
+    "toastOneGroup": MessageLookupByLibrary.simpleMessage("Επέλεξε τουλάχιστον μία ομάδα"),
+    "toastPodcastRecovering": MessageLookupByLibrary.simpleMessage("Ανάκτηση, περίμενε λίγο"),
+    "toastReadFile": MessageLookupByLibrary.simpleMessage("Διάβασμα αρχείου επιτυχές"),
+    "toastRecoverFailed": MessageLookupByLibrary.simpleMessage("Η ανάκτηση του podcast απέτυχε"),
+    "toastRemovePlaylist": MessageLookupByLibrary.simpleMessage("Τα επεισόδιο αφαιρέθηκε από τη λίστα"),
+    "toastResetSuccessful": MessageLookupByLibrary.simpleMessage("Επιτυχής επαναφορά!"),
+    "toastRestart": MessageLookupByLibrary.simpleMessage("Επανεκκινήστε την εφαρμογή αμέσως."),
+    "toastSettingSaved": MessageLookupByLibrary.simpleMessage("Οι ρυθμίσεις αποθηκεύτηκαν "),
+    "toastTimeEqualEnd": MessageLookupByLibrary.simpleMessage("Ο επιλεγμένος χρόνος είναι ίδιος με τον χρόνο λήξης"),
+    "toastTimeEqualStart": MessageLookupByLibrary.simpleMessage("Ο επιλεγμένος χρόνος είναι ίδιος με τον χρόνο έναρξης"),
+    "total": MessageLookupByLibrary.simpleMessage("Σύνολο "),
+    "translate": MessageLookupByLibrary.simpleMessage("Μετάφραση"),
     "translators": MessageLookupByLibrary.simpleMessage("Μεταφραστές"),
     "understood": MessageLookupByLibrary.simpleMessage("Κατάλαβα"),
     "undo": MessageLookupByLibrary.simpleMessage("ΑΝΑΙΡΕΣΗ"),
     "unlike": MessageLookupByLibrary.simpleMessage("Δεν Μου Αρέσει"),
-    "unliked": MessageLookupByLibrary.simpleMessage(
-      "Τα επεισόδιο αφαιρέθηκε από τα αγαπημένα",
-    ),
-    "unsupported": MessageLookupByLibrary.simpleMessage(""),
+    "unliked": MessageLookupByLibrary.simpleMessage("Τα επεισόδιο αφαιρέθηκε από τα αγαπημένα"),
+    "unsupported": MessageLookupByLibrary.simpleMessage("Μη υποστηριζόμενο"),
     "updateDate": MessageLookupByLibrary.simpleMessage("Ημερομηνία ενημέρωσης"),
-    "updateEpisodesCount": m35,
-    "updateFailed": MessageLookupByLibrary.simpleMessage(
-      "Ενημέρωση ανεπιτυχείς, σφάλμα δικτύου",
-    ),
+    "updateEpisodesCount": m37,
+    "updateFailed": MessageLookupByLibrary.simpleMessage("Ενημέρωση ανεπιτυχείς, σφάλμα δικτύου"),
     "username": MessageLookupByLibrary.simpleMessage("Όνομα χρήστη"),
-    "usernameRequired": MessageLookupByLibrary.simpleMessage(
-      "Το όνομα χρήστη είναι υποχρεωτικό",
-    ),
-    "version": m36,
-    "vpn": MessageLookupByLibrary.simpleMessage(""),
-    "weeksCount": m37,
-    "welcome": MessageLookupByLibrary.simpleMessage(""),
-    "wifi": MessageLookupByLibrary.simpleMessage(""),
-    "yearsCount": m38,
+    "usernameRequired": MessageLookupByLibrary.simpleMessage("Το όνομα χρήστη είναι υποχρεωτικό"),
+    "version": m38,
+    "visit": MessageLookupByLibrary.simpleMessage("Επίσκεψη"),
+    "visitGpodder": MessageLookupByLibrary.simpleMessage("Επίσκεψη στο gpodder.net"),
+    "vpn": MessageLookupByLibrary.simpleMessage("VPN"),
+    "weeksCount": m39,
+    "welcome": MessageLookupByLibrary.simpleMessage("Καλώς ήρθατε στο Tsacdop!"),
+    "wifi": MessageLookupByLibrary.simpleMessage("Wi-Fi"),
+    "yearsCount": m40,
   };
 }

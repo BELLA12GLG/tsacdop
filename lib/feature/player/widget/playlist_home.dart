@@ -911,6 +911,12 @@ class _NewPlaylistState extends State<_NewPlaylist> {
     _option = NewPlaylistOption.blank;
   }
 
+  @override
+  void dispose() {
+    _focusNode?.dispose();
+    super.dispose();
+  }
+
   Future<List<int>> _random() =>
       Provider.of<EpisodeState>(context, listen: false).getEpisodes(
         excludedFeedIds: [localFolderId],
