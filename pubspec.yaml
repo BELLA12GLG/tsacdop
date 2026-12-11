@@ -16,7 +16,6 @@ dependencies:
   color_thief_dart: ^0.1.0
   cupertino_icons: ^2.0.0
   crypto: ^3.0.1
-  dio_cookie_manager: ^3.1.1
   dio: ^5.7.0
   extended_nested_scroll_view: ^6.2.1
   file_picker: ^13.3.1
@@ -50,7 +49,6 @@ dependencies:
   flutter_cache_manager: any
   shared_preferences: any
   path: any
-  cookie_jar: any
   rxdart: any
   connectivity_plus: ^7.0.0
   device_info_plus: ^13.2.0

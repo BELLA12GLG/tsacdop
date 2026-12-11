@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:developer' as dev;
-import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
@@ -10,7 +9,6 @@ import 'package:workmanager/workmanager.dart';
 import '../../../generated/l10n.dart';
 import 'key_value_storage.dart';
 import '../model/theme_data.dart';
-import '../../../core/legacy/gpodder_api.dart';
 import '../../../core/misc/logger.dart';
 import '../../podcast/state/podcast_state.dart';
 import '../model/preference.dart';
@@ -25,13 +23,6 @@ void callbackDispatcher() {
       await pState.ready;
       await pState.syncAllPodcasts();
       dev.log("${DateTime.now()} - Background sync finished.");
-    } else if (task == "gpodder_sync" && Platform.isAndroid) {
-      final gpodder = Gpodder();
-      final status = await gpodder.getChanges();
-      if (status == 200) {
-        await gpodder.updateChange();
-        dev.log('Gpodder sync successfully');
-      }
     }
     return Future.value(true);
   });

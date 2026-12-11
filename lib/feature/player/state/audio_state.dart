@@ -252,10 +252,14 @@ class AudioState extends ChangeNotifier {
   int _savedPosition = 0;
 
   bool _appInBackground = false;
+  Set<int> get activeEpisodeIds => _playlist.episodeIds.toSet();
   void setAppInBackground(bool inBackground) {
     if (_appInBackground == inBackground) return;
     _appInBackground = inBackground;
-    if (!inBackground) {
+    if (inBackground) {
+      _undoButtonPositionsStack.clear();
+      _clearUndoSeekTimer?.cancel();
+    } else {
       notifyListeners();
     }
   }

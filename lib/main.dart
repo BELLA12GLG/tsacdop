@@ -19,6 +19,7 @@ import 'feature/podcast/state/podcast_state.dart';
 import 'feature/settings/state/setting_state.dart';
 import 'feature/player/model/playlist.dart';
 import 'core/misc/logger.dart';
+import 'core/service/memory_scheduler.dart';
 import 'core/extension/extension_helper.dart';
 
 Future main() async {
@@ -81,39 +82,45 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
+  VoidCallback? _unregisterMemoryHooks;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _unregisterMemoryHooks = MemoryScheduler.register(
+      onTrim: () {
+        if (!mounted) return;
+        final audio = context.read<AudioState>();
+        audio.setAppInBackground(true);
+        context.read<EpisodeState>().trimCache(
+          keepIds: audio.activeEpisodeIds,
+          maxKeep: 0,
+        );
+        context.read<PodcastState>().trimRemoteCache();
+      },
+      onForeground: () {
+        if (!mounted) return;
+        context.read<AudioState>().setAppInBackground(false);
+      },
+    );
   }
 
   @override
   void dispose() {
+    _unregisterMemoryHooks?.call();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
-      PaintingBinding.instance.imageCache.clear();
-      PaintingBinding.instance.imageCache.clearLiveImages();
-      PaintingBinding.instance.imageCache.maximumSize = 5;
-      PaintingBinding.instance.imageCache.maximumSizeBytes = 1 << 20;
-      context.audioState.setAppInBackground(true);
-    } else if (state == AppLifecycleState.resumed) {
-      PaintingBinding.instance.imageCache.maximumSize = 50;
-      PaintingBinding.instance.imageCache.maximumSizeBytes = 16 << 20;
-      context.audioState.setAppInBackground(false);
-    }
+    MemoryScheduler.onAppLifecycleChanged(state);
   }
 
   @override
   void didHaveMemoryPressure() {
-    PaintingBinding.instance.imageCache.clear();
-      PaintingBinding.instance.imageCache.clearLiveImages();
-    PaintingBinding.instance.imageCache.clearLiveImages();
-    context.episodeState.trimRemoteCache();
+    MemoryScheduler.onMemoryPressure();
   }
 
   @override

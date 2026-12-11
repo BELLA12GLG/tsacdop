@@ -76,6 +76,21 @@ class EpisodeState extends ChangeNotifier {
     _remoteEpisodeMap.clear();
   }
 
+  /// Trims cached episodes to minimize RAM, preserving [keepIds].
+  void trimCache({Set<int> keepIds = const {}, int maxKeep = 60}) {
+    _remoteEpisodeMap.clear();
+    if (_episodeMap.length <= maxKeep) return;
+    final keysToRemove = _episodeMap.keys
+        .where((id) => !keepIds.contains(id))
+        .toList();
+    final removeCount = maxKeep <= 0
+        ? keysToRemove.length
+        : (keysToRemove.length - maxKeep).clamp(0, keysToRemove.length);
+    for (int i = 0; i < removeCount; i++) {
+      _episodeMap.remove(keysToRemove[i]);
+    }
+  }
+
   /// Ensures the episodes with the given ids are cached.
   /// Returns the ids not found in database.
   Future<List<int>> cacheEpisodes(List<int> episodeIds) async {

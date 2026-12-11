@@ -844,16 +844,3 @@ class DummyAnimation extends Animation<double> {
   get value => 1.0;
 }
 
-class CustomSearchDelegate {
-  final void Function(String query) onSearch;
-  final void Function() onBack;
-  final void Function() onForward;
-  CustomSearchDelegate({
-    this.onSearch = _defOnSearch,
-    this.onBack = _defOnBack,
-    this.onForward = _defOnForward,
-  });
-  static void _defOnSearch(String _) {}
-  static void _defOnBack() {}
-  static void _defOnForward() {}
-}

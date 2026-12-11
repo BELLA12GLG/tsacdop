@@ -96,6 +96,7 @@ class PodcastState extends ChangeNotifier {
 
   /// podcast id : PodcastBrief
   final Map<String, PodcastBrief> _remotePodcastMap = {};
+  void trimRemoteCache() => _remotePodcastMap.clear();
 
   /// Set of deleted podcast ids.
   final Set<String> deletedIds = {};
