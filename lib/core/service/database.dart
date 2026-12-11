@@ -597,7 +597,7 @@ class DBHelper {
       await Future.wait(podcasts.map(downloadPodcastImage));
       return true;
     } catch (e) {
-      print(e);
+      dev.log('Restore database error: $e', name: 'Database');
       return false;
     }
   }

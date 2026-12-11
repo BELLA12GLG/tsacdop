@@ -1,7 +1,7 @@
 name: tsacdop_fork
 description: An open source podcast player.
 
-version: 0.10.3+1064
+version: 0.10.4+1065
 publish_to: "none"
 environment:
   sdk: ^3.13.7
@@ -52,7 +52,6 @@ dependencies:
   shared_preferences: any
   path: any
   cookie_jar: any
-  convert: any
   rxdart: any
   connectivity_plus: ^7.0.0
   device_info_plus: ^13.2.0
@@ -63,8 +62,6 @@ dependencies:
   vibration: ^3.1.3
   cryptography_flutter: ^2.3.4
   cryptography: ^2.9.0
-  country_flags: ^4.1.2
-  flutter_svg: ^2.3.0
   flutter_exit_app: ^2.1.2
   background_downloader: ^9.5.9
   copy_with_extension: ^18.0.0

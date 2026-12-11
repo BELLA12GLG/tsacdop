@@ -246,7 +246,6 @@ class PodcastState extends ChangeNotifier {
       }
     } catch (e) {
       developer.log(e.toString());
-      print("Fetch feed error: $e");
     }
     return (podcast, episodes);
   }
