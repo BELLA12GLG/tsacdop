@@ -220,7 +220,6 @@ class InteractiveEpisodeCardState extends State<InteractiveEpisodeCard>
 
   @override
   Widget build(BuildContext context) {
-    List<FocusedMenuItem> menuItemList = [];
     // if (hideCard) return Center();
     return _FocusedMenuHolderWrapper(
       onTapStart: () async {

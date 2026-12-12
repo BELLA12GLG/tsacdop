@@ -1,29 +1,17 @@
-import 'dart:developer' as developer;
-import 'dart:io';
 
-import 'package:color_thief_dart/color_thief_dart.dart';
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:image/image.dart' as img;
-import 'package:line_icons/line_icons.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:webfeed/webfeed.dart';
 
 import '../../../core/service/database.dart';
 import '../state/podcast_state.dart';
 import '../../settings/state/setting_state.dart';
 import '../../player/model/play_history.dart';
 import '../../../core/extension/extension_helper.dart';
-import '../../../core/misc/helpers.dart';
 import '../../../core/misc/custom_widget.dart';
 import '../../../core/widget/duration_picker.dart';
 
 enum MarkStatus { start, complete, none }
 
-enum RefreshCoverStatus { start, complete, error, none }
 
 class PodcastSetting extends StatefulWidget {
   const PodcastSetting({required this.podcastId, super.key});
@@ -37,7 +25,6 @@ class _PodcastSettingState extends State<PodcastSetting> {
   final _dbHelper = DBHelper();
   late final _pState = context.podcastState;
   MarkStatus _markStatus = MarkStatus.none;
-  RefreshCoverStatus _coverStatus = RefreshCoverStatus.none;
   int _secondsStart = 0;
   int _secondsEnd = 0;
   late bool _markConfirm;
@@ -358,18 +345,6 @@ class _PodcastSettingState extends State<PodcastSetting> {
     }
   }
 
-  Widget _getRefreshStatusIcon(RefreshCoverStatus status, {Color? color}) {
-    switch (status) {
-      case RefreshCoverStatus.none:
-        return Center();
-      case RefreshCoverStatus.start:
-        return CircularProgressIndicator(strokeWidth: 2, color: color);
-      case RefreshCoverStatus.complete:
-        return Icon(Icons.done);
-      case RefreshCoverStatus.error:
-        return Icon(Icons.refresh, color: Colors.red);
-    }
-  }
 }
 
 class _TimePicker extends StatelessWidget {

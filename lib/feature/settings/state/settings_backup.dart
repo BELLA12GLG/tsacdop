@@ -74,7 +74,7 @@ class SettingsBackup extends TsacdopSettings<BackupPreferences> {
 }
 
 class BackupPreferences implements SharedPreferencesWithCache {
-  Map<String, dynamic> prefs;
+  final Map<String, dynamic> prefs;
 
   BackupPreferences() : prefs = {};
 

@@ -201,7 +201,7 @@ class PodcastState extends ChangeNotifier {
     // await Directory(episodeImagesPath).delete(recursive: true);
     try {
       await File(podcast.imagePath).delete();
-    } catch (e) {}
+    } catch (_) {}
     if (_podcastMap.remove(podcastId) != null) deletedIds.add(podcastId);
     await _dbHelper.delPodcast(podcastId);
     notifyListeners();
@@ -225,7 +225,9 @@ class PodcastState extends ChangeNotifier {
         options: Options(responseType: ResponseType.bytes),
       );
       if (response.data != null) {
-        final feed = RssFeed.parse(utf8.decode(response.data!));
+        final xmlContent = utf8.decode(response.data!, allowMalformed: true);
+        final feed = RssFeed.parse(xmlContent);
+        final parsedPubDates = extractRssItemPubDates(xmlContent);
         final digest = sha256.convert(response.data!);
         podcast = PodcastBrief.fromFeed(
           feed,
@@ -243,6 +245,8 @@ class PodcastState extends ChangeNotifier {
               i,
               "",
               Colors.teal,
+              parsedPubDate:
+                  i < parsedPubDates.length ? parsedPubDates[i] : null,
             ),
           );
         }
@@ -525,26 +529,33 @@ class PodcastState extends ChangeNotifier {
       if (response.data != null) {
         final digest = sha256.convert(response.data!);
         if (digest.toString() != podcast.rssHash) {
-          final feed = RssFeed.parse(utf8.decode(response.data!));
+          final xmlContent = utf8.decode(response.data!, allowMalformed: true);
+          final feed = RssFeed.parse(xmlContent);
+          final parsedPubDates = extractRssItemPubDates(xmlContent);
           final items = feed.items ?? [];
           final newEnclosureUrls = items
               .map(urlFromRssItem)
               .whereNot((url) => url == "")
               .toSet();
           final onlyNew = newEnclosureUrls.difference(urls);
-          final onlyNewEpisodes = items
-              .where((i) => onlyNew.contains(urlFromRssItem(i)))
-              .map(
-                (item) => EpisodeBrief.fromRssItem(
+          final onlyNewEpisodes = <EpisodeBrief>[];
+          for (int i = 0; i < items.length; i++) {
+            final item = items[i];
+            if (onlyNew.contains(urlFromRssItem(item))) {
+              onlyNewEpisodes.add(
+                EpisodeBrief.fromRssItem(
                   item,
                   podcast.id,
                   podcast.title,
                   -1,
                   "",
                   Colors.teal,
+                  parsedPubDate:
+                      i < parsedPubDates.length ? parsedPubDates[i] : null,
                 ),
-              )
-              .toList();
+              );
+            }
+          }
           onlyNewEpisodes.sortBy<num>((episode) => episode.pubDate);
           var podcastNew = podcast.withUpdatedInfo(
             feed,

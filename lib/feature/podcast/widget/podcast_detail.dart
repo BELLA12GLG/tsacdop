@@ -122,13 +122,14 @@ class _PodcastDetailState extends State<PodcastDetail> {
                                 displacement: context.paddingTop + 40,
                                 color: cardColorScheme.colorScheme.primary,
                                 onRefresh: () async {
+                                  final s = context.s;
                                   final count = await context.podcastState
                                       .syncPodcast(widget.podcastId);
                                   if (mounted) {
                                     Fluttertoast.showToast(
                                       msg: count != null
-                                          ? context.s.updateEpisodesCount(count)
-                                          : context.s.updateFailed,
+                                          ? s.updateEpisodesCount(count)
+                                          : s.updateFailed,
                                       gravity: ToastGravity.TOP,
                                     );
                                   }

@@ -107,6 +107,7 @@ class _PlaylistDetailState extends State<PlaylistDetail> {
                         title: widget.playlist.name,
                         child: _PlaylistSetting(widget.playlist),
                       ).then((value) {
+                        if (!mounted) return;
                         if (!context.read<AudioState>().playlists.contains(
                           widget.playlist,
                         )) {

@@ -119,12 +119,13 @@ class EpisodeBrief extends Equatable {
     this.podcastTitle,
     this.number,
     this.podcastImagePath,
-    this.primaryColor,
-  ) : id = -1,
+    this.primaryColor, {
+    DateTime? parsedPubDate,
+  }) : id = -1,
       title = item.title ?? item.itunes?.title ?? "",
       enclosureUrl = urlFromRssItem(item),
       pubDate =
-          item.pubDate?.millisecondsSinceEpoch ??
+          (parsedPubDate ?? item.pubDate)?.millisecondsSinceEpoch ??
           DateTime.now().millisecondsSinceEpoch,
       showNotes = linkifyShownotes(
         [
@@ -146,7 +147,10 @@ class EpisodeBrief extends Equatable {
       isExplicit = item.itunes?.explicit ?? false,
       isLiked = false,
       isNew =
-          DateTime.now().difference(item.pubDate ?? DateTime(0)) <
+          DateTime.now().toUtc().difference(
+            (parsedPubDate ?? item.pubDate)?.toUtc() ??
+                DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+          ) <
           Duration(days: 1),
       isPlayed = false,
       isDisplayVersion = true,
@@ -253,8 +257,7 @@ class EpisodeBrief extends Equatable {
                         maxWidth: 400,
                         maxHeight: 400,
                       )
-              : const AssetImage('assets/avatar_backup.png'))
-          as ImageProvider;
+              : const AssetImage('assets/avatar_backup.png'));
 
   late final ImageProvider podcastImageProvider =
       ((podcastImagePath != '')
@@ -265,8 +268,7 @@ class EpisodeBrief extends Equatable {
                         FileImage(File(podcastImagePath)),
                       )
                     : const AssetImage('assets/avatar_backup.png')
-              : const AssetImage('assets/avatar_backup.png'))
-          as ImageProvider;
+              : const AssetImage('assets/avatar_backup.png'));
 
   // late final ImageProvider
   //     episodeOrPodcastImageProvider = // TODO: Control internet usage

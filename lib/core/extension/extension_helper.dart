@@ -133,7 +133,9 @@ extension IntExtension on int {
     final s = context.s;
     final date = DateTime.fromMillisecondsSinceEpoch(this, isUtc: true);
     final difference = DateTime.now().toUtc().difference(date);
-    if (difference.inMinutes < 30) {
+    if (difference.isNegative) {
+      return DateFormat.yMMMd().format(date.toLocal());
+    } else if (difference.inMinutes < 30) {
       return s.minsAgo(difference.inMinutes);
     } else if (difference.inMinutes < 60) {
       return s.hoursAgo(0);
@@ -171,7 +173,9 @@ extension DateTimeExtension on DateTime {
   String toRelativeString(BuildContext context) {
     final s = context.s;
     final difference = DateTime.now().toUtc().difference(this);
-    if (difference.inMinutes < 30) {
+    if (difference.isNegative) {
+      return DateFormat.yMMMd().format(toLocal());
+    } else if (difference.inMinutes < 30) {
       return s.minsAgo(difference.inMinutes);
     } else if (difference.inMinutes < 60) {
       return s.hoursAgo(0);
@@ -317,8 +321,10 @@ extension StringExtension on String {
     return Color.fromRGBO(color[0], color[1], color[2], 1);
   }
 
-  Color toargbColor() =>
-      isNotEmpty ? Color(int.parse(this, radix: 16)) : Colors.teal[500]!;
+  Color toargbColor() {
+    final parsed = int.tryParse(this, radix: 16);
+    return parsed != null ? Color(parsed) : Colors.teal[500]!;
+  }
 
   bool isXimalaya() {
     var ximalaya = RegExp(r"ximalaya.com");

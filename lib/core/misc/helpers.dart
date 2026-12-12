@@ -1,4 +1,6 @@
 import 'dart:convert';
+
+import 'package:xml/xml.dart' as xml;
 import 'dart:io';
 import 'dart:math';
 import 'dart:isolate';
@@ -217,4 +219,102 @@ Future<File> datedSaveFile(String type, String extension) async {
     path.join(tempdir.path, 'tsacdop_${type}_$datePlus.$extension'),
   );
   return file;
+}
+
+
+const Map<String, int> _rssMonths = {
+  'jan': 1,
+  'feb': 2,
+  'mar': 3,
+  'apr': 4,
+  'may': 5,
+  'jun': 6,
+  'jul': 7,
+  'aug': 8,
+  'sep': 9,
+  'oct': 10,
+  'nov': 11,
+  'dec': 12,
+};
+
+const Map<String, int> _rssTzOffsetsMinutes = {
+  'UTC': 0,
+  'GMT': 0,
+  'UT': 0,
+  'Z': 0,
+  'EST': -5 * 60,
+  'EDT': -4 * 60,
+  'CST': -6 * 60,
+  'CDT': -5 * 60,
+  'MST': -7 * 60,
+  'MDT': -6 * 60,
+  'PST': -8 * 60,
+  'PDT': -7 * 60,
+  'AKST': -9 * 60,
+  'AKDT': -8 * 60,
+  'HST': -10 * 60,
+};
+
+final RegExp _rfc2822PubDateRegex = RegExp(
+  r'^(?:[A-Za-z]{3}\s*,\s*)?'
+  r'(\d{1,2})\s+([A-Za-z]{3})\s+(\d{2,4})'
+  r'(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?'
+  r'(?:\s+([+-]\d{4}|[A-Za-z]{1,5}))?$',
+);
+
+/// Parses RSS `<pubDate>` strings (RFC 2822 or ISO-8601) into UTC [DateTime],
+/// preserving explicit timezone offsets that `webfeed` drops.
+DateTime? parseRssPubDate(String? raw) {
+  if (raw == null) return null;
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty) return null;
+
+  final match = _rfc2822PubDateRegex.firstMatch(trimmed);
+  if (match != null) {
+    final day = int.tryParse(match.group(1)!);
+    final month = _rssMonths[match.group(2)!.toLowerCase()];
+    var year = int.tryParse(match.group(3)!);
+    if (day == null || month == null || year == null) return null;
+    if (year < 100) year += year >= 70 ? 1900 : 2000;
+
+    final hour = int.tryParse(match.group(4) ?? '0') ?? 0;
+    final minute = int.tryParse(match.group(5) ?? '0') ?? 0;
+    final second = int.tryParse(match.group(6) ?? '0') ?? 0;
+
+    var offsetMinutes = 0;
+    final tz = match.group(7);
+    if (tz != null && tz.isNotEmpty) {
+      if ((tz.startsWith('+') || tz.startsWith('-')) && tz.length == 5) {
+        final sign = tz.startsWith('-') ? -1 : 1;
+        final tzHours = int.tryParse(tz.substring(1, 3)) ?? 0;
+        final tzMins = int.tryParse(tz.substring(3, 5)) ?? 0;
+        offsetMinutes = sign * (tzHours * 60 + tzMins);
+      } else {
+        offsetMinutes = _rssTzOffsetsMinutes[tz.toUpperCase()] ?? 0;
+      }
+    }
+    return DateTime.utc(
+      year,
+      month,
+      day,
+      hour,
+      minute,
+      second,
+    ).subtract(Duration(minutes: offsetMinutes));
+  }
+
+  return DateTime.tryParse(trimmed)?.toUtc();
+}
+
+/// Extracts UTC `<pubDate>` values for each `<item>` in an RSS feed XML string.
+List<DateTime?> extractRssItemPubDates(String xmlContent) {
+  try {
+    final doc = xml.XmlDocument.parse(xmlContent);
+    return [
+      for (final item in doc.findAllElements('item'))
+        parseRssPubDate(item.getElement('pubDate')?.innerText),
+    ];
+  } catch (_) {
+    return const [];
+  }
 }

@@ -1146,7 +1146,6 @@ class ControlPanel extends StatefulWidget {
     this.onClose,
     this.maxHeight,
     this.isPlayingPage = false,
-    super.key,
   });
   final VoidCallback? onExpand;
   final VoidCallback? onClose;
@@ -1161,7 +1160,6 @@ class _ControlPanelState extends State<ControlPanel>
   double _setSpeed = 0;
   late AnimationController _controller;
   late AnimationController _playPauseController;
-  late Animation<double> _playPauseAnimation;
   late AnimationController _rewindController;
   late AnimationController _fastForwardController;
   late Animation<double> _animation;
@@ -1206,11 +1204,6 @@ class _ControlPanelState extends State<ControlPanel>
               setState(() {});
             }
           });
-    _playPauseAnimation = CurvedAnimation(
-      parent: _playPauseController,
-      curve: Curves.easeOutBack,
-      reverseCurve: Curves.easeInBack,
-    );
   }
 
   @override

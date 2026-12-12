@@ -833,16 +833,10 @@ class DBHelper {
           rssHash: item['rss_hash'],
           author: item['author'],
           provider: item['provider'],
-          firesideHosts: item['hosts'] != ""
-              ? json
-                    .decode(item['hosts'])['hosts']
-                    .cast<Map<String, Object>>()
-                    .map<PodcastHost>(PodcastHost.fromJson)
-                    .toList()
-              : [],
+          firesideHosts: _parseHosts(item['hosts']),
           description: item['description'],
           webpage: item['link'],
-          funding: List<String>.from(jsonDecode(item['funding'])),
+          funding: _parseFunding(item['funding']),
           imageUrl: item['imageUrl'],
           imagePath: item['imagePath'],
           firesideBackgroundImage: item['background_image'],
@@ -859,6 +853,31 @@ class DBHelper {
       }
     }
     return podcasts;
+  }
+
+  static List<PodcastHost> _parseHosts(Object? raw) {
+    if (raw is! String || raw.isEmpty) return [];
+    try {
+      final decoded = json.decode(raw);
+      if (decoded is Map<String, dynamic> && decoded['hosts'] is List) {
+        return (decoded['hosts'] as List)
+            .whereType<Map<String, dynamic>>()
+            .map(PodcastHost.fromJson)
+            .toList();
+      }
+    } catch (_) {}
+    return [];
+  }
+
+  static List<String> _parseFunding(Object? raw) {
+    if (raw is! String || raw.isEmpty) return [];
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is List) {
+        return decoded.whereType<String>().toList();
+      }
+    } catch (_) {}
+    return [];
   }
 
   Future<void> savePodcastProperties(
@@ -1076,11 +1095,12 @@ class DBHelper {
   }
 
   Future<void> saveHistory(PlayHistory history) async {
-    if (history.url!.substring(0, 7) != 'file://') {
+    final url = history.url;
+    if (url != null && !url.startsWith('file://')) {
       var dbClient = await database;
       final milliseconds = DateTime.now().millisecondsSinceEpoch;
       var recent = await getPlayHistory(1);
-      if (recent.isNotEmpty && recent.first.url == history.url) {
+      if (recent.isNotEmpty && recent.first.url == url && recent.first.playdate != null) {
         await dbClient.rawDelete("DELETE FROM PlayHistory WHERE add_date = ?", [
           recent.first.playdate!.millisecondsSinceEpoch,
         ]);
@@ -1091,11 +1111,11 @@ class DBHelper {
        VALUES (?, ?, ?, ?, ?, ?) """,
           [
             history.title,
-            history.url,
+            url,
             history.seconds,
             history.seekValue,
             milliseconds,
-            history.seekValue! > 0.95 ? 1 : 0,
+            (history.seekValue ?? 0) > 0.95 ? 1 : 0,
           ],
         );
       });

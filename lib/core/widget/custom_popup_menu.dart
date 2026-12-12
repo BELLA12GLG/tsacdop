@@ -4,10 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../extension/extension_helper.dart';
 
 const Duration _kMenuDuration = Duration(milliseconds: 300);
-const double _kMenuCloseIntervalEnd = 2.0 / 3.0;
 const double _kMenuMaxWidth = 5.0 * _kMenuWidthStep;
 const double _kMenuMinWidth = 2.0 * _kMenuWidthStep;
-const double _kMenuVerticalPadding = 8.0;
 const double _kMenuWidthStep = 56.0;
 const double _kMenuScreenPadding = 8.0;
 
@@ -523,7 +521,7 @@ class MyPopupMenuButtonState<T> extends State<MyPopupMenuButton<T>> {
   void showButtonMenu() async {
     if (widget.beforeOpened != null) {
       final result = await widget.beforeOpened!();
-      if (!result) return;
+      if (!result || !mounted) return;
     }
     final popupMenuTheme = PopupMenuTheme.of(context);
     final button = context.findRenderObject() as RenderBox;
@@ -656,7 +654,6 @@ class MyPopupMenuItem<T> extends StatefulWidget {
 
   final Widget child;
 
-  @override
   bool represents(T? value) => value == this.value;
 
   @override

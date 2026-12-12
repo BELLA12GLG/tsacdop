@@ -1161,7 +1161,7 @@ class _NewPlaylistState extends State<_NewPlaylist> {
                         });
                       }
                       if (!(await _checkPermmison())) {
-                        Navigator.of(context).pop();
+                        if (context.mounted) Navigator.of(context).pop();
                         return;
                       }
                       final episodes = await _loadLocalFolder();

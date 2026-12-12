@@ -6,7 +6,6 @@ import 'package:line_icons/line_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/extension/extension_helper.dart';
-import '../../../core/misc/custom_widget.dart';
 import '../../../core/misc/general_dialog.dart';
 import '../../../core/misc/helpers.dart';
 import '../../../core/service/database.dart';
@@ -106,8 +105,9 @@ class _DataBackupState extends State<DataBackup> {
                       final files = await FilePicker.pickFiles(
                         type: FileType.any,
                       );
-                      if (files.isNotEmpty && context.mounted) {
-                        importOpml(context, File(files.first.path!));
+                      final path = files.firstOrNull?.path;
+                      if (path != null && context.mounted) {
+                        importOpml(context, File(path));
                       }
                     }),
                   ),
@@ -219,9 +219,10 @@ class _DataBackupState extends State<DataBackup> {
                       final files = await FilePicker.pickFiles(
                         type: FileType.any,
                       );
-                      if (files.isNotEmpty && context.mounted) {
+                      final path = files.firstOrNull?.path;
+                      if (path != null && context.mounted) {
                         final ok = await context.settingState.restore(
-                          File(files.first.path!),
+                          File(path),
                           _prefCategories,
                           _settingsPassword,
                         );
@@ -305,9 +306,10 @@ class _DataBackupState extends State<DataBackup> {
                       final files = await FilePicker.pickFiles(
                         type: FileType.any,
                       );
-                      if (files.isNotEmpty && context.mounted) {
+                      final path = files.firstOrNull?.path;
+                      if (path != null && context.mounted) {
                         final ok = await context.settingState.restoreLegacy(
-                          File(files.first.path!),
+                          File(path),
                           _prefCategories,
                         );
                         await Fluttertoast.showToast(
@@ -389,9 +391,10 @@ class _DataBackupState extends State<DataBackup> {
                       final files = await FilePicker.pickFiles(
                         type: FileType.any,
                       );
-                      if (files.isNotEmpty && context.mounted) {
+                      final path = files.firstOrNull?.path;
+                      if (path != null && context.mounted) {
                         final ok = await DBHelper().restore(
-                          File(files.first.path!),
+                          File(path),
                           _databaseCategories,
                           _databasePassword,
                           context.downloadState,

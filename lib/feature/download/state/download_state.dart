@@ -1,16 +1,12 @@
 import 'dart:async';
 import 'dart:developer' as developer;
-import 'dart:developer' as dev;
 import 'dart:io';
-import 'dart:isolate';
-import 'dart:ui';
 
 import 'package:background_downloader/background_downloader.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 
 import '../../../core/service/database.dart';

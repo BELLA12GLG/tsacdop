@@ -124,6 +124,7 @@ void importOpml(BuildContext context, File file) async {
   final s = context.s;
   try {
     final opml = file.readAsStringSync();
+    PodcastsBackup.parseOPML(opml);
     context.podcastState.subscribeOpml(opml);
     showDialog(context: context, builder: (context) => OpmlImportPopup());
   } catch (e) {
@@ -241,27 +242,31 @@ class PodcastsBackup {
     var content = xml.XmlDocument.parse(opml);
     var title = content
         .findAllElements('head')
-        .first
-        .findElements('title')
-        .first
-        .innerText;
+        .firstOrNull
+        ?.findElements('title')
+        .firstOrNull
+        ?.innerText ?? '';
     developer.log(title, name: 'Import OPML');
-    var outlines = content
-        .findAllElements('body')
-        .first
-        .findElements('outline');
+    final body = content.findAllElements('body').firstOrNull;
+    if (body == null) {
+      throw const FormatException('Missing OPML body');
+    }
+    var outlines = body.findElements('outline');
     data['Home'] = [];
     for (final outline in outlines) {
       final type = outline.getAttribute('type');
-      if (type == "rss") {
+      final xmlUrl = outline.getAttribute('xmlUrl');
+      if (type == "rss" || (type == null && xmlUrl != null && xmlUrl.isNotEmpty)) {
         data['Home']!.add(.parse(outline));
       } else if (type == null || type == "group") {
-        var title = outline.getAttribute('title');
+        var groupTitle =
+            outline.getAttribute('title') ?? outline.getAttribute('text');
         var total = outline
             .findElements('outline')
             .map((ele) => OpmlOutline.parse(ele))
             .toList();
-        data[title!] = total;
+        final key = (groupTitle == null || groupTitle.isEmpty) ? 'Home' : groupTitle;
+        data.putIfAbsent(key, () => []).addAll(total);
       }
     }
     return data;

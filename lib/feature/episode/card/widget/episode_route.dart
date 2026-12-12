@@ -333,9 +333,6 @@ class EpisodeCardDetailRoute extends ModalRoute {
       parent: animation,
       curve: Curves.easeInOutCirc,
     );
-    final nameAnimation = numberAndNameHero.nameVisible!
-        ? kAlwaysCompleteAnimation
-        : sizeAnimation;
     final size = cardHero.sizeTween.evaluate(sizeAnimation);
     return Stack(
       children: [

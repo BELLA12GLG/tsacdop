@@ -25,7 +25,7 @@ class Chapters {
 
   Chapters.fromJson(Map<String, dynamic> json) {
     img = json['img'];
-    startTime = json['startTime'];
+    startTime = (json['startTime'] as num?)?.toInt();
     title = json['title'];
     url = json['url'];
   }

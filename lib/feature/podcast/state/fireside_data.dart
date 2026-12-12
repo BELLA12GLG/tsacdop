@@ -9,10 +9,6 @@ class FiresideData {
   final String? id;
   final String? link;
 
-  String? _background;
-  String? get background => _background;
-  List<PodcastHost>? _hosts;
-  List<PodcastHost>? get hosts => _hosts;
   FiresideData(this.id, this.link);
 
   final DBHelper _dbHelper = DBHelper();
@@ -35,19 +31,20 @@ class FiresideData {
     if (response.statusCode == 200) {
       var doc = parse(response.data);
       var reg = RegExp(r'https(.+)jpg');
-      var backgroundImage = reg.stringMatch(
-        doc.body!
-            .getElementsByClassName('hero-background')
-            .first
-            .attributes
-            .toString(),
-      );
-      var ul = doc.body!.getElementsByClassName('episode-hosts').first.children;
+      final body = doc.body;
+      if (body == null) return;
+      final heroAttrs = body
+          .getElementsByClassName('hero-background')
+          .firstOrNull
+          ?.attributes
+          .toString();
+      var backgroundImage = heroAttrs != null ? reg.stringMatch(heroAttrs) : null;
+      var ul = body.getElementsByClassName('episode-hosts').firstOrNull?.children ?? const [];
       var hosts = <PodcastHost>[];
       for (var element in ul) {
         PodcastHost host;
         var name = element.text.trim();
-        var image = element.children.first.children.first.attributes.toString();
+        var image = element.children.firstOrNull?.children.firstOrNull?.attributes.toString() ?? '';
         host = PodcastHost(
           name,
           reg.stringMatch(image) ??
@@ -76,7 +73,7 @@ class PodcastHost {
     return {'name': name, 'image': image};
   }
 
-  static PodcastHost fromJson(Map<String, Object> json) {
+  static PodcastHost fromJson(Map<String, dynamic> json) {
     return PodcastHost(json['name'] as String?, json['image'] as String?);
   }
 }

@@ -135,8 +135,9 @@ class HomeMenu extends StatelessWidget {
                 context.podcastState.syncAllPodcasts();
               case 2:
                 var files = await FilePicker.pickFiles(type: FileType.any);
-                if (files.isNotEmpty && context.mounted) {
-                  importOpml(context, File(files.first.path!));
+                final filePath = files.firstOrNull?.path;
+                if (filePath != null && context.mounted) {
+                  importOpml(context, File(filePath));
                 }
               case 3:
                 Navigator.push(

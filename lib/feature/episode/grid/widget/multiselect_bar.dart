@@ -792,7 +792,7 @@ class __NewPlaylistState extends State<_NewPlaylist> {
                 episodeIds: widget.episodeIds,
               );
               await context.audioState.addPlaylist(playlist);
-              Navigator.of(context).pop();
+              if (context.mounted) Navigator.of(context).pop();
             }
           },
           child: Text(
@@ -1191,19 +1191,20 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                         liked = value;
                         if (value!) {
                           await episodeState.setLiked(selectedEpisodeIds);
-                          if (mounted) setState(() => actionLock = false);
+                          if (!mounted) return;
+                          setState(() => actionLock = false);
                           Fluttertoast.showToast(
                             msg: context.s.liked,
                             gravity: ToastGravity.BOTTOM,
                           );
-                          OverlayEntry overlayEntry;
-                          overlayEntry = createOverlayEntry(context);
+                          final overlayEntry = createOverlayEntry(context);
                           Overlay.of(context).insert(overlayEntry);
                           await Future.delayed(Duration(seconds: 2));
-                          overlayEntry.remove();
+                          if (overlayEntry.mounted) overlayEntry.remove();
                         } else {
                           await episodeState.unsetLiked(selectedEpisodeIds);
-                          if (mounted) setState(() => actionLock = false);
+                          if (!mounted) return;
+                          setState(() => actionLock = false);
                           Fluttertoast.showToast(
                             msg: context.s.unlike,
                             gravity: ToastGravity.BOTTOM,
@@ -1246,16 +1247,20 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                         played = value;
                         if (value!) {
                           await episodeState.setPlayed(selectedEpisodeIds);
-                          Fluttertoast.showToast(
-                            msg: context.s.markListened,
-                            gravity: ToastGravity.BOTTOM,
-                          );
+                          if (mounted) {
+                            Fluttertoast.showToast(
+                              msg: context.s.markListened,
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          }
                         } else {
                           await episodeState.unsetPlayed(selectedEpisodeIds);
-                          Fluttertoast.showToast(
-                            msg: context.s.markNotListened,
-                            gravity: ToastGravity.BOTTOM,
-                          );
+                          if (mounted) {
+                            Fluttertoast.showToast(
+                              msg: context.s.markNotListened,
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          }
                         }
                       }
                       if (mounted) setState(() => actionLock = false);
@@ -1314,10 +1319,12 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                                 .manualDownload(context, selectedEpisodeIds);
                             if (started) {
                               // TODO: Make the icon reflect this
-                              Fluttertoast.showToast(
-                                msg: context.s.downloading,
-                                gravity: ToastGravity.BOTTOM,
-                              );
+                              if (mounted) {
+                                Fluttertoast.showToast(
+                                  msg: context.s.downloading,
+                                  gravity: ToastGravity.BOTTOM,
+                                );
+                              }
                             } else {
                               downloaded = origDownloaded;
                             }
@@ -1329,10 +1336,12 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                               );
                             }
                             await Future.wait(futures);
-                            Fluttertoast.showToast(
-                              msg: context.s.downloadRemovedToast,
-                              gravity: ToastGravity.BOTTOM,
-                            );
+                            if (mounted) {
+                              Fluttertoast.showToast(
+                                msg: context.s.downloadRemovedToast,
+                                gravity: ToastGravity.BOTTOM,
+                              );
+                            }
                           }
                         }
                       }
@@ -1382,10 +1391,12 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                             selectionController.selectedEpisodes;
                         isNew = false;
                         await episodeState.unsetNew(selectedEpisodeIds);
-                        Fluttertoast.showToast(
-                          msg: context.s.removeNewMark,
-                          gravity: ToastGravity.BOTTOM,
-                        );
+                        if (mounted) {
+                          Fluttertoast.showToast(
+                            msg: context.s.removeNewMark,
+                            gravity: ToastGravity.BOTTOM,
+                          );
+                        }
                       }
                       if (mounted) setState(() => actionLock = false);
                     },
@@ -1472,19 +1483,23 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                             selectedEpisodeIds,
                             playlist: playlist,
                           );
-                          await Fluttertoast.showToast(
-                            msg: context.s.toastAddPlaylist,
-                            gravity: ToastGravity.BOTTOM,
-                          );
+                          if (mounted) {
+                            await Fluttertoast.showToast(
+                              msg: context.s.toastAddPlaylist,
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          }
                         } else {
                           await audio.removeFromPlaylist(
                             selectedEpisodeIds,
                             playlist: playlist,
                           );
-                          await Fluttertoast.showToast(
-                            msg: context.s.toastRemovePlaylist,
-                            gravity: ToastGravity.BOTTOM,
-                          );
+                          if (mounted) {
+                            await Fluttertoast.showToast(
+                              msg: context.s.toastRemovePlaylist,
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          }
                         }
                       }
                       if (mounted) setState(() => actionLock = false);
@@ -1531,19 +1546,23 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                             index: audio.playlist.length > 0 ? 1 : 0,
                             playlist: playlist,
                           );
-                          await Fluttertoast.showToast(
-                            msg: context.s.toastAddPlaylist,
-                            gravity: ToastGravity.BOTTOM,
-                          );
+                          if (mounted) {
+                            await Fluttertoast.showToast(
+                              msg: context.s.toastAddPlaylist,
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          }
                         } else {
                           await audio.removeFromPlaylist(
                             selectedEpisodeIds,
                             playlist: playlist,
                           );
-                          await Fluttertoast.showToast(
-                            msg: context.s.toastRemovePlaylist,
-                            gravity: ToastGravity.BOTTOM,
-                          );
+                          if (mounted) {
+                            await Fluttertoast.showToast(
+                              msg: context.s.toastRemovePlaylist,
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          }
                         }
                       }
 
@@ -1598,10 +1617,12 @@ class _MultiselectActionBarState extends State<_MultiselectActionBar> {
                           if (context.mounted && !context.audioState.playing) {
                             context.audioState.resumeAudio();
                           }
-                          await Fluttertoast.showToast(
-                            msg: context.s.toastAddPlaylist,
-                            gravity: ToastGravity.BOTTOM,
-                          );
+                          if (context.mounted) {
+                            await Fluttertoast.showToast(
+                              msg: context.s.toastAddPlaylist,
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          }
                         }
                         if (mounted) setState(() => actionLock = false);
                       },

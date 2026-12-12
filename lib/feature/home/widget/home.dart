@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart' hide NestedScrollView, showSearch;
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:line_icons/line_icons.dart';
@@ -36,7 +35,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   final GlobalKey searchKey = GlobalKey();
   late TabController controller = TabController(length: 1, vsync: this);
 
-  final _androidAppRetain = MethodChannel("android_app_retain");
   double top = 0;
 
   late SettingState settingState = context.settingState;
@@ -384,7 +382,9 @@ class _PlaylistButton extends StatelessWidget {
               );
             case 1:
               await audio.playFromLastPosition();
-              await Navigator.maybePop<int>(context);
+              if (context.mounted) {
+                await Navigator.maybePop<int>(context);
+              }
           }
         },
       ),

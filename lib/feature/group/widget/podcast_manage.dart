@@ -300,7 +300,6 @@ class _PodcastManageState extends State<PodcastManage>
   }
 
   Widget _faButton() {
-    final s = context.s;
     return InkWell(
       onTap: () async {
         !_showSetting

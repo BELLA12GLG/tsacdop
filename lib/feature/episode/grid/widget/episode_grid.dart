@@ -356,7 +356,6 @@ class EpisodeGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scrollController = ScrollController();
     if (episodeIds.isNotEmpty) {
       return SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: 10),

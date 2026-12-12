@@ -247,43 +247,54 @@ class BrowsableLibrary {
           }).toList();
           break;
         case ['epi', 'rec', final parentId, final index, ...]:
-          final List<int> episodeIds = root[parentId]!
-              .map((mItem) => int.parse(mItem.id.split(':').last))
+          final items = root[parentId];
+          if (items == null) break;
+          final List<int> episodeIds = items
+              .map((mItem) => int.tryParse(mItem.id.split(':').last))
+              .whereType<int>()
               .toList();
           final playlist = Playlist(
             S.current.homeTabMenuRecent,
             episodeIds: episodeIds,
           );
           await audioState.addPlaylist(playlist);
-          await audioState.playlistLoad(playlist, index: int.parse(index));
+          await audioState.playlistLoad(playlist, index: int.tryParse(index) ?? 0);
           break;
         case ['epi', 'grp', final parentId, final index, ...]:
-          final List<int> episodeIds = root[parentId]!
-              .map((mItem) => int.parse(mItem.id.split(':').last))
+          final groupKey = 'grp:$parentId';
+          final items = root[groupKey];
+          if (items == null) break;
+          final List<int> episodeIds = items
+              .map((mItem) => int.tryParse(mItem.id.split(':').last))
+              .whereType<int>()
               .toList();
-          final groupTitle = root[AudioService.browsableRootId]!
-              .firstWhere((mItem) => mItem.id == parentId)
-              .title;
+          final groupTitle = root[groupsId]
+              ?.firstWhereOrNull((mItem) => mItem.id == groupKey)
+              ?.title ?? '';
           final playlist = Playlist(
             "${S.current.groups(1)}: $groupTitle",
             episodeIds: episodeIds,
           );
           await audioState.addPlaylist(playlist);
-          await audioState.playlistLoad(playlist, index: int.parse(index));
+          await audioState.playlistLoad(playlist, index: int.tryParse(index) ?? 0);
           break;
         case ['epi', 'pod', final parentId, final index, ...]:
-          final List<int> episodeIds = root[parentId]!
-              .map((mItem) => int.parse(mItem.id.split(':').last))
+          final podKey = 'pod:$parentId';
+          final items = root[podKey];
+          if (items == null) break;
+          final List<int> episodeIds = items
+              .map((mItem) => int.tryParse(mItem.id.split(':').last))
+              .whereType<int>()
               .toList();
-          final podcastTitle = root[AudioService.browsableRootId]!
-              .firstWhere((mItem) => mItem.id == parentId)
-              .title;
+          final podcastTitle = root[podcastsId]
+              ?.firstWhereOrNull((mItem) => mItem.id == podKey)
+              ?.title ?? '';
           final playlist = Playlist(
             "${S.current.podcast(1)}: $podcastTitle",
             episodeIds: episodeIds,
           );
           await audioState.addPlaylist(playlist);
-          await audioState.playlistLoad(playlist, index: int.parse(index));
+          await audioState.playlistLoad(playlist, index: int.tryParse(index) ?? 0);
           break;
         case ['epi', 'lst', final parentId, final index, ...]:
           final playlist = audioState.playlists.firstWhere(

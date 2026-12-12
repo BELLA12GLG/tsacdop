@@ -228,8 +228,7 @@ class PodcastBrief extends Equatable {
                 192,
                 FileImage(File(imagePath)),
               )
-            : const AssetImage('assets/avatar_backup.png'))
-        as ImageProvider<Object>;
+            : const AssetImage('assets/avatar_backup.png'));
   }
 
   late final ColorScheme colorSchemeLight = ColorScheme.fromSeed(

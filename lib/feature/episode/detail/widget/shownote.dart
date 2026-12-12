@@ -38,10 +38,11 @@ class ShowNote extends StatelessWidget {
                 },
                 data: description,
                 onLinkTap: (url, _, __) {
-                  if (url!.substring(0, 3) == '#t=') {
+                  if (url == null || url.isEmpty) return;
+                  if (url.startsWith('#t=')) {
                     final seconds = _getTimeStamp(url);
-                    if (playEpisodeId == episodeId) {
-                      audio.seekTo(seconds! * 1000);
+                    if (seconds != null && playEpisodeId == episodeId) {
+                      audio.seekTo(seconds * 1000);
                     }
                   } else {
                     url.launchUrl();
@@ -73,17 +74,23 @@ class ShowNote extends StatelessWidget {
   }
 
   int? _getTimeStamp(String url) {
+    if (!url.startsWith('#t=')) return null;
     final time = url.substring(3).trim();
     final data = time.split(':');
-    int? seconds;
     if (data.length == 3) {
-      seconds =
-          int.tryParse(data[0])! * 3600 +
-          int.tryParse(data[1])! * 60 +
-          int.tryParse(data[2])!;
+      final h = int.tryParse(data[0]);
+      final m = int.tryParse(data[1]);
+      final s = int.tryParse(data[2]);
+      if (h != null && m != null && s != null) {
+        return h * 3600 + m * 60 + s;
+      }
     } else if (data.length == 2) {
-      seconds = int.tryParse(data[0])! * 60 + int.tryParse(data[1])!;
+      final m = int.tryParse(data[0]);
+      final s = int.tryParse(data[1]);
+      if (m != null && s != null) {
+        return m * 60 + s;
+      }
     }
-    return seconds;
+    return null;
   }
 }

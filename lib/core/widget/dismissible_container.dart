@@ -90,14 +90,16 @@ class _DismissibleContainerState extends State<DismissibleContainer> {
                     setState(() {
                       _delete = true;
                     });
+                    final messenger = ScaffoldMessenger.of(context);
+                    final primaryColor = context.primaryColor;
                     await audio.removeFromPlaylistAt(
                       widget.index,
                       playlist: widget.playlist,
                     );
                     widget.onRemove!();
                     final episodeRemoved = widget.episodeId;
-                    ScaffoldMessenger.of(context).removeCurrentSnackBar();
-                    ScaffoldMessenger.of(context).showSnackBar(
+                    messenger.removeCurrentSnackBar();
+                    messenger.showSnackBar(
                       SnackBar(
                         behavior: SnackBarBehavior.floating,
                         backgroundColor: Colors.grey[800],
@@ -106,7 +108,7 @@ class _DismissibleContainerState extends State<DismissibleContainer> {
                           style: TextStyle(color: Colors.white),
                         ),
                         action: SnackBarAction(
-                          textColor: context.primaryColor,
+                          textColor: primaryColor,
                           label: s.undo,
                           onPressed: () async {
                             await audio.addToPlaylist(

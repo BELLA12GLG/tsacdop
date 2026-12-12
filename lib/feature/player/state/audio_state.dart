@@ -1784,7 +1784,6 @@ class CustomAudioHandler extends BaseAudioHandler
   /// Playback is paused while interrupted
   bool _interrupted = false;
 
-  int get _index => _player.currentIndex!;
   Duration _position = const Duration();
   bool get hasNext => queue.value.isNotEmpty;
   MediaItem? get currentMediaItem => mediaItem.value;

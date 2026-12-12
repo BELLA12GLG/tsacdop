@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:background_downloader/background_downloader.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:line_icons/line_icons.dart';
@@ -13,7 +12,6 @@ import '../../../core/misc/custom_widget.dart';
 import '../../../core/misc/general_dialog.dart';
 import '../../../core/service/database.dart';
 import '../../download/state/download_state.dart';
-import '../../download/state/episode_task.dart';
 import '../../download/widget/episode_download.dart';
 import '../../episode/grid/widget/action_bar.dart';
 import '../../episode/state/episode_brief.dart';
@@ -452,22 +450,6 @@ class _PodcastDownloadFolderPageState
     _downloadedIds = await _getEpisodeIds(108);
     await _loadAvailable();
     if (mounted) setState(() {});
-  }
-
-  bool _isTaskActive(EpisodeTask task) {
-    final status = task.status?.status;
-    return status == null ||
-        status == TaskStatus.enqueued ||
-        status == TaskStatus.running ||
-        status == TaskStatus.waitingToRetry;
-  }
-
-  bool _isTaskResumable(EpisodeTask task) {
-    final status = task.status?.status;
-    return status == TaskStatus.paused ||
-        status == TaskStatus.failed ||
-        status == TaskStatus.canceled ||
-        status == TaskStatus.notFound;
   }
 
   List<int> _currentItems(DownloadState dState) {
