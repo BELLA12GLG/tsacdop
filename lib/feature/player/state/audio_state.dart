@@ -38,7 +38,18 @@ class AudioState extends ChangeNotifier {
   /// Set this before adding the first listener.
   BrowsableLibrary? browsableLibrary;
 
-  AudioState();
+  AudioState() : _initializeOverride = null;
+
+  @visibleForTesting
+  AudioState.withInitializer(Future<void> Function() initializer)
+    : _initializeOverride = initializer;
+
+  final Future<void> Function()? _initializeOverride;
+  Future<void>? _initialization;
+  bool _disposed = false;
+  bool _handlerCreated = false;
+  bool _settingsCallbackRegistered = false;
+  late final VoidCallback _playbackSettingsCallback = onPlaybackChanged;
 
   /// Settings varibales
 
@@ -366,14 +377,39 @@ class AudioState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Assumed to be called once.
   @override
-  void addListener(VoidCallback listener) async {
-    await Future.delayed(Duration(seconds: 1));
-    _settingState.onPlaybackChanged = onPlaybackChanged;
+  void addListener(VoidCallback listener) {
+    super.addListener(listener);
+    if (_initialization == null) {
+      final initialization = _initialize();
+      _initialization = initialization;
+      unawaited(
+        initialization.catchError((Object error, StackTrace stackTrace) {
+          dev.log(
+            'Failed to initialize audio',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }),
+      );
+    }
+  }
+
+  Future<void> _initialize() async {
+    final override = _initializeOverride;
+    if (override != null) {
+      await override();
+      if (!_disposed) notifyListeners();
+      return;
+    }
+    await Future.delayed(const Duration(seconds: 1));
+    if (_disposed) return;
     await initPlaylists();
+    if (_disposed) return;
     await loadSavedPosition();
+    if (_disposed) return;
     final mapper = await ManufacturerControlMapper.getMapper(_mapperOverride);
+    if (_disposed) return;
     _audioHandler = await AudioService.init(
       builder: () => CustomAudioHandler(
         this,
@@ -386,7 +422,10 @@ class AudioState extends ChangeNotifier {
       ),
       config: _config,
     );
+    _handlerCreated = true;
+    if (_disposed) return;
     await _audioHandler.initPlayer();
+    if (_disposed) return;
     await _audioHandler.setSpeed(_currentSpeed);
     await _audioHandler.setSkipSilence(_skipSilence);
     await _audioHandler.setVolumeBoost(_volumeBoost);
@@ -395,16 +434,59 @@ class AudioState extends ChangeNotifier {
     await _loadPlayer();
     await _setSleepTimerSchedule();
     _addHandlerListeners();
-    super.addListener(listener);
-    notifyListeners();
+    if (!_disposed) {
+      _settingState.onPlaybackChanged = _playbackSettingsCallback;
+      _settingsCallbackRegistered = true;
+      onPlaybackChanged();
+      notifyListeners();
+    }
   }
 
   @override
-  void dispose() async {
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  Future<void> _disposeResources() async {
+    try {
+      final initialization = _initialization;
+      if (initialization != null) await initialization;
+    } catch (_) {
+      // Initialization errors are already logged at the call site.
+    }
+    _scheduleTimer.cancel();
+    _sleepTimer.cancel();
+    _clearUndoSeekTimer?.cancel();
+    if (_settingsCallbackRegistered &&
+        identical(_settingState.onPlaybackChanged, _playbackSettingsCallback)) {
+      _settingState.onPlaybackChanged = null;
+    }
     await _mediaItemSubscription?.cancel();
     await _playbackStateSubscription?.cancel();
     await _customEventSubscription?.cancel();
-    await _audioHandler.disposePlayer();
+    if (_handlerCreated) await _audioHandler.disposePlayer();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _scheduleTimer.cancel();
+    _sleepTimer.cancel();
+    _clearUndoSeekTimer?.cancel();
+    if (_settingsCallbackRegistered &&
+        identical(_settingState.onPlaybackChanged, _playbackSettingsCallback)) {
+      _settingState.onPlaybackChanged = null;
+      _settingsCallbackRegistered = false;
+    }
+    unawaited(
+      _disposeResources().catchError((Object error, StackTrace stackTrace) {
+        dev.log(
+          'Failed to dispose audio',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }),
+    );
     super.dispose();
   }
 
@@ -1053,21 +1135,20 @@ class AudioState extends ChangeNotifier {
     Playlist? playlist,
   }) async {
     if (episodeIds.isEmpty) return [];
+    final requestedIds = episodeIds.toSet();
     playlist ??= _playlist;
     if (playlist.isEmpty) return [];
     await playlist.cachePlaylist(_episodeState);
-    List<int> indicies = [];
-    // Find episode indexes
-    for (int i = 0; i < playlist.episodeIds.length; i++) {
-      for (var episodeId in episodeIds) {
-        var delEpisodeId = playlist.episodeIds[i];
-        if (episodeId == delEpisodeId) {
-          indicies.add(i);
-          break;
-        }
-      }
+    final indicies = <int>[];
+    for (var i = 0; i < playlist.episodeIds.length; i++) {
+      if (requestedIds.contains(playlist.episodeIds[i])) indicies.add(i);
     }
-    _batchRemoveIndeciesFromPlaylistHelper(indicies, playlist: playlist);
+    if (indicies.isNotEmpty) {
+      await _batchRemoveIndeciesFromPlaylistHelper(
+        List<int>.of(indicies),
+        playlist: playlist,
+      );
+    }
     return indicies;
   }
 
@@ -1077,12 +1158,18 @@ class AudioState extends ChangeNotifier {
     Playlist? playlist,
   }) async {
     if (indicies.isEmpty) return [];
+    final requested = indicies.toSet().toList()..sort();
     playlist ??= _playlist;
     if (playlist.isEmpty) return [];
     await playlist.cachePlaylist(_episodeState);
-    indicies.sort();
-    _batchRemoveIndeciesFromPlaylistHelper(indicies, playlist: playlist);
-    return indicies;
+    if (requested.any((index) => index < 0 || index >= playlist!.length)) {
+      throw RangeError('Playlist index out of range');
+    }
+    await _batchRemoveIndeciesFromPlaylistHelper(
+      List<int>.of(requested),
+      playlist: playlist,
+    );
+    return requested;
   }
 
   /// Helper function for batch removing sorted indexes
@@ -1114,11 +1201,17 @@ class AudioState extends ChangeNotifier {
           playlist: playlist,
         );
       } else {
+        final start = index1 - number + 1;
+        final removedIds = playlist.episodeIds
+            .getRange(start, start + number)
+            .toList();
         playlist.removeEpisodesAt(
           _episodeState,
-          index1 - number + 1,
+          start,
           number: number,
+          delLocal: false,
         );
+        if (playlist.isLocal) await _episodeState.deleteEpisodes(removedIds);
       }
       number = 0;
       index1 = index2;
@@ -1136,59 +1229,69 @@ class AudioState extends ChangeNotifier {
     Future seekFuture = Future(() {});
     playlist ??= _playlist;
     if (playlist.isEmpty) return seekFuture;
-    if (index < 0) index += playlist.length + 1;
-    final int end = index + number;
-    if (end > playlist.length || number < 0) return seekFuture;
     await playlist.cachePlaylist(_episodeState);
+    if (index < 0) index += playlist.length;
+    final int end = index + number;
+    if (index < 0 || end > playlist.length || number <= 0) return seekFuture;
 
     _playlistBeingEdited++;
-    if (playlist == _playlist) {
-      if (_episodeIndex < index) {
-        // Current episode is not affected
-        if (effectiveAutoPlay) {
-          // Remove episodes from the player
-          await _audioHandler.removeQueueItemsAt(index, number: number);
-        }
-      } else if (_episodeIndex <= end) {
-        // Current episode is deleted
-        if (end < playlist.length) {
+    try {
+      if (playlist == _playlist) {
+        if (_episodeIndex < index) {
+          // Current episode is not affected
           if (effectiveAutoPlay) {
-            // Player starts playing the next undeleted episode
-            await loadEpisodeHistoryPosition(id: playlist.episodeIds[end]);
-            _loadStartPosition();
             // Remove episodes from the player
             await _audioHandler.removeQueueItemsAt(index, number: number);
+          }
+        } else if (_episodeIndex < end) {
+          // Current episode is deleted
+          if (end < playlist.length) {
+            if (effectiveAutoPlay) {
+              // Player starts playing the next undeleted episode
+              await loadEpisodeHistoryPosition(id: playlist.episodeIds[end]);
+              _loadStartPosition();
+              // Remove episodes from the player
+              await _audioHandler.removeQueueItemsAt(index, number: number);
+            } else {
+              // Next episode is loaded and playback stops.
+              await _replaceFirstQueueItem(playlist.episodeIds[end]);
+              await _audioHandler.stop();
+            }
+            _episodeIndex = index;
           } else {
-            // Next episode is loaded and playback stops.
-            await _replaceFirstQueueItem(playlist.episodeIds[end]);
+            // Playback stops
             await _audioHandler.stop();
           }
-          _episodeIndex = index;
         } else {
-          // Playback stops
-          await _audioHandler.stop();
-        }
-      } else if (_episodeIndex > end) {
-        // Current episode's index is shifted and continues playing
-        _episodeIndex = _episodeIndex - number;
-        if (effectiveAutoPlay) {
-          // Remove episodes from the player
-          await _audioHandler.removeQueueItemsAt(index, number: number);
+          // Current episode's index is shifted and continues playing
+          _episodeIndex = _episodeIndex - number;
+          if (effectiveAutoPlay) {
+            // Remove episodes from the player
+            await _audioHandler.removeQueueItemsAt(index, number: number);
+          }
         }
       }
+      final removedIds = playlist.episodeIds.getRange(index, end).toList();
+      playlist.removeEpisodesAt(
+        _episodeState,
+        index,
+        number: number,
+        delLocal: false,
+      );
+      if (playlist.isLocal) await _episodeState.deleteEpisodes(removedIds);
+      await _dbHelper.updatePlaylist(playlist);
+      if (playlist == _playlist &&
+          _playlist.isQueue &&
+          index == 0 &&
+          _playlist.isNotEmpty) {
+        loadEpisodeHistoryPosition();
+        _loadStartPosition();
+      }
+      notifyListeners();
+      await seekFuture;
+    } finally {
+      _playlistBeingEdited--;
     }
-    playlist.removeEpisodesAt(_episodeState, index, number: number);
-    await _dbHelper.updatePlaylist(playlist);
-    if (playlist == _playlist &&
-        _playlist.isQueue &&
-        index == 0 &&
-        _playlist.isNotEmpty) {
-      loadEpisodeHistoryPosition();
-      _loadStartPosition();
-    }
-    notifyListeners();
-    await seekFuture;
-    _playlistBeingEdited--;
   }
 
   /// Moves [playlist] episode at [oldIndex] to [newIndex]. [playlist] defaults to [_playlist]
@@ -1492,12 +1595,14 @@ class AudioState extends ChangeNotifier {
 
   /// Starts sleep timer and schedules scheduled end.
   Future<void> _startSleepTimerAutomatically() async {
+    if (_disposed) return;
     if (!_sleepTimerRunning) await _startSleepTimer();
     await sleepTimerScheduleEnd();
   }
 
   /// Cancels sleep timer and schedules scheduled start.
   Future<void> _cancelSleepTimerAutomatically() async {
+    if (_disposed) return;
     await _cancelSleepTimer();
     await sleepTimerScheduleStart();
   }
@@ -1591,6 +1696,7 @@ class AudioState extends ChangeNotifier {
 
   /// What to do when sleep timer expires.
   Future<void> _onSleepTimerExpired() async {
+    if (_disposed) return;
     if (_sleepWaitEpisodeEnd) {
       if (_autoPlay) {
         await _reloadWithoutAutoPlay();
@@ -1652,21 +1758,28 @@ class CustomAudioHandler extends BaseAudioHandler
   bool killOnAudioStop;
 
   /// JustAudio audio player
-  late final AudioPlayer _player = AudioPlayer(
-    audioLoadConfiguration: const AudioLoadConfiguration(
-      androidLoadControl: AndroidLoadControl(
-        minBufferDuration: Duration(seconds: 10),
-        maxBufferDuration: Duration(seconds: 25),
-        bufferForPlaybackDuration: Duration(milliseconds: 1500),
-        bufferForPlaybackAfterRebufferDuration: Duration(seconds: 3),
-        targetBufferBytes: 8 * 1024 * 1024,
+  bool _playerConstructed = false;
+  late final AudioPlayer _player = _createPlayer();
+
+  AudioPlayer _createPlayer() {
+    final player = AudioPlayer(
+      audioLoadConfiguration: const AudioLoadConfiguration(
+        androidLoadControl: AndroidLoadControl(
+          minBufferDuration: Duration(seconds: 10),
+          maxBufferDuration: Duration(seconds: 25),
+          bufferForPlaybackDuration: Duration(milliseconds: 1500),
+          bufferForPlaybackAfterRebufferDuration: Duration(seconds: 3),
+          targetBufferBytes: 8 * 1024 * 1024,
+        ),
       ),
-    ),
-    handleInterruptions: false,
-    audioPipeline: AudioPipeline(
-      androidAudioEffects: [_loudnessEnhancer, _equalizer],
-    ),
-  );
+      handleInterruptions: false,
+      audioPipeline: AudioPipeline(
+        androidAudioEffects: [_loudnessEnhancer, _equalizer],
+      ),
+    );
+    _playerConstructed = true;
+    return player;
+  }
 
   /// Playback is paused while interrupted
   bool _interrupted = false;
@@ -1678,11 +1791,12 @@ class CustomAudioHandler extends BaseAudioHandler
   bool get playing =>
       _player.playing && _playerReady && _player.currentIndex != null;
   bool _playerReady = false;
+  bool _playerDisposed = false;
 
   AudioSession? _audioSession;
-  late StreamSubscription<PlaybackEvent> _playbackEventSubscription;
-  late StreamSubscription<int?> _currentIndexSubscription;
-  late StreamSubscription<Duration> _positionSubscription;
+  StreamSubscription<PlaybackEvent>? _playbackEventSubscription;
+  StreamSubscription<int?>? _currentIndexSubscription;
+  StreamSubscription<Duration>? _positionSubscription;
   StreamSubscription<AudioInterruptionEvent>? _interruptionSubscription;
   StreamSubscription<void>? _becomingNoisySubscription;
 
@@ -1826,24 +1940,34 @@ class CustomAudioHandler extends BaseAudioHandler
   }
 
   Future<void> disposePlayer() async {
-    if (_playerReady) {
-      _playerReady = false;
-      await _player.stop();
-      await _playlist.clear();
-      await _player.dispose();
-      await _playbackEventSubscription.cancel();
-      await _currentIndexSubscription.cancel();
-      await _positionSubscription.cancel();
-      await _interruptionSubscription?.cancel();
-      await _becomingNoisySubscription?.cancel();
+    if (_playerDisposed) return;
+    _playerDisposed = true;
+    final wasReady = _playerReady;
+    _playerReady = false;
+    await _playbackEventSubscription?.cancel();
+    await _currentIndexSubscription?.cancel();
+    await _positionSubscription?.cancel();
+    await _interruptionSubscription?.cancel();
+    await _becomingNoisySubscription?.cancel();
+    if (_playerConstructed) {
+      try {
+        if (wasReady) {
+          await _player.stop();
+          await _playlist.clear();
+        }
+      } finally {
+        await _player.dispose();
+      }
     }
   }
 
   /// Handles interruptions from the os
   void _handleInterruption() async {
     final session = await AudioSession.instance;
+    if (_playerDisposed) return;
     _audioSession = session;
     await session.configure(AudioSessionConfiguration.speech());
+    if (_playerDisposed) return;
     _interruptionSubscription = session.interruptionEventStream.listen((
       event,
     ) async {

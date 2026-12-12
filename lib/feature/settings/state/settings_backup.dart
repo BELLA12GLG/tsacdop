@@ -7,6 +7,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/misc/helpers.dart';
 import 'tsacdop_settings.dart';
 
+/// Escapes non-ASCII UTF-16 units in JSON so encrypted backups remain readable
+/// by older versions that decode decrypted bytes as character codes.
+String _asciiJson(String json) {
+  final result = StringBuffer();
+  for (final unit in json.codeUnits) {
+    if (unit < 0x80) {
+      result.writeCharCode(unit);
+    } else {
+      result.write('\\u${unit.toRadixString(16).padLeft(4, '0')}');
+    }
+  }
+  return result.toString();
+}
+
 class SettingsBackup extends TsacdopSettings<BackupPreferences> {
   /// File the backup is stored.
   final File backupFile;
@@ -37,7 +51,7 @@ class SettingsBackup extends TsacdopSettings<BackupPreferences> {
   Future<void> save() async {
     if (password != null) {
       final encrypted = await encryptWithPassword(
-        backend.save().codeUnits,
+        _asciiJson(backend.save()).codeUnits,
         password!,
       );
       await backupFile.writeAsBytes(encrypted);

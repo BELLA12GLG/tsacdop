@@ -241,6 +241,33 @@ void main() {
     state.dispose();
   });
 
+  test(
+    'bulk playlist loading preserves order, duplicates, and empty lists',
+    () async {
+      await helper.addPlaylist(
+        Playlist('First', id: 'first', episodeIds: [8, 3, 8]),
+      );
+      await helper.addPlaylist(Playlist('Empty', id: 'empty'));
+      await helper.addPlaylist(
+        Playlist('Second', id: 'second', episodeIds: [7, 6]),
+      );
+      final db = await helper.database;
+      await db.insert('Playlist_Episode', {
+        'playlist_id': null,
+        'episode_id': 99,
+        'idx': 0,
+      });
+      final playlists = await helper.getPlaylists();
+      expect(playlists.singleWhere((p) => p.id == 'first').episodeIds, [
+        8,
+        3,
+        8,
+      ]);
+      expect(playlists.singleWhere((p) => p.id == 'empty').episodeIds, isEmpty);
+      expect(playlists.singleWhere((p) => p.id == 'second').episodeIds, [7, 6]);
+    },
+  );
+
   test('playlist replacement is atomic if an insert fails', () async {
     final original = Playlist('List', id: 'list', episodeIds: [1, 2]);
     await helper.addPlaylist(original);

@@ -20,6 +20,7 @@ import '../../../core/extension/extension_helper.dart';
 import '../../../core/misc/general_dialog.dart';
 import '../../episode/state/episode_state.dart';
 import '../../settings/state/setting_state.dart';
+import 'download_cleanup.dart';
 import 'episode_task.dart';
 
 /// State object that manages episode downloads. [EpisodeState] aware.
@@ -391,20 +392,28 @@ class DownloadState extends ChangeNotifier {
         await _dbHelper.getEpisodes(filterPlayed: true, filterDownloaded: true),
       );
     }
-    if (deleteIfLargerThan != 0) {
-      final dir = _settingState.downloadStoragePath.get();
-      final size = await Directory(dir).getSize();
-      var excess = size - deleteIfLargerThan;
-      if (excess > 0) {
-        final oldDownloads = await _dbHelper.getEpisodes(
-          filterDownloaded: true,
-          sortBy: .downloadDate,
-          sortOrder: .asc,
+    if (deleteIfLargerThan > 0) {
+      final dir = Directory(_settingState.downloadStoragePath.get());
+      if (await dir.exists()) {
+        final size = await directoryFileSize(dir);
+        final scheduledBytes = episodes.fold<int>(
+          0,
+          (sum, episode) => sum + (episode.enclosureSize > 0 ? episode.enclosureSize : 0),
         );
-        for (var download in oldDownloads) {
-          episodes.add(download);
-          excess -= download.enclosureSize;
-          if (excess <= 0) break;
+        if (size - scheduledBytes > deleteIfLargerThan) {
+          final oldDownloads = await _dbHelper.getEpisodes(
+            filterDownloaded: true,
+            sortBy: .downloadDate,
+            sortOrder: .asc,
+          );
+          episodes.addAll(selectAdditionalDownloads(
+            alreadySelected: episodes,
+            oldestFirst: oldDownloads,
+            totalBytes: size,
+            limitBytes: deleteIfLargerThan,
+            idOf: (episode) => episode.id,
+            sizeOf: (episode) => episode.enclosureSize,
+          ));
         }
       }
     }

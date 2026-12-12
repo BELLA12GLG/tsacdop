@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:background_downloader/background_downloader.dart';
@@ -8,6 +9,19 @@ import 'package:path/path.dart' as path;
 import '../../episode/state/episode_brief.dart';
 
 part "episode_task.g.dart";
+
+String _truncateUtf8(String text, int maxBytes) {
+  final result = StringBuffer();
+  var length = 0;
+  for (final rune in text.runes) {
+    final character = String.fromCharCode(rune);
+    final characterBytes = utf8.encode(character).length;
+    if (length + characterBytes > maxBytes) break;
+    result.write(character);
+    length += characterBytes;
+  }
+  return result.toString();
+}
 
 @CopyWith()
 class EpisodeTask({
@@ -57,12 +71,17 @@ class EpisodeTask({
     EpisodeBrief episode,
     String downloadStoragePath,
   ) async {
-    final sanitize = RegExp(r'[\\/:*?"<>|]');
-    final safePodcastTitle = episode.podcastTitle.replaceAll(sanitize, '_').trim();
-    final localPath = path.join(
-      downloadStoragePath,
-      safePodcastTitle.isEmpty ? 'podcast' : safePodcastTitle,
-    );
+    final sanitize = RegExp(r'[\\/:*?"<>|\x00-\x1f]');
+    var safePodcastTitle = episode.podcastTitle
+        .replaceAll(sanitize, '_')
+        .trim();
+    if (safePodcastTitle.isEmpty ||
+        safePodcastTitle == '.' ||
+        safePodcastTitle == '..') {
+      safePodcastTitle = 'podcast';
+    }
+    safePodcastTitle = _truncateUtf8(safePodcastTitle, 180);
+    final localPath = path.join(downloadStoragePath, safePodcastTitle);
     final saveDir = Directory(localPath);
     if (!(await saveDir.exists())) await saveDir.create(recursive: true);
     final dateFull = DateTime.now().toIso8601String().replaceAll(':', '-');
@@ -70,11 +89,12 @@ class EpisodeTask({
     if (cleanTitle.isEmpty) cleanTitle = 'episode';
     final lastSeg = episode.enclosureUrl.split('/').last.split('?').first;
     final rawExt = lastSeg.contains('.') ? lastSeg.split('.').last : 'mp3';
-    final extension = (rawExt.isEmpty || rawExt.length > 10) ? 'mp3' : rawExt;
+    final extension = RegExp(r'^[a-zA-Z0-9]{1,10}$').hasMatch(rawExt)
+        ? rawExt
+        : 'mp3';
     final titleTail = " - $dateFull.$extension";
-    if (cleanTitle.length > 100 - titleTail.length) {
-      cleanTitle = cleanTitle.substring(0, 100 - titleTail.length);
-    }
+    cleanTitle = _truncateUtf8(cleanTitle, 200 - utf8.encode(titleTail).length);
+    if (cleanTitle.isEmpty) cleanTitle = 'episode';
     final fileName = '$cleanTitle$titleTail';
     return EpisodeTask(
       episodeId: episode.id,

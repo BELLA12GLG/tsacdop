@@ -23,6 +23,7 @@ import '../../feature/podcast/model/podcast_brief.dart';
 import '../../feature/settings/model/sub_history.dart';
 import '../misc/helpers.dart';
 import '../misc/logger.dart';
+import 'task_scheduler.dart';
 
 const databaseName = "podcasts.db";
 
@@ -496,33 +497,69 @@ class DBHelper {
     await Logger.instance.log("Database update v10 complete.");
   }
 
+  /// Uses an isolated staging file and SQLite attachment for each operation.
+  Future<T> _withBackupStaging<T>(
+    Future<T> Function(String path, String alias) action,
+  ) async {
+    final directory = await Directory(documentsDirectory)
+        .createTemp('tsacdop_backup_');
+    final alias =
+        'backup_${basename(directory.path).replaceAll(RegExp(r'[^a-zA-Z0-9_]'), '_')}';
+    try {
+      return await action(join(directory.path, 'backup.db'), alias);
+    } finally {
+      try {
+        await directory.delete(recursive: true);
+      } on FileSystemException catch (error) {
+        dev.log('Could not remove backup staging directory: $error');
+      }
+    }
+  }
+
   /// Backs up database tables to the file.
   Future<void> backup(
     File backupFile,
     Set<DatabaseCategory> tableCategories,
     String? password,
   ) async {
-    var dbClient = await database;
-    var path = join(documentsDirectory, "backup.db");
-    var file = File(path);
-    if (file.existsSync()) file.deleteSync();
-    final tables = tableCategories.expand((e) => e.tables).toList();
-    await dbClient.execute("ATTACH DATABASE ? AS backup", [path]);
-    await dbClient.transaction((txn) async {
-      for (var table in tables) {
-        await txn.rawInsert(
-          "CREATE TABLE backup.$table AS SELECT * FROM main.$table",
+    final dbClient = await database;
+    final liveFile = File(join(documentsDirectory, databaseName));
+    final destination = normalize(backupFile.absolute.path);
+    if (destination == normalize(liveFile.absolute.path) ||
+        (await backupFile.exists() &&
+            await backupFile.resolveSymbolicLinks() ==
+                await liveFile.resolveSymbolicLinks())) {
+      throw ArgumentError.value(
+        backupFile.path,
+        'backupFile',
+        'Cannot overwrite the open database',
+      );
+    }
+    await _withBackupStaging((path, alias) async {
+      final file = File(path);
+      final tables = tableCategories.expand((e) => e.tables).toList();
+      await dbClient.execute('ATTACH DATABASE ? AS "$alias"', [path]);
+      try {
+        await dbClient.transaction((txn) async {
+          for (final table in tables) {
+            await txn.execute(
+              'CREATE TABLE "$alias"."$table" AS SELECT * FROM main."$table"',
+            );
+          }
+        });
+      } finally {
+        await dbClient.execute('DETACH DATABASE "$alias"');
+      }
+      if (password != null) {
+        final encrypted = await encryptWithPassword(
+          await file.readAsBytes(),
+          password,
         );
+        await backupFile.writeAsBytes(encrypted);
+      } else {
+        await file.copy(backupFile.path);
       }
     });
-    await dbClient.execute("DETACH DATABASE backup");
-    if (password != null) {
-      final data = await file.readAsBytes();
-      final encrypted = await encryptWithPassword(data, password);
-      await backupFile.writeAsBytes(encrypted);
-    } else {
-      file.copy(backupFile.path);
-    }
   }
 
   // /// Copies the external file to the standard backup file staging location
@@ -578,33 +615,64 @@ class DBHelper {
     DownloadState downloads,
   ) async {
     try {
-      var dbClient = await database;
-      var path = join(documentsDirectory, "backup.db");
-      if (password != null) {
-        final encrypted = await backupFile.readAsBytes();
-        final data = await decryptWithPassword(encrypted, password);
-        await File(path).writeAsBytes(data);
-      } else {
-        await File(backupFile.path).copy(path);
+      final dbClient = await database;
+      await _withBackupStaging((path, alias) async {
+        if (password != null) {
+          final encrypted = await backupFile.readAsBytes();
+          final data = await decryptWithPassword(encrypted, password);
+          await File(path).writeAsBytes(data);
+        } else {
+          await backupFile.copy(path);
+        }
+        final tables = tableCategories.expand((e) => e.tables).toList();
+        await dbClient.execute('ATTACH DATABASE ? AS "$alias"', [path]);
+        try {
+          await dbClient.transaction((txn) async {
+            for (final table in tables) {
+              await txn.rawDelete('DELETE FROM main."$table"');
+              await txn.rawInsert(
+                'INSERT INTO main."$table" SELECT * FROM "$alias"."$table"',
+              );
+            }
+            if (tableCategories.contains(DatabaseCategory.podcasts) ||
+                tableCategories.contains(DatabaseCategory.playlists)) {
+              await deleteDangling(txn);
+            }
+            if (tableCategories.contains(DatabaseCategory.podcasts)) {
+              await rescanDownloads(txn);
+            }
+          });
+        } finally {
+          await dbClient.execute('DETACH DATABASE "$alias"');
+        }
+      });
+      if (tableCategories.contains(DatabaseCategory.podcasts)) {
+        try {
+          final podcasts = await getPodcasts();
+          await TaskScheduler.runPool<PodcastBrief, bool>(podcasts, (
+            podcast,
+          ) async {
+            try {
+              await downloadPodcastImage(podcast);
+              return true;
+            } catch (error, stackTrace) {
+              dev.log(
+                'Could not restore podcast artwork',
+                error: error,
+                stackTrace: stackTrace,
+              );
+              return false;
+            }
+          });
+        } catch (error, stackTrace) {
+          // The database transaction has already committed successfully.
+          dev.log(
+            'Could not refresh podcast artwork',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }
       }
-      final tables = tableCategories.expand((e) => e.tables).toList();
-      await dbClient.execute("ATTACH DATABASE ? AS backup", [path]);
-      try {
-        await dbClient.transaction((txn) async {
-          for (var table in tables) {
-            await txn.rawDelete("DELETE FROM main.$table");
-            await txn.rawInsert(
-              "INSERT INTO main.$table SELECT * FROM backup.$table",
-            );
-          }
-          await deleteDangling(txn);
-          await rescanDownloads(txn, downloads);
-        });
-      } finally {
-        await dbClient.execute("DETACH DATABASE backup");
-      }
-      final podcasts = await getPodcasts();
-      await Future.wait(podcasts.map(downloadPodcastImage));
       return true;
     } catch (e) {
       dev.log('Restore database error: $e', name: 'Database');
@@ -641,8 +709,10 @@ class DBHelper {
           [queue.id, queue.name, queue.isLocal ? 1 : 0, queue.isQueue ? 1 : 0],
         );
       }
-      await deleteDangling(txn);
-      await rescanDownloads(txn, downloads);
+      if (tableCategories.contains(DatabaseCategory.podcasts) ||
+          tableCategories.contains(DatabaseCategory.playlists)) {
+        await deleteDangling(txn);
+      }
     });
   }
 
@@ -665,36 +735,46 @@ class DBHelper {
     );
   }
 
-  /// Removes the new mark of episodes whose downloads have been deleted.
-  /// Deletes downloads of episodes that don't exist in the database or are not marked downloaded.
-  Future<void> rescanDownloads(
-    DatabaseExecutor dbClient,
-    DownloadState downloads,
-  ) async {
-    final downloadedUris = await downloads.getAllFileUris();
-    final result = await dbClient.rawQuery(
-      "SELECT media_id FROM media_id FROM Episodes WHERE downloaded != 'ND'",
+  /// Unmarks missing local downloads without deleting unrelated files.
+  Future<void> rescanDownloads(DatabaseExecutor dbClient) async {
+    final rows = await dbClient.rawQuery(
+      "SELECT id, media_id FROM Episodes WHERE downloaded != 'ND'",
     );
-    final mediaIds = result.map((e) => e['media_id']).toSet();
-    final missingDownloads = mediaIds.difference(downloadedUris);
-    final danglingDownloads = downloadedUris.difference(mediaIds);
-    if (missingDownloads.isNotEmpty) {
-      await dbClient.rawUpdate(
-        """UPDATE Episodes SET downloaded = 'ND', media_id = enclosure_url
-        WHERE media_id IN (${(", ?" * missingDownloads.length).substring(2)})""",
-        missingDownloads.toList(),
-      );
-      dev.log(
-        "Found and unmarked ${missingDownloads.length} episodes falsely marked downloaded.",
-      );
-    }
-    if (danglingDownloads.isNotEmpty) {
-      await Future.wait(
-        danglingDownloads.map(downloads.removeDanglingDownload),
-      );
-      dev.log(
-        "Found and removed ${danglingDownloads.length} downloads not marked downloaded.",
-      );
+    final checkedIds = await TaskScheduler.runPool<Map<String, Object?>, int?>(
+      rows,
+      (row) async {
+        final mediaId = row['media_id'];
+        if (mediaId is! String) return null;
+        final uri = Uri.tryParse(mediaId);
+        if (uri == null || !uri.isScheme('file')) return null;
+        try {
+          final file = File.fromUri(uri);
+          final handle = await file.open(mode: FileMode.read);
+          await handle.close();
+        } on FileSystemException catch (error) {
+          // Only a confirmed missing path should change the saved state.
+          if (error.osError?.errorCode == 2 || error.osError?.errorCode == 20) {
+            return row['id'] as int;
+          }
+          dev.log('Could not inspect downloaded file: $error');
+        } on ArgumentError {
+          return null;
+        }
+        return null;
+      },
+      concurrency: 8,
+    );
+    final missing = checkedIds.nonNulls.toList();
+    if (missing.isNotEmpty) {
+      final batch = dbClient.batch();
+      for (final id in missing) {
+        batch.rawUpdate(
+          "UPDATE Episodes SET downloaded = 'ND', media_id = enclosure_url WHERE id = ?",
+          [id],
+        );
+      }
+      await batch.commit(noResult: true);
+      dev.log('Found and unmarked ${missing.length} missing downloads.');
     }
   }
 
@@ -1845,30 +1925,35 @@ class DBHelper {
 
   /// Returns all playlists
   Future<List<Playlist>> getPlaylists() async {
-    var dbClient = await database;
-    List<Map<String, dynamic>> result = await dbClient.rawQuery(
+    final dbClient = await database;
+    final result = await dbClient.rawQuery(
       "SELECT id, name, is_local, is_queue FROM Playlists",
     );
-    List<Playlist> playlists = [];
-    if (result.isNotEmpty) {
-      for (var p in result) {
-        List<Map<String, dynamic>> result = await dbClient.rawQuery(
-          """SELECT episode_id FROM Playlist_Episode WHERE playlist_id = ?
-          ORDER BY idx ASC""",
-          [p['id']],
-        );
-        playlists.add(
-          Playlist(
-            p['name'],
-            id: p['id'],
-            isLocal: p['is_local'] == 1,
-            isQueue: p['is_queue'] == 1,
-            episodeIds: result.map((e) => e['episode_id'] as int).toList(),
-          ),
-        );
+    if (result.isEmpty) return [];
+    final entries = await dbClient.rawQuery(
+      'SELECT playlist_id, episode_id FROM Playlist_Episode ORDER BY playlist_id, idx',
+    );
+    final playlistIds = result.map((p) => p['id']).whereType<String>().toSet();
+    final episodeIdsByPlaylist = <String, List<int>>{};
+    for (final entry in entries) {
+      final playlistId = entry['playlist_id'];
+      final episodeId = entry['episode_id'];
+      if (playlistId is String &&
+          episodeId is int &&
+          playlistIds.contains(playlistId)) {
+        episodeIdsByPlaylist.putIfAbsent(playlistId, () => []).add(episodeId);
       }
     }
-    return playlists;
+    return [
+      for (final p in result)
+        Playlist(
+          p['name'] as String,
+          id: p['id'] as String,
+          isLocal: p['is_local'] == 1,
+          isQueue: p['is_queue'] == 1,
+          episodeIds: episodeIdsByPlaylist[p['id']] ?? [],
+        ),
+    ];
   }
 
   /// Inserts a new playlist.

@@ -22,6 +22,8 @@ class PlaylistDetail extends StatefulWidget {
 class _PlaylistDetailState extends State<PlaylistDetail> {
   final List<int> _selectedEpisodes = [];
   late bool _resetSelected;
+  bool _removingEpisodes = false;
+  int _bodyRevision = 0;
 
   @override
   void initState() {
@@ -58,66 +60,90 @@ class _PlaylistDetailState extends State<PlaylistDetail> {
             IconButton(
               splashRadius: 20,
               icon: Icon(Icons.delete_outline_rounded),
-              onPressed: () {
-                context.read<AudioState>().removeIndexesFromPlaylist(
-                  _selectedEpisodes,
-                  playlist: widget.playlist,
-                );
-                setState(_selectedEpisodes.clear);
-              },
+              onPressed: _removingEpisodes
+                  ? null
+                  : () async {
+                      final selected = List<int>.of(_selectedEpisodes);
+                      setState(() => _removingEpisodes = true);
+                      try {
+                        await context
+                            .read<AudioState>()
+                            .removeIndexesFromPlaylist(
+                              selected,
+                              playlist: widget.playlist,
+                            );
+                      } finally {
+                        if (mounted) {
+                          setState(() {
+                            _selectedEpisodes.clear();
+                            _removingEpisodes = false;
+                            _bodyRevision++;
+                          });
+                        }
+                      }
+                    },
             ),
           if (_selectedEpisodes.isNotEmpty)
             IconButton(
               splashRadius: 20,
               icon: Icon(Icons.select_all_outlined),
-              onPressed: () {
-                setState(() {
-                  _selectedEpisodes.clear();
-                  _resetSelected = !_resetSelected;
-                });
-              },
+              onPressed: _removingEpisodes
+                  ? null
+                  : () {
+                      setState(() {
+                        _selectedEpisodes.clear();
+                        _resetSelected = !_resetSelected;
+                      });
+                    },
             ),
           IconButton(
             splashRadius: 20,
             icon: Icon(Icons.more_vert),
-            onPressed: () =>
-                showGeneralSheet(
-                  context,
-                  title: widget.playlist.name,
-                  child: _PlaylistSetting(widget.playlist),
-                ).then((value) {
-                  if (!context.read<AudioState>().playlists.contains(
-                    widget.playlist,
-                  )) {
-                    Navigator.pop(context);
-                  }
-                  setState(() {});
-                }),
+            onPressed: _removingEpisodes
+                ? null
+                : () =>
+                      showGeneralSheet(
+                        context,
+                        title: widget.playlist.name,
+                        child: _PlaylistSetting(widget.playlist),
+                      ).then((value) {
+                        if (!context.read<AudioState>().playlists.contains(
+                          widget.playlist,
+                        )) {
+                          Navigator.pop(context);
+                        }
+                        setState(() {});
+                      }),
           ),
         ],
       ),
-      body: FutureBuilder<bool>(
-        future: widget.playlist.cachePlaylist(
-          Provider.of<EpisodeState>(context, listen: false),
+      body: IgnorePointer(
+        ignoring: _removingEpisodes,
+        child: FutureBuilder<bool>(
+          future: widget.playlist.cachePlaylist(
+            Provider.of<EpisodeState>(context, listen: false),
+          ),
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              return _PlaylistBody(
+                widget.playlist,
+                (index) {
+                  _selectedEpisodes.add(index);
+                  if (mounted) setState(() {});
+                },
+                (index) {
+                  _selectedEpisodes.remove(index);
+                  if (mounted) setState(() {});
+                },
+                _resetSelected,
+                _selectedEpisodes.isEmpty,
+                key: ValueKey(_bodyRevision),
+              );
+            } else {
+              return Center();
+            }
+          },
         ),
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return _PlaylistBody(
-              widget.playlist,
-              (index) {
-                _selectedEpisodes.add(index);
-                if (mounted) setState(() {});
-              },
-              (index) {
-                _selectedEpisodes.remove(index);
-                if (mounted) setState(() {});
-              },
-              _resetSelected,
-            );
-          } else {
-            return Center();
-          }
-        },
       ),
     );
   }
@@ -128,12 +154,15 @@ class _PlaylistBody extends StatefulWidget {
   final void Function(int index) onSelect;
   final void Function(int index) onRemove;
   final bool resetSelected;
+  final bool reorderEnabled;
   const _PlaylistBody(
     this.playlist,
     this.onSelect,
     this.onRemove,
     this.resetSelected,
-  );
+    this.reorderEnabled, {
+    super.key,
+  });
   @override
   _PlaylistBodyState createState() => _PlaylistBodyState();
 }
@@ -142,14 +171,13 @@ class _PlaylistBodyState extends State<_PlaylistBody> {
   late List<int> episodes = widget.playlist.episodeIds.toList();
   @override
   Widget build(BuildContext context) {
+    final occurrences = <int, int>{};
     return ReorderableListView(
+      buildDefaultDragHandles: widget.reorderEnabled,
       onReorder: (oldIndex, newIndex) async {
         if (newIndex > oldIndex) newIndex -= 1;
         final episode = episodes.removeAt(oldIndex);
-        episodes.insert(
-          newIndex,
-          episode,
-        ); // Without this the animation isn't smooth as the below call takes time to complete
+        episodes.insert(newIndex, episode); // Without this the animation isn't smooth as the below call takes time to complete
         setState(() {});
         await context.read<AudioState>().reorderPlaylist(
           oldIndex,
@@ -159,9 +187,14 @@ class _PlaylistBodyState extends State<_PlaylistBody> {
       },
       scrollDirection: Axis.vertical,
       children: episodes.mapIndexed<Widget>((index, episodeId) {
+        final occurrence = occurrences.update(
+          episodeId,
+          (value) => value + 1,
+          ifAbsent: () => 0,
+        );
         return _PlaylistItem(
           episodeId,
-          key: ValueKey(episodeId),
+          key: ValueKey((episodeId, occurrence)),
           onSelect: () {
             widget.onSelect(index);
             setState(() {});
