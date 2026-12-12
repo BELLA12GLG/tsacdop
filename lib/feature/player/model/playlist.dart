@@ -236,9 +236,10 @@ class BrowsableLibrary {
           }).toList();
           break;
         case ['lst', final id, ...]:
-          final playlist = audioState.playlists.firstWhere(
+          final playlist = audioState.playlists.firstWhereOrNull(
             (playlist) => playlist.id == id,
           );
+          if (playlist == null) break;
           await playlist.cachePlaylist(episodeState);
           root[parentMediaId] = playlist.episodeIds.mapIndexed((i, eid) {
             final episode = episodeState[eid];
@@ -297,10 +298,11 @@ class BrowsableLibrary {
           await audioState.playlistLoad(playlist, index: int.tryParse(index) ?? 0);
           break;
         case ['epi', 'lst', final parentId, final index, ...]:
-          final playlist = audioState.playlists.firstWhere(
+          final playlist = audioState.playlists.firstWhereOrNull(
             (playlist) => playlist.id == parentId,
           );
-          await audioState.playlistLoad(playlist, index: int.parse(index));
+          if (playlist == null) break;
+          await audioState.playlistLoad(playlist, index: int.tryParse(index) ?? 0);
           break;
       }
     }

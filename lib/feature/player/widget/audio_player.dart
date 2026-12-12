@@ -982,7 +982,7 @@ class _ChaptersWidgetState extends State<ChaptersWidget> {
                       padding: EdgeInsets.zero,
                       children: <Widget>[
                         if (episode.episodeImageUrl != '' &&
-                            episode.enclosureUrl.substring(0, 4) != "file")
+                            !episode.enclosureUrl.startsWith("file"))
                           ClipRRect(
                             borderRadius: BorderRadius.circular(10.0),
                             child: CachedNetworkImage(

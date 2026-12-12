@@ -160,7 +160,7 @@ enum SearchEngine {
   final List<String> removedElements;
   final Widget? bespokeIcon;
   final String serial;
-  Widget get icon => bespokeIcon ?? Text(name.substring(0, 1));
+  Widget get icon => bespokeIcon ?? Text(name.isNotEmpty ? name.substring(0, 1) : '?');
 }
 
 class SearchEngineSearch extends WebSearch {

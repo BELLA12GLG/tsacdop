@@ -117,7 +117,9 @@ class DownloadState extends ChangeNotifier {
   }
 
   Future<void> _taskUpdateListener(TaskUpdate update) async {
-    final episodeId = int.parse(update.task.taskId);
+    if (_disposed) return;
+    final episodeId = int.tryParse(update.task.taskId);
+    if (episodeId == null) return;
     final EpisodeTask task;
     if (ongoingEpisodeTasks.containsKey(episodeId)) {
       task = ongoingEpisodeTasks[episodeId]!;
@@ -133,7 +135,7 @@ class DownloadState extends ChangeNotifier {
       case TaskProgressUpdate _:
         ongoingEpisodeTasks[episodeId] = task.copyWith(progress: update);
     }
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   Future<void> _taskRecordListener(TaskRecord record) async {

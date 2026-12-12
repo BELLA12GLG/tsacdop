@@ -22,9 +22,18 @@ class InterfaceSetting extends StatefulWidget {
 }
 
 class _InterfaceSettingState extends State<InterfaceSetting> {
+  final List<TextEditingController> _nameControllers = [];
+
+  @override
+  void dispose() {
+    for (final controller in _nameControllers) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final List<TextEditingController> nameControllers = [];
     final s = context.s;
     return SettingsPage(
       title: s.settingsInterface,
@@ -200,12 +209,13 @@ class _InterfaceSettingState extends State<InterfaceSetting> {
                     mainAxisAlignment: .end,
                     children:
                         value.mapIndexed<Widget>((i, tab) {
-                          if (i == nameControllers.length) {
-                            nameControllers.add(
+                          while (_nameControllers.length <= i) {
+                            _nameControllers.add(
                               TextEditingController(text: tab.name),
                             );
-                          } else {
-                            nameControllers[i].text = tab.name;
+                          }
+                          if (_nameControllers[i].text != tab.name) {
+                            _nameControllers[i].text = tab.name;
                           }
                           return Container(
                             margin: .only(bottom: 8),
@@ -275,7 +285,7 @@ class _InterfaceSettingState extends State<InterfaceSetting> {
                                               isDense: true,
                                               border: InputBorder.none,
                                             ),
-                                            controller: nameControllers[i],
+                                            controller: _nameControllers[i],
                                             // initialValue: tab.name,
                                             onChanged: (name) => context
                                                 .settingState
