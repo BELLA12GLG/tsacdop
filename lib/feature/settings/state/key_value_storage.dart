@@ -1,5 +1,12 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Reads older player state defensively when saved entries are incomplete.
+(String, int, int) parseLegacyPlayerState(List<String>? saved) => (
+  saved?.isNotEmpty == true ? saved![0] : '',
+  saved != null && saved.length > 1 ? int.tryParse(saved[1]) ?? 0 : 0,
+  saved != null && saved.length > 2 ? int.tryParse(saved[2]) ?? 0 : 0,
+);
+
 class KeyValueStorage {
   late final SharedPreferences backend;
   late final Future<void> ready;
@@ -17,18 +24,7 @@ class KeyValueStorage {
 
   Future<(String, int, int)> getPlayerState(String key) async {
     await ready;
-    List<String> saved = backend.getStringList(key) ?? ['', '0', '0'];
-    int episodeIndex = 0;
-    int position = 0;
-    try {
-      episodeIndex = int.parse(saved[1]);
-    } catch (e) {
-      if (e is! FormatException) {
-        rethrow;
-      }
-    }
-    position = int.parse(saved[2]);
-    return (saved[0], episodeIndex, position);
+    return parseLegacyPlayerState(backend.getStringList(key));
   }
 
   Future<int?> getInt(String key) async {

@@ -14,6 +14,21 @@ import '../../download/state/download_state.dart';
 import '../../podcast/state/podcast_state.dart';
 import '../../settings/state/tsacdop_settings.dart';
 
+/// A null filter selects all podcasts; an empty filter selects none.
+@visibleForTesting
+List<String>? podcastIdsForConfiguration({
+  required String groupId,
+  required String podcastId,
+  required List<String> groupPodcastIds,
+}) {
+  final allGroups = groupId == allGroupId;
+  if (podcastId != podcastAllId) {
+    if (!allGroups && !groupPodcastIds.contains(podcastId)) return [];
+    return [podcastId];
+  }
+  return allGroups ? null : groupPodcastIds;
+}
+
 /// Global class to manage [EpisodeBrief] field updates.
 class EpisodeState extends ChangeNotifier {
   final DBHelper _dbHelper = DBHelper();
@@ -77,12 +92,14 @@ class EpisodeState extends ChangeNotifier {
   Future<List<int>> cacheEpisodes(List<int> episodeIds) async {
     List<int> missingIds = [];
     for (var id in episodeIds) {
-      if (!_episodeMap.containsKey(id)) {
+      if (!_episodeMap.containsKey(id) && !_remoteEpisodeMap.containsKey(id)) {
         missingIds.add(id);
       }
     }
     if (missingIds.isNotEmpty) {
-      final foundIds = (await getEpisodes(episodeIds: missingIds)).toSet();
+      final foundIds = (await getEpisodes(
+        episodeIds: missingIds.toSet().toList(),
+      )).toSet();
       return missingIds.where((id) => !foundIds.contains(id)).toList();
     } else {
       return [];
@@ -159,13 +176,14 @@ class EpisodeState extends ChangeNotifier {
     final List<String> groupPodcastIds = configuration.groupId == allGroupId
         ? []
         : _podcastState.getGroupById(configuration.groupId).podcastIds;
+    final podcastIds = podcastIdsForConfiguration(
+      groupId: configuration.groupId,
+      podcastId: configuration.podcastId,
+      groupPodcastIds: groupPodcastIds,
+    );
+    if (podcastIds != null && podcastIds.isEmpty) return [];
     return getEpisodes(
-      podcastIds: configuration.podcastId != podcastAllId
-          ? groupPodcastIds.isEmpty ||
-                    groupPodcastIds.contains(configuration.podcastId)
-                ? [configuration.podcastId]
-                : null
-          : (groupPodcastIds.isNotEmpty ? groupPodcastIds : null),
+      podcastIds: podcastIds,
       likeEpisodeTitles: configuration.searchTitleQuery == null
           ? null
           : [configuration.searchTitleQuery!],
@@ -200,25 +218,30 @@ class EpisodeState extends ChangeNotifier {
   }) async {
     if (ids.isEmpty) return;
     final uniqueIds = ids.toSet();
-    final dState = background ? DownloadState() : _downloadState;
-    await dState.ready;
-    final downloaded = await getEpisodes(
-      episodeIds: uniqueIds.toList(),
-      filterDownloaded: true,
-    );
-    final downloadedIds = downloaded.toSet();
-    for (final id in uniqueIds) {
-      if (downloadedIds.contains(id) ||
-          dState.ongoingEpisodeTasks.containsKey(id)) {
-        await dState.removeDownload(id);
+    final ownsDownloader = background;
+    final dState = ownsDownloader ? DownloadState() : _downloadState;
+    try {
+      await dState.ready;
+      final downloaded = await getEpisodes(
+        episodeIds: uniqueIds.toList(),
+        filterDownloaded: true,
+      );
+      final downloadedIds = downloaded.toSet();
+      for (final id in uniqueIds) {
+        if (downloadedIds.contains(id) ||
+            dState.ongoingEpisodeTasks.containsKey(id)) {
+          await dState.removeDownload(id);
+        }
       }
-    }
-    for (final id in uniqueIds) {
-      _episodeMap.remove(id);
-      deletedIds.add(id);
-    }
-    if (deleteFromDatabase) {
-      await _dbHelper.deleteLocalEpisodes(uniqueIds.toList());
+      for (final id in uniqueIds) {
+        _episodeMap.remove(id);
+        deletedIds.add(id);
+      }
+      if (deleteFromDatabase) {
+        await _dbHelper.deleteLocalEpisodes(uniqueIds.toList());
+      }
+    } finally {
+      if (ownsDownloader) dState.dispose();
     }
   }
 

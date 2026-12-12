@@ -320,6 +320,9 @@ void main() {
         excludedLikeEpisodeTitles: ['Al', 'Be'],
       );
       expect(filtered.map((e) => e.title), ['Gamma']);
+      expect(await helper.getEpisodes(episodeIds: []), isEmpty);
+      expect(await helper.getEpisodes(episodeUrls: []), isEmpty);
+      expect(await helper.getEpisodes(episodeIds: [2]), hasLength(1));
       final state = EpisodeState();
       final ids = await state.getEpisodes(
         customFilters: ['E.title = ?'],
@@ -327,6 +330,29 @@ void main() {
       );
       expect(ids, [2]);
       state.dispose();
+    },
+  );
+
+  test(
+    'unknown download duration preserves existing episode metadata',
+    () async {
+      final db = await helper.database;
+      await db.insert('Episodes', {
+        'id': 42,
+        'title': 'Episode',
+        'enclosure_url': 'https://example.com/episode',
+        'duration': 73,
+      });
+      await helper.setDownloaded(
+        42,
+        mediaId: 'file:///episode.mp3',
+        size: 500,
+        duration: null,
+      );
+      final row = (await db.query('Episodes', where: 'id = 42')).single;
+      expect(row['duration'], 73);
+      expect(row['enclosure_length'], 500);
+      expect(row['downloaded'], 'YES');
     },
   );
 

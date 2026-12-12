@@ -21,6 +21,7 @@ import '../../../core/misc/general_dialog.dart';
 import '../../episode/state/episode_state.dart';
 import '../../settings/state/setting_state.dart';
 import 'download_cleanup.dart';
+import 'download_files.dart';
 import 'episode_task.dart';
 
 /// State object that manages episode downloads. [EpisodeState] aware.
@@ -38,15 +39,18 @@ class DownloadState extends ChangeNotifier {
   }
 
   /// Downloader instance.
-  final FileDownloader downloader = FileDownloader();
+  late final FileDownloader downloader = FileDownloader();
 
   /// Tasks that are [TaskStatus.isNotFinalState]
   /// episode id : [EpisodeTask]
   final Map<int, EpisodeTask> ongoingEpisodeTasks = {};
 
-  late StreamSubscription<TaskUpdate> _taskUpdateSubscription;
-  late StreamSubscription<TaskRecord> _taskRecordSubscription;
-  late StreamSubscription<List<ConnectivityResult>> _connectivityStream;
+  StreamSubscription<TaskUpdate>? _taskUpdateSubscription;
+  StreamSubscription<TaskRecord>? _taskRecordSubscription;
+  StreamSubscription<List<ConnectivityResult>>? _connectivityStream;
+  bool _disposed = false;
+  final Future<void> Function()? _initializeOverride;
+  final Map<String, Future<void>> _completionJobs = {};
 
   /// Increments to indicate that the download lists have been modified.
   double listsGeneration = 0;
@@ -66,23 +70,47 @@ class DownloadState extends ChangeNotifier {
   /// [downloadsComplete] is signaled when all downloads are finished.
   ///
   /// Wait for [ready] before using.
-  new() {
+  new() : _initializeOverride = null {
+    ready = _init();
+  }
+
+  @visibleForTesting
+  DownloadState.withInitializer(Future<void> Function() initializer)
+      : _initializeOverride = initializer {
     ready = _init();
   }
 
   /// Seperate function to keep async functions ordered.
   Future<void> _init() async {
+    final override = _initializeOverride;
+    if (override != null) {
+      await override();
+      if (!_disposed) notifyListeners();
+      return;
+    }
     await downloader.ready;
+    if (_disposed) return;
     _listenToUpdates();
     downloader.configureNotification(
       running: TaskNotification("Downloading episode", "{displayName}"),
       progressBar: true,
     );
     await downloader.start();
+    if (_disposed) return;
+    // Completed records can remain after an earlier persistence failure.
+    final completed = await downloader.database.allRecordsWithStatus(.complete);
+    if (_disposed) return;
+    await TaskScheduler.runPool<TaskRecord, bool>(completed, (record) async {
+      await _taskRecordListener(record);
+      return true;
+    }, concurrency: 2);
+    if (_disposed) return;
     await _settingState.ready;
+    if (_disposed) return;
     await _startNetworkListener();
+    if (_disposed) return;
     await autoDelete();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   void _listenToUpdates() {
@@ -113,56 +141,100 @@ class DownloadState extends ChangeNotifier {
   }
 
   Future<void> _taskRecordListener(TaskRecord record) async {
-    if (record.status == .complete) {
-      await _onDownloadFinished(record.task as DownloadTask);
-    } else {
-      if (!background) {
+    try {
+      if (record.status == .complete) {
+        final existing = _completionJobs[record.taskId];
+        if (existing != null) {
+          await existing;
+          return;
+        }
+        final work = TaskScheduler.synchronized(
+          'download_complete_${record.taskId}',
+          () => _onDownloadFinished(record.task as DownloadTask),
+        );
+        _completionJobs[record.taskId] = work;
+        try {
+          await work;
+        } finally {
+          if (identical(_completionJobs[record.taskId], work)) {
+            _completionJobs.remove(record.taskId);
+          }
+        }
+      } else if (!background) {
         await _episodeState.cacheEpisodes([int.parse(record.taskId)]);
       }
+    } catch (error, stackTrace) {
+      developer.log(
+        'Failed to process download record ${record.taskId}',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
-  /// Saves the finished download to the database.
+  /// Saves the finished download before removing its task record.
   Future<void> _onDownloadFinished(DownloadTask downloadTask) async {
     final episodeId = int.parse(downloadTask.taskId);
-    await _removeTask(episodeId);
-    // I tried to combine these two but audioplayer only seems to work if the
-    // file name is uri encoded and file only works if it is not.
-    final filePath = await downloadTask.filePath();
-    var fileStat = await File(filePath).stat();
-    final fileUri = Uri.file(filePath).toString();
-    final probePlayer = AudioPlayer();
-    Duration? duration;
-    try {
-      duration = await probePlayer.setUrl(fileUri);
-    } finally {
-      await probePlayer.dispose();
-    }
-    if (!background) {
-      await _episodeState.cacheEpisodes([episodeId]);
-      await _episodeState.setDownloaded(
-        episodeId,
-        mediaId: fileUri,
-        size: fileStat.size,
-        duration: duration?.inSeconds ?? 0,
-      );
-    } else {
-      await _dbHelper.setDownloaded(
-        episodeId,
-        mediaId: fileUri,
-        size: fileStat.size,
-        duration: duration?.inSeconds ?? 0,
-      );
-    }
+    final file = File(await downloadTask.filePath());
+    await finalizeDownloadedFile(
+      file: file,
+      probeDuration: (uri) async {
+        final probePlayer = AudioPlayer();
+        try {
+          return await probePlayer.setUrl(uri.toString());
+        } finally {
+          await probePlayer.dispose();
+        }
+      },
+      onProbeError: (error, stackTrace) => developer.log(
+        'Could not determine downloaded audio duration',
+        error: error,
+        stackTrace: stackTrace,
+      ),
+      persist: (uri, size, duration) async {
+        if (!background) {
+          await _episodeState.cacheEpisodes([episodeId]);
+          await _episodeState.setDownloaded(
+            episodeId,
+            mediaId: uri.toString(),
+            size: size,
+            duration: duration?.inSeconds,
+          );
+        } else {
+          await _dbHelper.setDownloaded(
+            episodeId,
+            mediaId: uri.toString(),
+            size: size,
+            duration: duration?.inSeconds,
+          );
+        }
+      },
+      removeTask: () => _removeTask(episodeId),
+    );
   }
 
   late Future<void> ready;
 
   @override
-  void dispose() async {
-    await _taskUpdateSubscription.cancel();
-    await _taskRecordSubscription.cancel();
-    await _connectivityStream.cancel();
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    final cancellations = <Future<void>>[
+      if (_taskUpdateSubscription != null) _taskUpdateSubscription!.cancel(),
+      if (_taskRecordSubscription != null) _taskRecordSubscription!.cancel(),
+      if (_connectivityStream != null) _connectivityStream!.cancel(),
+    ];
+    unawaited(Future.wait(cancellations).then<void>((_) {}).catchError(
+      (Object error, StackTrace stackTrace) => developer.log(
+        'Failed to cancel download subscriptions',
+        error: error,
+        stackTrace: stackTrace,
+      ),
+    ));
     super.dispose();
   }
 
@@ -265,18 +337,20 @@ class DownloadState extends ChangeNotifier {
   Future<void> removeCompletedDownload(int episodeId) async {
     final EpisodeBrief episode;
     if (background) {
-      episode = (await _dbHelper.getEpisodes(episodeIds: [episodeId])).first;
-      await _dbHelper.unsetDownloaded(
-        episodeId,
-        enclosureUrl: episode.enclosureUrl,
-      );
+      final episodes = await _dbHelper.getEpisodes(episodeIds: [episodeId]);
+      if (episodes.isEmpty) return;
+      episode = episodes.first;
     } else {
-      await _episodeState.cacheEpisodes([episodeId]);
+      final missing = await _episodeState.cacheEpisodes([episodeId]);
+      if (missing.isNotEmpty) return;
       episode = _episodeState[episodeId];
-      await _episodeState.unsetDownloaded(episodeId);
     }
-    final file = Uri.parse(episode.mediaId).toFile();
-    if (await file.exists()) await file.delete();
+    await deleteDownloadedFile(
+      mediaId: episode.mediaId,
+      unmark: () => background
+          ? _dbHelper.unsetDownloaded(episodeId, enclosureUrl: episode.enclosureUrl)
+          : _episodeState.unsetDownloaded(episodeId),
+    );
   }
 
   /// Removes a download missing from the database.
@@ -417,17 +491,28 @@ class DownloadState extends ChangeNotifier {
         }
       }
     }
-    if (episodes.isNotEmpty) {
-      for (var episode in episodes) {
+    var deletedCount = 0;
+    for (final episode in episodes) {
+      try {
         await removeCompletedDownload(episode.id);
+        deletedCount++;
+      } catch (error, stackTrace) {
+        developer.log(
+          'Could not auto delete download ${episode.id}',
+          error: error,
+          stackTrace: stackTrace,
+        );
       }
     }
-    developer.log("Auto deleted ${episodes.length} episodes");
+    developer.log("Auto deleted $deletedCount episodes");
       });
 
   /// Listens to network changes to pause or unpause downloads.
   Future<void> _startNetworkListener() async {
-    await _checkConnectivityCallback(await Connectivity().checkConnectivity());
+    final connectivity = await Connectivity().checkConnectivity();
+    if (_disposed) return;
+    await _checkConnectivityCallback(connectivity);
+    if (_disposed) return;
     _connectivityStream = Connectivity().onConnectivityChanged
         .distinct()
         .listen(_checkConnectivityCallback);
@@ -445,6 +530,7 @@ class DownloadState extends ChangeNotifier {
   Future<void> _checkConnectivityCallback(
     List<ConnectivityResult> connectivity,
   ) async {
+    if (_disposed) return;
     final pauseAndResume = _settingState.pauseDownloadOnForbiddenConnected
         .get();
     if (pauseAndResume) {

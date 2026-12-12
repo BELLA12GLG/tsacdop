@@ -72,8 +72,8 @@ class Playlist {
   /// Caches [episodeIds] into [eState] and removes missing ids from the playlist.
   Future<bool> cachePlaylist(EpisodeState eState) async {
     if (cached) return true;
-    List<int> missingIds = await eState.cacheEpisodes(episodeIds);
-    episodeIds.removeWhere((id) => missingIds.contains(id));
+    final missingIds = (await eState.cacheEpisodes(episodeIds)).toSet();
+    if (missingIds.isNotEmpty) episodeIds.removeWhere(missingIds.contains);
     cached = true;
     return true;
   }
@@ -88,10 +88,12 @@ class Playlist {
     generation++;
     switch (ifExists) {
       case EpisodeCollision.keepExisting:
-        newEpisodes.removeWhere((episode) => episodeIds.contains(episode));
+        final existing = episodeIds.toSet();
+        newEpisodes.removeWhere(existing.contains);
         break;
       case EpisodeCollision.replace:
-        episodeIds.removeWhere((episode) => newEpisodes.contains(episode));
+        final incoming = newEpisodes.toSet();
+        episodeIds.removeWhere(incoming.contains);
         break;
       case EpisodeCollision.ignore:
         break;

@@ -438,16 +438,6 @@ class KeyValueStorageUnconverted {
       await savePlayerState('', 0, 0);
       saved = ['', '0', '0'];
     }
-    int episodeIndex = 0;
-    int position = 0;
-    try {
-      episodeIndex = int.parse(saved[1]);
-    } catch (e) {
-      if (e is! FormatException) {
-        rethrow;
-      }
-    }
-    position = int.parse(saved[2]);
-    return (saved[0], episodeIndex, position);
+    return parseLegacyPlayerState(saved);
   }
 }

@@ -1548,6 +1548,9 @@ class DBHelper {
     List<String>? customFilters,
     List<String>? customArguments,
   }) async {
+    // An explicit empty episode selection must not turn into an unfiltered
+    // query. An empty podcast list retains its existing "all podcasts" meaning.
+    if (episodeIds?.isEmpty == true || episodeUrls?.isEmpty == true) return [];
     List<String> query = [
       """SELECT E.id, E.title, E.enclosure_url, E.feed_id, P.title as feed_title,
       E.milliseconds, E.description, E.number, E.duration, E.enclosure_length,
@@ -1794,13 +1797,13 @@ class DBHelper {
     int episodeId, {
     required String mediaId,
     required int size,
-    required int duration,
+    required int? duration,
   }) async {
     var dbClient = await database;
     var milliseconds = DateTime.now().millisecondsSinceEpoch;
     await dbClient.rawUpdate(
       """UPDATE Episodes SET downloaded = ?, download_date = ?, media_id = ?,
-        enclosure_length = ?, duration = ? WHERE id = ?""",
+        enclosure_length = ?, duration = COALESCE(?, duration) WHERE id = ?""",
       ["YES", milliseconds, mediaId, size, duration, episodeId],
     );
   }

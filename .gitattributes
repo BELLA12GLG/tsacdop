@@ -1,1 +1,3 @@
 lib/feature/download/state/download_state.dart whitespace=cr-at-eol
+lib/feature/player/model/playlist.dart whitespace=cr-at-eol
+lib/feature/settings/state/key_value_storage.dart whitespace=cr-at-eol
